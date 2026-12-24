@@ -26,8 +26,17 @@ import {
   Key,
   Home,
   CheckSquare,
-  BookOpen
+  BookOpen,
+  UserCheck,
+  ExternalLink
 } from 'lucide-react';
+
+interface MenuLink {
+  name: string;
+  href: string;
+  icon: React.ComponentType<{ className?: string }>;
+  external?: boolean;
+}
 
 interface SidebarProps {
   isMobileMenuOpen?: boolean;
@@ -105,7 +114,7 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
     }
   };
 
-  const getMenuLinks = () => {
+  const getMenuLinks = (): MenuLink[] => {
     switch (role) {
       case 'admin':
         return [
@@ -126,6 +135,9 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
           { name: 'Reporting Hierarchy', href: '/dashboard/hierarchy', icon: GitMerge },
           { name: 'Daily Work Report', href: '/dashboard/daily-report', icon: Sparkles },
           { name: 'Training', href: '/dashboard/training', icon: BookOpen },
+          ...(role === 'manager' || role === 'team_leader'
+            ? [{ name: 'Supplier Attendance', href: 'https://supplier-attendance-chi.vercel.app/login', icon: UserCheck, external: true }]
+            : []),
         ];
       default:
         return [];
@@ -214,30 +226,53 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
             <ul className="space-y-1">
               {links.map((link) => {
                 const Icon = link.icon;
-                const isActive = pathname === link.href || pathname.startsWith(link.href.split('?')[0]);
+                const isActive = !link.external && (pathname === link.href || pathname.startsWith(link.href.split('?')[0]));
+                const itemClassName = `nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-100 group ${
+                  isActive
+                    ? 'active bg-amber-500 text-slate-950 font-semibold shadow-sm shadow-amber-500/20'
+                    : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                } ${isCollapsed ? 'justify-center' : ''}`;
+                const content = (
+                  <>
+                    <Icon className={`w-4 h-4 transition-transform duration-200 flex-shrink-0 ${isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-slate-700'}`} />
+                    {!isCollapsed && (
+                      <span className="flex-1 flex items-center justify-between">
+                        {link.name}
+                        {link.name === 'Training' && trainingBadgeCount > 0 && (
+                          <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-2 ${isActive ? 'bg-slate-950 text-amber-400' : 'bg-amber-500 text-slate-950'}`}>
+                            {trainingBadgeCount}
+                          </span>
+                        )}
+                        {link.external && (
+                          <ExternalLink className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 flex-shrink-0 ml-2" />
+                        )}
+                      </span>
+                    )}
+                  </>
+                );
+
                 return (
                   <li key={link.name}>
-                    <Link
-                      href={link.href}
-                      className={`nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-100 group ${
-                        isActive
-                          ? 'active bg-amber-500 text-slate-950 font-semibold shadow-sm shadow-amber-500/20'
-                          : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-                      } ${isCollapsed ? 'justify-center' : ''}`}
-                      title={isCollapsed ? link.name : ''}
-                    >
-                      <Icon className={`w-4 h-4 transition-transform duration-200 flex-shrink-0 ${isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-slate-700'}`} />
-                      {!isCollapsed && (
-                        <span className="flex-1 flex items-center justify-between">
-                          {link.name}
-                          {link.name === 'Training' && trainingBadgeCount > 0 && (
-                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-2 ${isActive ? 'bg-slate-950 text-amber-400' : 'bg-amber-500 text-slate-950'}`}>
-                              {trainingBadgeCount}
-                            </span>
-                          )}
-                        </span>
-                      )}
-                    </Link>
+                    {link.external ? (
+                      <a
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => setIsMobileMenuOpen?.(false)}
+                        className={itemClassName}
+                        title={isCollapsed ? link.name : ''}
+                      >
+                        {content}
+                      </a>
+                    ) : (
+                      <Link
+                        href={link.href}
+                        className={itemClassName}
+                        title={isCollapsed ? link.name : ''}
+                      >
+                        {content}
+                      </Link>
+                    )}
                   </li>
                 );
               })}
