@@ -4,14 +4,14 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
-import { replacePunchPoints, renameProjectLine, addProjectLine, deleteProjectLine } from '@/app/actions/projects';
+import { replacePunchPoints, renameProjectLine, addProjectLine, deleteProjectLine, getProjectManpowerCounts, ProjectManpowerCounts } from '@/app/actions/projects';
 import { Project, User, Task, TaskComment, Achievement, Issue, ActivityLog, PunchPoint } from '@/types';
 import { 
   Folder, ArrowLeft, ArrowRight, Loader2, Plus, Users, Award, 
   AlertTriangle, FileText, CheckCircle, HelpCircle, 
   MessageSquare, Calendar, ChevronDown, ChevronUp, Download,
   Send, Sparkles, AlertOctagon, Info, BarChart2, Trash2, Activity,
-  Upload, Filter, X
+  Upload, Filter, X, UserCheck
 } from 'lucide-react';
 import { 
   ResponsiveContainer, PieChart, Pie, Cell, 
@@ -107,6 +107,8 @@ export default function ProjectDetailPage() {
   const [allUsers, setAllUsers] = useState<User[]>([]);
   const [myTeamMemberIds, setMyTeamMemberIds] = useState<string[]>([]);
   const [loading, setLoading] = useState(true);
+  const [manpowerCounts, setManpowerCounts] = useState<ProjectManpowerCounts | null>(null);
+  const [manpowerLoading, setManpowerLoading] = useState(false);
 
   // --- PROJECT STAGES STATES ---
   const [projectStages, setProjectStages] = useState<any[]>([]);
@@ -338,6 +340,19 @@ export default function ProjectDetailPage() {
     }
   };
 
+  const loadManpowerCounts = async (projectCode?: string) => {
+    if (!projectCode) return;
+    setManpowerLoading(true);
+    try {
+      const counts = await getProjectManpowerCounts(projectCode);
+      setManpowerCounts(counts);
+    } catch (err) {
+      console.error('Error loading project manpower counts:', err);
+    } finally {
+      setManpowerLoading(false);
+    }
+  };
+
   const fetchProjectDetails = async () => {
     if (!projectId || !user) return;
     try {
@@ -364,6 +379,7 @@ export default function ProjectDetailPage() {
 
       if (projRes.error) throw projRes.error;
       setProject(projRes.data);
+      void loadManpowerCounts(projRes.data?.project_code);
 
       if (tasksRes.error) throw tasksRes.error;
       setTasks(tasksRes.data || []);
@@ -3448,6 +3464,78 @@ export default function ProjectDetailPage() {
                 </div>
              ))}
           </div>
+
+          {/* MANPOWER KPI ROW */}
+          {(() => {
+            const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+            const inHouse = manpowerCounts?.inHouseManDays ?? 0;
+            const inHouseEngineers = manpowerCounts?.inHouseEngineers ?? 0;
+            const supplier = manpowerCounts?.supplierManDays ?? 0;
+            const supplierPersonnel = manpowerCounts?.supplierPersonnel ?? 0;
+            const total = manpowerCounts?.totalManDays ?? 0;
+            const supplierUnavailable = Boolean(manpowerCounts && !manpowerCounts.supplierAvailable);
+
+            const cards = [
+              {
+                label: 'IN-HOUSE MANPOWER',
+                value: manpowerLoading ? '...' : fmt(inHouse),
+                subtitle: `Planner DWR · ${inHouseEngineers} ${inHouseEngineers === 1 ? 'Engineer' : 'Engineers'}`,
+                color: 'text-sky-700',
+                border: 'border-sky-200 hover:border-sky-300',
+                badgeBg: 'bg-sky-50 text-sky-600 border-sky-200',
+                Icon: Users,
+              },
+              {
+                label: 'SUPPLIER MANPOWER',
+                value: manpowerLoading ? '...' : (supplierUnavailable ? 'N/A' : fmt(supplier)),
+                subtitle: supplierUnavailable
+                  ? 'Supplier DB unavailable'
+                  : `Supplier Attendance (Approved) · ${supplierPersonnel} Staff`,
+                color: 'text-amber-700',
+                border: 'border-amber-200 hover:border-amber-300',
+                badgeBg: 'bg-amber-50 text-amber-600 border-amber-200',
+                Icon: UserCheck,
+              },
+              {
+                label: 'TOTAL MANPOWER',
+                value: manpowerLoading ? '...' : fmt(total),
+                subtitle: `In-House (${fmt(inHouse)}) + Supplier (${fmt(supplier)})`,
+                color: 'text-emerald-700',
+                border: 'border-emerald-200 hover:border-emerald-300',
+                badgeBg: 'bg-emerald-50 text-emerald-600 border-emerald-200',
+                Icon: Activity,
+              },
+            ];
+
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {cards.map((card) => {
+                  const CardIcon = card.Icon;
+                  return (
+                    <div
+                      key={card.label}
+                      className={`bg-white border ${card.border} p-3.5 rounded-xl flex items-center justify-between gap-3 shadow-sm hover:bg-slate-50 transition-all`}
+                    >
+                      <div className="min-w-0">
+                        <span className="text-[10px] font-bold tracking-widest text-slate-500 block">
+                          {card.label}
+                        </span>
+                        <span className={`text-2xl font-black font-mono tracking-tighter ${card.color} block mt-0.5`}>
+                          {card.value}
+                        </span>
+                        <span className="text-[11px] font-medium text-slate-500 truncate block mt-0.5">
+                          {card.subtitle}
+                        </span>
+                      </div>
+                      <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${card.badgeBg}`}>
+                        <CardIcon className="w-5 h-5" />
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             

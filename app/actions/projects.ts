@@ -1,6 +1,7 @@
 'use server';
 
 import { createClient } from '@supabase/supabase-js';
+import { Pool } from 'pg';
 
 export async function getAllProjectCodes() {
   try {
@@ -172,4 +173,164 @@ export async function deleteProjectLine(projectId: string, lineToDelete: string)
     console.error('Error deleting line:', err);
     return { success: false, error: err.message };
   }
+}
+
+export interface ProjectManpowerCounts {
+  success: boolean;
+  inHouseManDays: number;
+  inHouseEngineers: number;
+  supplierManDays: number;
+  supplierPersonnel: number;
+  totalManDays: number;
+  inHouseAvailable: boolean;
+  supplierAvailable: boolean;
+}
+
+const globalForSupplierPool = globalThis as unknown as {
+  __supplierAttendancePool?: Pool;
+};
+
+function getSupplierDbPool(): Pool | null {
+  const connectionString = process.env.SUPPLIER_ATTENDANCE_DATABASE_URL;
+  if (!connectionString) return null;
+
+  if (!globalForSupplierPool.__supplierAttendancePool) {
+    globalForSupplierPool.__supplierAttendancePool = new Pool({
+      connectionString,
+      ssl: { rejectUnauthorized: false },
+      max: 3,
+      idleTimeoutMillis: 10000,
+      connectionTimeoutMillis: 8000,
+    });
+  }
+
+  return globalForSupplierPool.__supplierAttendancePool;
+}
+
+async function fetchInHouseManpower(projectCode: string): Promise<{
+  manDays: number;
+  engineers: number;
+  available: boolean;
+}> {
+  const normalizedCode = projectCode.trim().toLowerCase();
+  if (!normalizedCode) {
+    return { manDays: 0, engineers: 0, available: true };
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !serviceKey) {
+    return { manDays: 0, engineers: 0, available: false };
+  }
+
+  const supabaseAdmin = createClient(url, serviceKey);
+  const escapedPattern = projectCode.trim().replace(/[\\%_]/g, (ch) => `\\${ch}`);
+  const PAGE_SIZE = 1000;
+  let from = 0;
+  let manDays = 0;
+  const engineerIds = new Set<string>();
+
+  try {
+    while (true) {
+      const { data, error } = await supabaseAdmin
+        .from('daily_work_reports')
+        .select('user_id, project_code')
+        .ilike('project_code', escapedPattern)
+        .range(from, from + PAGE_SIZE - 1);
+
+      if (error) throw error;
+      if (!data || data.length === 0) break;
+
+      for (const row of data) {
+        if (row.project_code?.trim().toLowerCase() === normalizedCode) {
+          manDays += 1;
+          if (row.user_id) engineerIds.add(row.user_id);
+        }
+      }
+
+      if (data.length < PAGE_SIZE) break;
+      from += PAGE_SIZE;
+    }
+
+    return { manDays, engineers: engineerIds.size, available: true };
+  } catch (err) {
+    console.error('Error fetching in-house manpower counts:', err);
+    return { manDays: 0, engineers: 0, available: false };
+  }
+}
+
+async function fetchSupplierManpower(projectCode: string): Promise<{
+  manDays: number;
+  personnel: number;
+  available: boolean;
+}> {
+  const trimmedCode = projectCode.trim();
+  if (!trimmedCode) {
+    return { manDays: 0, personnel: 0, available: true };
+  }
+
+  const pool = getSupplierDbPool();
+  if (!pool) {
+    return { manDays: 0, personnel: 0, available: false };
+  }
+
+  try {
+    const result = await pool.query<{
+      man_days: number;
+      unique_personnel: number;
+    }>(
+      `
+        SELECT
+          COALESCE(SUM(CASE WHEN d."calculatedManDays" > 0 THEN d."calculatedManDays" ELSE 1 END), 0)::float8 AS man_days,
+          COUNT(DISTINCT d."employeeId")::int AS unique_personnel
+        FROM "DailyWorkReport" d
+        INNER JOIN "Project" p ON p."id" = d."projectId"
+        WHERE LOWER(BTRIM(p."projectCode")) = LOWER(BTRIM($1))
+          AND d."approvalStatus" = 'Approved'
+      `,
+      [trimmedCode]
+    );
+
+    const row = result.rows[0];
+    return {
+      manDays: Number(row?.man_days || 0),
+      personnel: Number(row?.unique_personnel || 0),
+      available: true,
+    };
+  } catch (err) {
+    console.error('Error fetching supplier attendance manpower counts:', err);
+    return { manDays: 0, personnel: 0, available: false };
+  }
+}
+
+/** Fetches combined In-House (Planner DWR) and Supplier Attendance (Approved DWR) manpower counts for a project code. */
+export async function getProjectManpowerCounts(projectCode: string): Promise<ProjectManpowerCounts> {
+  if (!projectCode || !projectCode.trim()) {
+    return {
+      success: true,
+      inHouseManDays: 0,
+      inHouseEngineers: 0,
+      supplierManDays: 0,
+      supplierPersonnel: 0,
+      totalManDays: 0,
+      inHouseAvailable: true,
+      supplierAvailable: true,
+    };
+  }
+
+  const [inHouse, supplier] = await Promise.all([
+    fetchInHouseManpower(projectCode),
+    fetchSupplierManpower(projectCode),
+  ]);
+
+  return {
+    success: inHouse.available || supplier.available,
+    inHouseManDays: inHouse.manDays,
+    inHouseEngineers: inHouse.engineers,
+    supplierManDays: supplier.manDays,
+    supplierPersonnel: supplier.personnel,
+    totalManDays: inHouse.manDays + supplier.manDays,
+    inHouseAvailable: inHouse.available,
+    supplierAvailable: supplier.available,
+  };
 }
