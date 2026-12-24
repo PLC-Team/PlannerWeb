@@ -548,6 +548,11 @@ export default function DailyWorkReportPage() {
         cardStyle = 'border-l-4 border-l-slate-400 bg-slate-100 border border-slate-200 opacity-75';
       } else if (existingReport.project_code === 'Idle') {
         cardStyle = 'border-l-4 border-l-amber-500 bg-amber-50/70 border border-amber-200';
+      } else if (existingReport.project_code === 'Training') {
+        cardStyle = 'border-l-4 border-l-teal-500 bg-teal-50/70 border border-teal-200';
+        statusIcon = isDelayed
+          ? <span title="Delayed"><CheckCircle className="w-3.5 h-3.5 text-red-600" /></span>
+          : <span title="On Time"><CheckCircle className="w-3.5 h-3.5 text-teal-600" /></span>;
       } else {
         if (isDelayed) {
           cardStyle = 'border-l-4 border-l-red-500 bg-red-50/70 border border-red-200';
@@ -760,6 +765,7 @@ export default function DailyWorkReportPage() {
                       <option value="Holiday">Holiday</option>
                       <option value="Week-Off">Week-Off</option>
                       <option value="Idle">Idle</option>
+                      <option value="Training">Training</option>
                     </optgroup>
                     <optgroup label="Active Projects">
                       {assignedProjects.map(code => (
