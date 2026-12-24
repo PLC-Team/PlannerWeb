@@ -28,9 +28,9 @@ export default function RootPage() {
   }, [loading, session, user, router]);
 
   return (
-    <div className="flex flex-col items-center justify-center min-h-screen bg-[#07090e] gap-4">
-      <Loader2 className="w-12 h-12 text-blue-500 animate-spin" />
-      <p className="text-gray-400 font-medium mb-4">Redirecting you to the system...</p>
+    <div className="flex flex-col items-center justify-center min-h-screen bg-white text-slate-900 gap-4">
+      <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
+      <p className="text-slate-600 font-medium text-sm mb-4">Redirecting you to the system...</p>
       
       <a 
         href="/login"
@@ -40,7 +40,7 @@ export default function RootPage() {
             sessionStorage.clear();
           } catch(e) {}
         }}
-        className="text-xs text-red-400/70 hover:text-red-400 mt-8 underline border border-red-500/20 px-3 py-1.5 rounded"
+        className="text-xs text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 mt-8 border border-red-200 px-3 py-1.5 rounded-lg font-medium transition"
       >
         Stuck? Click here to force reset
       </a>

@@ -20,7 +20,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} bg-[var(--bg-app)] text-[var(--text-primary)] min-h-screen`}>
+      <body className={`${inter.className} antialiased bg-white text-slate-900 min-h-screen`}>
         <AuthProvider>
           {children}
         </AuthProvider>

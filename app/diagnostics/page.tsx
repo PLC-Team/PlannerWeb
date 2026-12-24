@@ -79,38 +79,38 @@ export default function DiagnosticsPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#07090e] flex items-center justify-center text-white">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+      <div className="min-h-screen bg-white flex items-center justify-center text-slate-900">
+        <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
       </div>
     );
   }
 
   if (user?.role !== 'admin') {
     return (
-      <div className="min-h-screen bg-[#07090e] flex flex-col items-center justify-center text-red-400 p-8 text-center gap-4">
-        <ShieldAlert className="w-12 h-12 text-red-500" />
-        <h2 className="text-xl font-bold">Access Denied</h2>
-        <p>This page contains sensitive system data and is restricted to Administrators.</p>
+      <div className="min-h-screen bg-white flex flex-col items-center justify-center text-red-700 p-8 text-center gap-4">
+        <ShieldAlert className="w-12 h-12 text-red-600" />
+        <h2 className="text-xl font-bold text-slate-900">Access Denied</h2>
+        <p className="text-sm text-slate-600">This page contains sensitive system data and is restricted to Administrators.</p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-[#07090e] text-gray-300 p-8 flex flex-col gap-6">
-      <div className="flex justify-between items-center border-b border-white/5 pb-4">
+    <div className="min-h-screen bg-white text-slate-900 p-8 flex flex-col gap-6 max-w-6xl mx-auto">
+      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
         <div>
-          <h1 className="text-xl font-extrabold text-white flex items-center gap-2">
-            <Database className="w-6 h-6 text-blue-500" />
+          <h1 className="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+            <Database className="w-6 h-6 text-amber-600" />
             Supabase RLS Diagnostics
           </h1>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Debug row-level security policies and authentication states directly from the client.
           </p>
         </div>
         <button
           onClick={runDiagnostics}
           disabled={isRunning}
-          className="btn-primary py-2 px-4 text-xs font-semibold flex items-center gap-1.5"
+          className="px-4 py-2 text-xs font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg shadow-sm flex items-center gap-1.5 transition disabled:opacity-50"
         >
           {isRunning ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <RefreshCw className="w-3.5 h-3.5" />}
           Run Diagnostics
@@ -118,41 +118,41 @@ export default function DiagnosticsPage() {
       </div>
 
       {/* 1. Session State */}
-      <div className="glass p-5 rounded-xl border border-white/5 flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-white font-heading">1. Auth Session & Profile</h3>
+      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+        <h3 className="text-sm font-bold text-slate-900 font-heading">1. Auth Session & Profile</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-          <div className="bg-white/2 p-3 rounded-lg border border-white/5 flex flex-col gap-1.5">
-            <span className="text-[10px] text-gray-500 font-bold uppercase">SUPABASE AUTH USER</span>
+          <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col gap-1.5">
+            <span className="text-[10px] text-slate-500 font-bold uppercase">SUPABASE AUTH USER</span>
             {session?.user ? (
               <>
-                <div><span className="text-gray-400">UID:</span> <code className="text-white bg-indigo-50 px-1 py-0.5 rounded border border-white/5/50">{session.user.id}</code></div>
-                <div><span className="text-gray-400">Email:</span> <strong className="text-white">{session.user.email}</strong></div>
+                <div><span className="text-slate-500">UID:</span> <code className="text-slate-800 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200">{session.user.id}</code></div>
+                <div><span className="text-slate-500">Email:</span> <strong className="text-slate-900">{session.user.email}</strong></div>
               </>
             ) : (
-              <span className="text-red-400">No active session found. Please log in first.</span>
+              <span className="text-red-600 font-medium">No active session found. Please log in first.</span>
             )}
           </div>
 
-          <div className="bg-white/2 p-3 rounded-lg border border-white/5 flex flex-col gap-1.5">
-            <span className="text-[10px] text-gray-500 font-bold uppercase">PUBLIC PROFILE (PUBLIC.USERS)</span>
+          <div className="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex flex-col gap-1.5">
+            <span className="text-[10px] text-slate-500 font-bold uppercase">PUBLIC PROFILE (PUBLIC.USERS)</span>
             {user ? (
               <>
-                <div><span className="text-gray-400">Name:</span> <strong className="text-white">{user.name}</strong></div>
-                <div><span className="text-gray-400">Role:</span> <code className="text-blue-500">{user.role}</code></div>
-                <div><span className="text-gray-400">Designation:</span> <span className="text-white">{user.designation || 'None'}</span></div>
+                <div><span className="text-slate-500">Name:</span> <strong className="text-slate-900">{user.name}</strong></div>
+                <div><span className="text-slate-500">Role:</span> <code className="text-amber-800 bg-amber-50 border border-amber-200 px-1.5 py-0.5 rounded font-semibold">{user.role}</code></div>
+                <div><span className="text-slate-500">Designation:</span> <span className="text-slate-800 font-medium">{user.designation || 'None'}</span></div>
               </>
             ) : (
-              <span className="text-amber-500">Profile record is null or missing in public.users.</span>
+              <span className="text-amber-700 font-medium">Profile record is null or missing in public.users.</span>
             )}
           </div>
         </div>
       </div>
 
       {/* 2. project_members query result */}
-      <div className="glass p-5 rounded-xl border border-white/5 flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-white font-heading">2. Project Members Table Query</h3>
+      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+        <h3 className="text-sm font-bold text-slate-900 font-heading">2. Project Members Table Query</h3>
         {pmError ? (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-3 rounded-lg flex items-center gap-2">
+          <div className="bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-lg flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 flex-shrink-0" />
             <div>
               <strong>Query Failed:</strong> {pmError.message || JSON.stringify(pmError)}
@@ -160,24 +160,24 @@ export default function DiagnosticsPage() {
           </div>
         ) : pmData ? (
           <div className="text-xs">
-            <p className="text-emerald-400 flex items-center gap-1 font-semibold mb-2">
+            <p className="text-emerald-700 flex items-center gap-1 font-semibold mb-2">
               <CheckCircle className="w-4 h-4" />
               Fetched {pmData.length} mapping records.
             </p>
-            <pre className="bg-black/40 p-3 rounded border border-white/5 overflow-x-auto text-[10px] text-white font-mono">
+            <pre className="bg-slate-50 p-3 rounded-lg border border-slate-200 overflow-x-auto text-[10px] text-slate-800 font-mono">
               {JSON.stringify(pmData, null, 2)}
             </pre>
           </div>
         ) : (
-          <p className="text-xs text-gray-500">Waiting for query to run...</p>
+          <p className="text-xs text-slate-500">Waiting for query to run...</p>
         )}
       </div>
 
       {/* 3. projects query result */}
-      <div className="glass p-5 rounded-xl border border-white/5 flex flex-col gap-3">
-        <h3 className="text-sm font-bold text-white font-heading">3. Projects Table Query</h3>
+      <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm flex flex-col gap-3">
+        <h3 className="text-sm font-bold text-slate-900 font-heading">3. Projects Table Query</h3>
         {projectsError ? (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-3 rounded-lg flex items-center gap-2">
+          <div className="bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-lg flex items-center gap-2">
             <ShieldAlert className="w-5 h-5 flex-shrink-0" />
             <div>
               <strong>Query Failed (RLS Policy block?):</strong> {projectsError.message || JSON.stringify(projectsError)}
@@ -185,21 +185,21 @@ export default function DiagnosticsPage() {
           </div>
         ) : projectsData ? (
           <div className="text-xs">
-            <p className="text-emerald-400 flex items-center gap-1 font-semibold mb-2">
+            <p className="text-emerald-700 flex items-center gap-1 font-semibold mb-2">
               <CheckCircle className="w-4 h-4" />
               Query returned successfully.
             </p>
-            <pre className="bg-black/40 p-3 rounded border border-white/5 overflow-x-auto text-[10px] text-white font-mono">
+            <pre className="bg-slate-50 p-3 rounded-lg border border-slate-200 overflow-x-auto text-[10px] text-slate-800 font-mono">
               {JSON.stringify(projectsData, null, 2)}
             </pre>
           </div>
         ) : (
-          <p className="text-xs text-gray-500">Waiting for query to run...</p>
+          <p className="text-xs text-slate-500">Waiting for query to run...</p>
         )}
       </div>
       
       {profileError && (
-        <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs p-3 rounded-lg">
+        <div className="bg-red-50 border border-red-200 text-red-700 text-xs p-3 rounded-lg">
           <strong>Unexpected Error:</strong> {profileError}
         </div>
       )}

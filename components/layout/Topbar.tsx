@@ -84,39 +84,43 @@ export default function Topbar({ onSearch, isMobileMenuOpen, setIsMobileMenuOpen
   // We use w-full left-0 lg:w-[calc(100%-280px)] lg:left-[280px] assuming default uncollapsed sidebar for desktop.
   // Since we don't have isCollapsed state here, we'll just use lg:left-[280px] w-full lg:w-auto.
   return (
-    <header className="navbar h-20 fixed right-0 top-0 z-40 px-4 md:px-8 flex items-center justify-between border-b border-white/5 bg-[#0F172A]/60 backdrop-blur-xl shadow-[0_4px_30px_rgba(0,0,0,0.1)] transition-all duration-300">
+    <header className="navbar h-20 fixed right-0 top-0 z-40 px-4 md:px-8 flex items-center justify-between border-b border-slate-200 bg-white/95 backdrop-blur transition-all duration-300">
       
       {/* Topbar Left - Hamburger, Breadcrumbs & Search Bar */}
       <div className="flex items-center gap-3 md:gap-6 flex-1 max-w-xl">
         {/* Mobile Hamburger Menu */}
         <button
           onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(true)}
-          className="lg:hidden p-2 -ml-2 text-gray-400 hover:text-white rounded-lg hover:bg-white/5 transition"
+          className="lg:hidden p-2 -ml-2 text-slate-600 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition"
         >
           <Menu className="w-5 h-5" />
         </button>
 
-
         {/* Global Search */}
         <form onSubmit={handleSearchSubmit} className="relative w-full max-w-xs md:max-w-sm hidden sm:block">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
           <input
             id="global-search-input"
             type="text"
             placeholder="Search projects..."
             value={searchTerm}
             onChange={handleSearchChange}
-            className="w-full bg-[#111827] border border-blue-500/15 rounded-xl pl-11 pr-4 md:pr-16 py-2 text-xs text-[#F8FAFC] placeholder-[#64748B] focus:outline-none focus:border-[#06B6D4] focus:shadow-[0_0_15px_rgba(6,182,212,0.25)] transition duration-300"
+            className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-10 pr-4 md:pr-16 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition duration-200"
           />
-          <span className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 items-center px-1.5 py-0.5 rounded bg-slate-800/80 text-[8px] font-mono font-extrabold text-[#64748B] border border-white/5 uppercase select-none pointer-events-none">
+          <span className="hidden md:flex absolute right-2.5 top-1/2 -translate-y-1/2 items-center px-1.5 py-0.5 rounded bg-white text-[9px] font-mono font-bold text-slate-500 border border-slate-200 uppercase select-none pointer-events-none">
             Ctrl+K
           </span>
         </form>
       </div>
 
-      {/* Topbar Right - Actions, Notifications, Profile Info */}
-      <div className="flex items-center gap-3 md:gap-6">
-        
+      {/* Topbar Right - Notifications & User Summary */}
+      <div className="flex items-center gap-3 md:gap-4">
+        <div className="hidden sm:flex flex-col items-end text-right">
+          <span className="text-xs font-bold text-slate-900">{formatDisplayName(user.name)}</span>
+          <span className="text-[10px] font-semibold uppercase tracking-wider text-amber-700">
+            {user.role?.replace('_', ' ')}
+          </span>
+        </div>
 
         {/* Notifications Bell */}
         <NotificationsBell />

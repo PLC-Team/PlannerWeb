@@ -578,11 +578,11 @@ export default function ProjectDetailPage() {
 
   const getRoleColorClass = (roleStr: string) => {
     switch (roleStr) {
-      case 'admin': return 'bg-red-500/10 text-red-400 border border-red-500/20 font-mono tracking-wider';
-      case 'manager': return 'bg-blue-500/10 text-blue-400 border border-blue-500/20 font-mono tracking-wider';
-      case 'team_leader': return 'bg-purple-500/10 text-purple-400 border border-purple-500/20 font-mono tracking-wider';
-      case 'team_member': return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-mono tracking-wider';
-      default: return 'bg-gray-500/10 text-gray-400 font-mono';
+      case 'admin': return 'bg-red-50 text-red-700 border border-red-200 font-semibold tracking-wider';
+      case 'manager': return 'bg-amber-50 text-amber-800 border border-amber-200 font-semibold tracking-wider';
+      case 'team_leader': return 'bg-purple-50 text-purple-700 border border-purple-200 font-semibold tracking-wider';
+      case 'team_member': return 'bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold tracking-wider';
+      default: return 'bg-slate-100 text-slate-700 border border-slate-200 font-semibold';
     }
   };
 
@@ -599,26 +599,26 @@ export default function ProjectDetailPage() {
 
   const getStatusColorClass = (statusStr: string) => {
     switch (statusStr) {
-      case 'pending': return 'bg-slate-800/35 text-gray-400 border border-white/5 font-mono tracking-wider';
-      case 'assigned': return 'bg-indigo-500/10 text-indigo-400 border border-indigo-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(99,102,241,0.05)]';
-      case 'in_progress': return 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(6,182,212,0.05)] animate-pulse-slow';
-      case 'completed_by_member': return 'bg-amber-500/10 text-amber-400 border border-amber-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(245,158,11,0.05)]';
-      case 'approved_by_tl': return 'bg-violet-500/10 text-violet-400 border border-violet-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(139,92,246,0.05)]';
-      case 'approved_by_manager': return 'bg-sky-500/10 text-sky-400 border border-sky-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(14,165,233,0.05)]';
-      case 'rejected': return 'bg-red-500/10 text-red-400 border border-red-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(239,68,68,0.05)]';
-      case 'rework_required': return 'bg-orange-500/10 text-orange-400 border border-orange-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(249,115,22,0.05)]';
-      case 'closed': return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/25 font-mono tracking-wider shadow-[0_0_10px_rgba(16,185,129,0.05)]';
-      default: return 'bg-gray-500/10 text-gray-400 font-mono';
+      case 'pending': return 'bg-slate-100 text-slate-700 border border-slate-200 font-semibold tracking-wider';
+      case 'assigned': return 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold tracking-wider';
+      case 'in_progress': return 'bg-amber-50 text-amber-800 border border-amber-200 font-semibold tracking-wider';
+      case 'completed_by_member': return 'bg-amber-100 text-amber-900 border border-amber-300 font-semibold tracking-wider';
+      case 'approved_by_tl': return 'bg-violet-50 text-violet-700 border border-violet-200 font-semibold tracking-wider';
+      case 'approved_by_manager': return 'bg-teal-50 text-teal-700 border border-teal-200 font-semibold tracking-wider';
+      case 'rejected': return 'bg-red-50 text-red-700 border border-red-200 font-semibold tracking-wider';
+      case 'rework_required': return 'bg-orange-50 text-orange-700 border border-orange-200 font-semibold tracking-wider';
+      case 'closed': return 'bg-emerald-50 text-emerald-700 border border-emerald-200 font-semibold tracking-wider';
+      default: return 'bg-slate-100 text-slate-700 border border-slate-200 font-semibold';
     }
   };
 
   const getPriorityColorClass = (priorityStr: string) => {
     switch (priorityStr) {
-      case 'low': return 'bg-slate-500/10 text-gray-400 border border-slate-500/20 font-mono tracking-wider';
-      case 'medium': return 'bg-cyan-500/10 text-cyan-400 border border-cyan-500/20 font-mono tracking-wider';
-      case 'high': return 'bg-orange-500/10 text-orange-400 border border-orange-500/20 font-mono tracking-wider';
-      case 'critical': return 'bg-red-500/10 text-red-400 border border-red-500/25 font-mono tracking-wider shadow-[0_0_8px_rgba(239,68,68,0.1)]';
-      default: return 'bg-slate-500/10 text-gray-400 font-mono';
+      case 'low': return 'bg-slate-100 text-slate-700 border border-slate-200 font-semibold tracking-wider';
+      case 'medium': return 'bg-sky-50 text-sky-700 border border-sky-200 font-semibold tracking-wider';
+      case 'high': return 'bg-orange-50 text-orange-700 border border-orange-200 font-semibold tracking-wider';
+      case 'critical': return 'bg-red-50 text-red-700 border border-red-200 font-semibold tracking-wider';
+      default: return 'bg-slate-100 text-slate-700 border border-slate-200 font-semibold';
     }
   };
 
@@ -639,11 +639,11 @@ export default function ProjectDetailPage() {
   const getStageStatusIcon = (status: string) => {
     switch (status) {
       case 'completed':
-        return <CheckCircle className="w-4 h-4 text-emerald-400" />;
+        return <CheckCircle className="w-4 h-4 text-emerald-600" />;
       case 'in_progress':
-        return <Sparkles className="w-4 h-4 text-blue-400 animate-pulse" />;
+        return <Sparkles className="w-4 h-4 text-amber-600 animate-pulse" />;
       default:
-        return <HelpCircle className="w-4 h-4 text-gray-500" />;
+        return <HelpCircle className="w-4 h-4 text-slate-400" />;
     }
   };
 
@@ -652,8 +652,8 @@ export default function ProjectDetailPage() {
       status === 'completed'
         ? 'text-emerald-500'
         : status === 'in_progress'
-        ? 'text-blue-500 animate-pulse'
-        : 'text-white/10';
+        ? 'text-amber-500 animate-pulse'
+        : 'text-slate-300';
 
     return (
       <>
@@ -3113,7 +3113,7 @@ export default function ProjectDetailPage() {
   };
 
   // Colors for charts
-  const CHART_COLORS = ['#00f0ff', '#10b981', '#8b5cf6', '#f59e0b', '#ef4444', '#0ea5e9', '#6366f1'];
+  const CHART_COLORS = ['#f59e0b', '#0284c7', '#10b981', '#8b5cf6', '#ef4444', '#64748b', '#ec4899'];
 
 
   // Filtering helper
@@ -3208,20 +3208,20 @@ export default function ProjectDetailPage() {
 
   if (loading || !project) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] flex flex-col animate-in fade-in duration-300">
+      <div className="min-h-screen bg-white flex flex-col animate-in fade-in duration-300">
         {/* Header Skeleton */}
-        <div className="bg-white border-b border-[#e2e8f0] px-6 py-4 flex justify-between items-center shadow-sm z-10">
+        <div className="bg-white border-b border-slate-200 px-6 py-4 flex justify-between items-center shadow-sm z-10">
           <div className="flex items-center gap-4">
-            <div className="w-10 h-10 bg-[#e2e8f0] rounded-full animate-pulse"></div>
+            <div className="w-10 h-10 bg-slate-200 rounded-full animate-pulse"></div>
             <div>
-              <div className="h-6 w-48 bg-[#e2e8f0] rounded animate-pulse mb-2"></div>
-              <div className="h-4 w-32 bg-[#e2e8f0] rounded animate-pulse"></div>
+              <div className="h-6 w-48 bg-slate-200 rounded animate-pulse mb-2"></div>
+              <div className="h-4 w-32 bg-slate-200 rounded animate-pulse"></div>
             </div>
           </div>
           <div className="flex gap-3">
-            <div className="w-24 h-10 bg-[#e2e8f0] rounded-lg animate-pulse hidden sm:block"></div>
-            <div className="w-24 h-10 bg-[#e2e8f0] rounded-lg animate-pulse hidden sm:block"></div>
-            <div className="w-10 h-10 bg-[#e2e8f0] rounded-full animate-pulse"></div>
+            <div className="w-24 h-10 bg-slate-200 rounded-lg animate-pulse hidden sm:block"></div>
+            <div className="w-24 h-10 bg-slate-200 rounded-lg animate-pulse hidden sm:block"></div>
+            <div className="w-10 h-10 bg-slate-200 rounded-full animate-pulse"></div>
           </div>
         </div>
         
@@ -3230,25 +3230,25 @@ export default function ProjectDetailPage() {
           {/* Top Metric Cards Skeleton */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
              {[1, 2, 3, 4].map(i => (
-               <div key={i} className="bg-white h-24 rounded-2xl shadow-sm border border-[#e2e8f0] animate-pulse"></div>
+               <div key={i} className="bg-white h-24 rounded-2xl shadow-sm border border-slate-200 animate-pulse"></div>
              ))}
           </div>
 
           {/* Tabs Skeleton */}
           <div className="flex gap-2 overflow-hidden pb-2">
             {[1, 2, 3, 4, 5, 6].map(i => (
-              <div key={i} className="h-10 w-28 bg-[#e2e8f0] rounded-lg animate-pulse flex-shrink-0"></div>
+              <div key={i} className="h-10 w-28 bg-slate-200 rounded-lg animate-pulse flex-shrink-0"></div>
             ))}
           </div>
           
           {/* Main Content Area Skeleton */}
-          <div className="bg-white rounded-2xl shadow-sm border border-[#e2e8f0] p-6 flex-1 flex flex-col gap-4">
+          <div className="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 flex-1 flex flex-col gap-4">
              <div className="flex justify-between items-center mb-4">
-               <div className="h-8 w-64 bg-[#e2e8f0] rounded animate-pulse"></div>
-               <div className="h-8 w-32 bg-[#e2e8f0] rounded animate-pulse"></div>
+               <div className="h-8 w-64 bg-slate-200 rounded animate-pulse"></div>
+               <div className="h-8 w-32 bg-slate-200 rounded animate-pulse"></div>
              </div>
              {[1, 2, 3, 4, 5].map(i => (
-               <div key={i} className="h-20 w-full bg-[#f1f5f9] rounded-xl animate-pulse"></div>
+               <div key={i} className="h-20 w-full bg-slate-100 rounded-xl animate-pulse"></div>
              ))}
           </div>
         </div>
@@ -3259,47 +3259,41 @@ export default function ProjectDetailPage() {
   const role = user?.role;
 
   return (
-    <div className="relative min-h-screen bg-[#dbeafe] text-[#0f172a] p-1 md:p-2">
+    <div className="relative min-h-screen bg-slate-50/50 text-slate-900 p-1 md:p-2">
 
       <div className="relative z-10 flex flex-col gap-3 animated-fade">
       
       {/* NEW MODERN DASHBOARD LAYOUT */}
       
       {/* 1. PROJECT HEADER */}
-      <div className="relative bg-[#090f1d]/90 border border-white/10 p-4 md:p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs shadow-lg overflow-hidden">
-        <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-        <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-        <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-        <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-        <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
-        
+      <div className="relative bg-white border border-slate-200 p-4 md:p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs shadow-sm overflow-hidden">
         <div className="flex items-center gap-4 relative z-10 w-full md:w-auto">
           <button 
             onClick={() => router.push(`/dashboard/${role?.replace('_', '-')}`)}
-            className="p-2 rounded-lg bg-[#0d1527] border border-[#00f0ff]/20 text-[#00f0ff] hover:bg-[#1e293b] hover:border-[#00f0ff]/50 transition-all shadow-sm"
+            className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all shadow-sm"
             title="Return to Dashboard"
           >
             <ArrowLeft className="w-5 h-5" />
           </button>
           <div className="flex-1">
-            <h1 className="text-xl md:text-2xl font-bold text-white tracking-wide uppercase font-heading leading-tight flex items-center gap-2">
-              <Folder className="w-5 h-5 text-[#00f0ff]" />
-              PROJECT: {project.project_name} <span className="text-sm font-mono text-gray-400">({project.project_code})</span>
+            <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight uppercase font-heading leading-tight flex items-center gap-2">
+              <Folder className="w-5 h-5 text-amber-500" />
+              PROJECT: {project.project_name} <span className="text-sm font-mono text-slate-500">({project.project_code})</span>
             </h1>
-            <p className="text-sm text-gray-400 mt-1 font-mono tracking-wider">
-              CLIENT: <strong className="text-white">{project.customer_name}</strong>
+            <p className="text-sm text-slate-500 mt-1 font-medium tracking-wide">
+              CLIENT: <strong className="text-slate-900">{project.customer_name}</strong>
             </p>
           </div>
         </div>
 
         <div className="flex flex-col gap-2 relative z-10 w-full md:w-[350px]">
-           <div className="flex justify-between text-xs font-mono font-bold text-white tracking-wider">
+           <div className="flex justify-between text-xs font-mono font-bold text-slate-900 tracking-wider">
              <span>PROGRESS: {overallProgressPct}%</span>
-             <span className="text-[#00f0ff]">STAGES: {completedStagesCount} / {totalStagesCount}</span>
+             <span className="text-amber-700">STAGES: {completedStagesCount} / {totalStagesCount}</span>
            </div>
-           <div className="w-full h-3 bg-[#0d1527] rounded-full overflow-hidden border border-white/5">
+           <div className="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
               <div 
-                className="h-full bg-gradient-to-r from-[#2563eb] to-[#00f0ff] transition-all duration-700" 
+                className="h-full bg-amber-500 transition-all duration-700" 
                 style={{ width: `${overallProgressPct}%` }}
               />
            </div>
@@ -3308,7 +3302,7 @@ export default function ProjectDetailPage() {
       </div>
 
       {/* TABS ROW (Dynamic depending on role) */}
-      <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center border-b-2 border-[#93c5fd] pb-1 gap-2 mt-2">
+      <div className="flex flex-col lg:flex-row justify-between items-stretch lg:items-center border-b border-slate-200 pb-1 gap-2 mt-2">
         <div className="flex gap-1.5 overflow-x-auto scroll-container pb-1">
           {/* MANAGER & ADMIN TABS */}
           {(role === 'manager' || role === 'admin') && (
@@ -3317,10 +3311,10 @@ export default function ProjectDetailPage() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-300 relative border-2 ${
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
                     activeTab === tab
-                      ? 'border-[#2563eb] text-[#2563eb] bg-white shadow-md font-extrabold'
-                      : 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-white/60'
+                      ? 'border-amber-300 text-amber-900 bg-amber-50 shadow-sm font-extrabold'
+                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab.replace('-', ' ')}
@@ -3336,10 +3330,10 @@ export default function ProjectDetailPage() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-300 relative border-2 ${
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
                     activeTab === tab
-                      ? 'border-[#2563eb] text-[#2563eb] bg-white shadow-md font-extrabold'
-                      : 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-white/60'
+                      ? 'border-amber-300 text-amber-900 bg-amber-50 shadow-sm font-extrabold'
+                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab.replace('-', ' ')}
@@ -3355,10 +3349,10 @@ export default function ProjectDetailPage() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
-                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-300 relative border-2 ${
+                  className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
                     activeTab === tab
-                      ? 'border-[#2563eb] text-[#2563eb] bg-white shadow-md font-extrabold'
-                      : 'border-transparent text-[#64748b] hover:text-[#0f172a] hover:bg-white/60'
+                      ? 'border-amber-300 text-amber-900 bg-amber-50 shadow-sm font-extrabold'
+                      : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
                   {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab.replace('-', ' ')}
@@ -3373,15 +3367,15 @@ export default function ProjectDetailPage() {
           {activeTab === 'tasks' && tasks.length > 0 && (
             <button
               onClick={handleExportTasksCSV}
-              className="btn-secondary-sm text-[9.5px] font-bold tracking-widest font-mono uppercase border border-white/10 hover:border-[#00f0ff]/30 hover:text-[#00f0ff] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b101d]"
+              className="text-xs font-semibold border border-slate-300 hover:border-amber-300 hover:text-amber-700 text-slate-700 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white shadow-sm"
             >
-              <Download className="w-3.5 h-3.5 text-[#00f0ff]" /> Export Tasks (CSV)
+              <Download className="w-3.5 h-3.5 text-amber-600" /> Export Tasks (CSV)
             </button>
           )}
           {activeTab === 'tasks' && (role === 'team_leader' || role === 'manager') && (
             <button
               onClick={() => setIsAssignTaskOpen(true)}
-              className="px-3.5 py-2 text-[9.5px] font-bold tracking-widest font-mono uppercase bg-blue-600 hover:bg-blue-500 border border-blue-500/30 text-white rounded-lg shadow-[0_0_12px_rgba(37,99,235,0.15)] hover:shadow-[0_0_18px_rgba(37,99,235,0.3)] transition-all flex items-center gap-1.5"
+              className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wide bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg shadow-sm transition-all flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" /> Assign Task
             </button>
@@ -3389,7 +3383,7 @@ export default function ProjectDetailPage() {
           {activeTab === 'achievements' && role !== 'manager' && (
             <button
               onClick={() => setIsAddAchievementOpen(true)}
-              className="px-3.5 py-2 text-[9.5px] font-bold tracking-widest font-mono uppercase bg-blue-600 hover:bg-blue-500 border border-blue-500/30 text-white rounded-lg shadow-[0_0_12px_rgba(37,99,235,0.15)] hover:shadow-[0_0_18px_rgba(37,99,235,0.3)] transition-all flex items-center gap-1.5"
+              className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wide bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg shadow-sm transition-all flex items-center gap-1.5"
             >
               <Plus className="w-3.5 h-3.5" /> Add Achievement
             </button>
@@ -3397,29 +3391,29 @@ export default function ProjectDetailPage() {
           {activeTab === 'issues' && (
             <button
               onClick={() => setIsRaiseIssueOpen(true)}
-              className="px-3.5 py-2 text-[9.5px] font-bold tracking-widest font-mono uppercase bg-red-900/60 hover:bg-red-800 border border-red-500/30 text-white rounded-lg shadow-[0_0_12px_rgba(239,68,68,0.15)] hover:shadow-[0_0_18px_rgba(239,68,68,0.3)] transition-all flex items-center gap-1.5"
+              className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wide bg-red-600 hover:bg-red-700 text-white rounded-lg shadow-sm transition-all flex items-center gap-1.5"
             >
-              <Plus className="w-3.5 h-3.5 text-red-400" /> Log Issue / Lesson Learned
+              <Plus className="w-3.5 h-3.5" /> Log Issue / Lesson Learned
             </button>
           )}
           {activeTab === 'punch-points' && (
             <>
               <button
                 onClick={handleExportPunchPoints}
-                className="btn-secondary-sm text-[9.5px] font-bold tracking-widest font-mono uppercase border border-white/10 hover:border-[#00f0ff]/30 hover:text-[#00f0ff] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b101d]"
+                className="text-xs font-semibold border border-slate-300 hover:border-amber-300 hover:text-amber-700 text-slate-700 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white shadow-sm"
               >
-                <Download className="w-3.5 h-3.5 text-[#00f0ff]" /> Export
+                <Download className="w-3.5 h-3.5 text-amber-600" /> Export
               </button>
               <button
                 onClick={() => punchPointsFileInputRef.current?.click()}
                 disabled={isImportPunchPointsLoading}
-                className="btn-secondary-sm text-[9.5px] font-bold tracking-widest font-mono uppercase border border-white/10 hover:border-green-400/30 hover:text-green-400 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#0b101d]"
+                className="text-xs font-semibold border border-slate-300 hover:border-emerald-300 hover:text-emerald-700 text-slate-700 transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white shadow-sm"
               >
-                <Upload className="w-3.5 h-3.5 text-green-400" /> {isImportPunchPointsLoading ? 'Importing...' : 'Import'}
+                <Upload className="w-3.5 h-3.5 text-emerald-600" /> {isImportPunchPointsLoading ? 'Importing...' : 'Import'}
               </button>
               <button
                 onClick={() => { setPunchPointFormData({ status: 'Open' }); setIsPunchPointModalOpen(true); }}
-                className="px-3.5 py-2 text-[9.5px] font-bold tracking-widest font-mono uppercase bg-blue-600 hover:bg-blue-500 border border-blue-500/30 text-white rounded-lg shadow-[0_0_12px_rgba(37,99,235,0.15)] hover:shadow-[0_0_18px_rgba(37,99,235,0.3)] transition-all flex items-center gap-1.5"
+                className="px-3.5 py-2 text-xs font-semibold uppercase tracking-wide bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-lg shadow-sm transition-all flex items-center gap-1.5"
               >
                 <Plus className="w-3.5 h-3.5" /> Add Item
               </button>
@@ -3443,13 +3437,12 @@ export default function ProjectDetailPage() {
           {/* KPI CARDS ROW */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
              {[
-               { label: 'TASKS', value: kpiTasks, color: 'text-[#2563eb]', border: 'border-[#93c5fd]' },
-               { label: 'COMPLETE', value: kpiComplete, color: 'text-green-600', border: 'border-green-300' },
-               { label: 'PENDING', value: kpiPending, color: 'text-slate-500', border: 'border-slate-300' },
-               { label: 'OVERDUE', value: kpiOverdue, color: 'text-red-500', border: 'border-red-300' }
+               { label: 'TASKS', value: kpiTasks, color: 'text-amber-700', border: 'border-amber-200 hover:border-amber-300' },
+               { label: 'COMPLETE', value: kpiComplete, color: 'text-emerald-700', border: 'border-emerald-200 hover:border-emerald-300' },
+               { label: 'PENDING', value: kpiPending, color: 'text-slate-700', border: 'border-slate-200 hover:border-slate-300' },
+               { label: 'OVERDUE', value: kpiOverdue, color: 'text-red-700', border: 'border-red-200 hover:border-red-300' }
              ].map((kpi, idx) => (
-                <div key={idx} className={`bg-white border ${kpi.border} p-3 rounded-lg flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-[#dbeafe] transition-all`}>
-                   <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-50 transition-opacity" />
+                <div key={idx} className={`bg-white border ${kpi.border} p-3 rounded-xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-slate-50 transition-all`}>
                    <span className="text-[10px] font-bold tracking-widest text-slate-500 mb-1">{kpi.label}</span>
                    <span className={`text-3xl font-black font-mono tracking-tighter ${kpi.color}`}>{kpi.value}</span>
                 </div>
@@ -3462,9 +3455,9 @@ export default function ProjectDetailPage() {
             <div className="col-span-1 lg:col-span-8 flex flex-col gap-4">
               
               {/* STAGE PROGRESS VERTICAL */}
-              <div className="bg-white border border-[#93c5fd] p-5 rounded-xl shadow-sm relative overflow-hidden">
-                <h3 className="font-bold text-sm text-[#0f172a] font-heading tracking-wide uppercase flex items-center gap-2 mb-4">
-                  <CheckCircle className="w-4 h-4 text-[#2563eb]" />
+              <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm relative overflow-hidden">
+                <h3 className="font-bold text-sm text-slate-900 font-heading tracking-wide uppercase flex items-center gap-2 mb-4">
+                  <CheckCircle className="w-4 h-4 text-amber-600" />
                   Project Stage Progress
                 </h3>
                 
@@ -3501,30 +3494,30 @@ export default function ProjectDetailPage() {
                          {/* Flow line & Node */}
                          <div className="relative flex flex-col items-center">
                             <div className={`w-6 h-6 rounded-md flex items-center justify-center font-bold text-[10px] z-10 border-2 ${
-                               isCompleted ? 'bg-green-100 border-green-500 text-green-700' :
-                               isInProgress ? 'bg-blue-100 border-blue-500 text-blue-700' :
+                               isCompleted ? 'bg-emerald-50 border-emerald-500 text-emerald-700' :
+                               isInProgress ? 'bg-amber-50 border-amber-500 text-amber-700' :
                                'bg-slate-100 border-slate-300 text-slate-500'
                             }`}>
                                {isCompleted ? '✓' : isInProgress ? '◐' : '○'}
                             </div>
                             {index < STAGE_ORDER.length - 1 && (
-                               <div className={`w-0.5 flex-1 my-1 ${isCompleted ? 'bg-green-400' : 'bg-slate-300'}`} />
+                               <div className={`w-0.5 flex-1 my-1 ${isCompleted ? 'bg-emerald-400' : 'bg-slate-200'}`} />
                             )}
                          </div>
                          
                          {/* Stage Info */}
-                         <div className={`pb-4 flex-1 ${isCompleted ? 'opacity-80' : isInProgress ? 'opacity-100' : 'opacity-60'}`}>
-                            <h4 className="font-bold text-xs text-[#0f172a] uppercase tracking-wider">{stageName}</h4>
+                         <div className={`pb-4 flex-1 ${isCompleted ? 'opacity-85' : isInProgress ? 'opacity-100' : 'opacity-65'}`}>
+                            <h4 className="font-bold text-xs text-slate-900 uppercase tracking-wider">{stageName}</h4>
                             <div className="flex items-center gap-4 mt-1 text-[10px] font-mono font-bold text-slate-500">
-                               <span className={isCompleted ? 'text-green-600' : isInProgress ? 'text-blue-600' : ''}>{pct}% Complete</span>
+                               <span className={isCompleted ? 'text-emerald-700' : isInProgress ? 'text-amber-700' : ''}>{pct}% Complete</span>
                                <span>{stageKpiComplete} / {stageKpiTasks || 0} Tasks</span>
                                {matchingStages.length > 0 && matchingStages[0].updated_at && (
                                  <span className="text-slate-400">Updated: {new Date(matchingStages[0].updated_at).toLocaleDateString('en-GB').replace(/\//g, ':')}</span>
                                )}
                             </div>
                             {/* Inner progress bar */}
-                            <div className="w-full max-w-sm h-1.5 bg-[#dbeafe] rounded-full mt-2 overflow-hidden">
-                               <div className={`h-full ${isCompleted ? 'bg-green-500' : 'bg-[#2563eb]'}`} style={{ width: `${pct}%` }} />
+                            <div className="w-full max-w-sm h-1.5 bg-slate-100 rounded-full mt-2 overflow-hidden">
+                               <div className={`h-full ${isCompleted ? 'bg-emerald-500' : 'bg-amber-500'}`} style={{ width: `${pct}%` }} />
                             </div>
                          </div>
                       </div>
@@ -3534,24 +3527,24 @@ export default function ProjectDetailPage() {
               </div>
 
               {/* TEAM INFORMATION COMPACT */}
-              <div className="bg-white border border-[#93c5fd] p-5 rounded-xl shadow-sm relative overflow-hidden flex flex-col gap-4">
+              <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm relative overflow-hidden flex flex-col gap-4">
                  <div className="flex justify-between items-center">
-                   <h3 className="font-bold text-sm text-[#0f172a] font-heading tracking-wide uppercase flex items-center gap-2">
-                     <Users className="w-4 h-4 text-purple-600" />
+                   <h3 className="font-bold text-sm text-slate-900 font-heading tracking-wide uppercase flex items-center gap-2">
+                     <Users className="w-4 h-4 text-amber-600" />
                      Team Information
                    </h3>
-                   <button className="text-[10px] text-purple-600 hover:text-purple-700 font-bold uppercase tracking-wider underline underline-offset-2">View All</button>
+                   <button className="text-[10px] text-amber-700 hover:text-amber-800 font-bold uppercase tracking-wider underline underline-offset-2">View All</button>
                  </div>
                  
                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                      {/* Leader */}
                     <div>
-                       <div className="flex justify-between items-center mb-2 border-b border-[#93c5fd] pb-1">
+                       <div className="flex justify-between items-center mb-2 border-b border-slate-200 pb-1">
                          <span className="text-[9px] font-bold text-slate-500 tracking-widest uppercase block">Team Leader</span>
                          {(role === 'manager') && (
                            <button 
                              onClick={() => setIsEditingTeamLeader(!isEditingTeamLeader)} 
-                             className="text-[9px] text-[#2563eb] hover:text-[#1d4ed8] font-bold tracking-wider underline"
+                             className="text-[9px] text-amber-700 hover:text-amber-800 font-bold tracking-wider underline"
                            >
                              {isEditingTeamLeader ? 'Cancel' : 'Edit'}
                            </button>
@@ -3562,7 +3555,7 @@ export default function ProjectDetailPage() {
                          <select
                            value={project.assigned_team_leader_id || ''}
                            onChange={(e) => handleUpdateTeamLeader(e.target.value)}
-                           className="w-full text-xs p-2 border border-slate-300 rounded focus:ring-2 focus:ring-[#2563eb] outline-none bg-slate-50 text-slate-800"
+                           className="w-full text-xs p-2 border border-slate-300 rounded focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none bg-slate-50 text-slate-900"
                          >
                            <option value="">-- Unassigned --</option>
                            {allUsers.filter(u => u.role === 'team_leader').map(tl => (
@@ -3571,11 +3564,11 @@ export default function ProjectDetailPage() {
                          </select>
                        ) : (
                          project.assigned_team_leader_id ? (
-                           <div className="flex items-center gap-3 bg-white p-2 rounded-lg border border-[#bfdbfe]">
-                              <div className="w-8 h-8 rounded bg-purple-100 border border-purple-300 text-purple-700 flex items-center justify-center font-bold text-xs">
+                           <div className="flex items-center gap-3 bg-slate-50 p-2 rounded-lg border border-slate-200">
+                              <div className="w-8 h-8 rounded bg-purple-50 border border-purple-200 text-purple-700 flex items-center justify-center font-bold text-xs">
                                  {getInitials(getUserName(project.assigned_team_leader_id) || 'TL')}
                               </div>
-                              <span className="text-xs font-bold text-[#0f172a]">{getUserName(project.assigned_team_leader_id)}</span>
+                              <span className="text-xs font-bold text-slate-900">{getUserName(project.assigned_team_leader_id)}</span>
                            </div>
                          ) : (
                            <span className="text-xs font-mono text-slate-400 italic">Not Assigned</span>
@@ -3585,12 +3578,12 @@ export default function ProjectDetailPage() {
                     
                     {/* Members */}
                     <div>
-                       <div className="flex justify-between items-center mb-2 border-b border-[#93c5fd] pb-1">
+                       <div className="flex justify-between items-center mb-2 border-b border-slate-200 pb-1">
                          <span className="text-[9px] font-bold text-slate-500 tracking-widest uppercase block">Team Members ({projectMembers.length})</span>
                          {(role === 'team_leader' || role === 'manager') && (
                            <button 
                              onClick={() => setIsAssignMemberOpen(true)} 
-                             className="text-[9px] text-[#2563eb] hover:text-[#1d4ed8] font-bold tracking-wider underline"
+                             className="text-[9px] text-amber-700 hover:text-amber-800 font-bold tracking-wider underline"
                            >
                              Add Member
                            </button>
@@ -3598,15 +3591,15 @@ export default function ProjectDetailPage() {
                        </div>
                        <div className="flex flex-wrap gap-2">
                           {projectMembers.length > 0 ? projectMembers.map(m => (
-                            <div key={m.id} className="flex items-center gap-2 bg-white pr-3 p-1 rounded-full border border-[#bfdbfe] hover:border-[#93c5fd] transition-colors group">
-                               <div className="w-6 h-6 rounded-full bg-blue-100 border border-blue-300 text-blue-700 flex items-center justify-center font-bold text-[9px]">
+                            <div key={m.id} className="flex items-center gap-2 bg-white pr-3 p-1 rounded-full border border-slate-200 hover:border-amber-300 transition-colors group">
+                               <div className="w-6 h-6 rounded-full bg-amber-50 border border-amber-200 text-amber-700 flex items-center justify-center font-bold text-[9px]">
                                   {getInitials(m.name || 'M')}
                                </div>
-                               <span className="text-[10px] font-bold text-[#0f172a]">{m.name || 'Unknown'}</span>
+                               <span className="text-[10px] font-bold text-slate-900">{m.name || 'Unknown'}</span>
                                {(role === 'team_leader' || role === 'manager') && (
                                  <button
                                    onClick={() => handleRemoveMember(m.id)}
-                                   className="text-red-400 hover:text-red-600 hover:bg-red-50 p-0.5 rounded-full transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
+                                   className="text-red-500 hover:text-red-700 hover:bg-red-50 p-0.5 rounded-full transition-colors opacity-0 group-hover:opacity-100 focus:opacity-100"
                                    title="Remove member"
                                  >
                                    <X className="w-3 h-3" />
@@ -3629,18 +3622,18 @@ export default function ProjectDetailPage() {
                   tasks.every(t => t.status === 'closed' || t.status === 'approved_by_manager');
 
                 return (
-                  <div className="bg-white border border-[#93c5fd] p-5 rounded-xl shadow-sm relative overflow-hidden flex justify-between items-center">
+                  <div className="bg-white border border-slate-200 p-5 rounded-xl shadow-sm relative overflow-hidden flex justify-between items-center">
                     <div>
-                      <h3 className="font-bold text-sm text-[#0f172a] font-heading tracking-wide uppercase">Project Status</h3>
+                      <h3 className="font-bold text-sm text-slate-900 font-heading tracking-wide uppercase">Project Status</h3>
                       <div className="flex items-center gap-4 mt-2 text-xs font-bold">
-                          <label className="flex items-center gap-1.5 cursor-pointer text-[#2563eb]">
-                            <input type="radio" name="proj_status" defaultChecked={project.status === 'active'} className="accent-blue-600" /> Active
+                          <label className="flex items-center gap-1.5 cursor-pointer text-amber-700">
+                            <input type="radio" name="proj_status" defaultChecked={project.status === 'active'} className="accent-amber-500" /> Active
                           </label>
                           <label className="flex items-center gap-1.5 cursor-pointer text-slate-500">
                             <input type="radio" name="proj_status" className="accent-slate-500" /> On Hold
                           </label>
-                          <label className="flex items-center gap-1.5 cursor-pointer text-green-600 opacity-60 pointer-events-none">
-                            <input type="radio" name="proj_status" defaultChecked={project.status === 'completed'} disabled={!isProjectCompletable} className="accent-green-600" /> Completed
+                          <label className="flex items-center gap-1.5 cursor-pointer text-emerald-700 opacity-60 pointer-events-none">
+                            <input type="radio" name="proj_status" defaultChecked={project.status === 'completed'} disabled={!isProjectCompletable} className="accent-emerald-600" /> Completed
                           </label>
                       </div>
                     </div>
@@ -3648,7 +3641,7 @@ export default function ProjectDetailPage() {
                     <button 
                       onClick={() => handleUpdateProjectStatus('completed')}
                       disabled={!isProjectCompletable || project.status === 'completed'}
-                      className="px-6 py-3 bg-green-600 hover:bg-green-700 disabled:bg-slate-300 disabled:text-slate-500 text-white font-black uppercase tracking-widest rounded-lg shadow-sm transition-all"
+                      className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-200 disabled:text-slate-500 text-white font-black uppercase tracking-widest rounded-lg shadow-sm transition-all"
                     >
                       {project.status === 'completed' ? 'ALREADY COMPLETED' : 'COMPLETE PROJECT'}
                     </button>
@@ -3662,21 +3655,21 @@ export default function ProjectDetailPage() {
             <div className="col-span-1 lg:col-span-4 flex flex-col gap-4">
               
               {/* RECENT ACTIVITY */}
-              <div className="bg-white border border-[#93c5fd] p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col h-[350px]">
-                 <h3 className="font-bold text-xs text-[#0f172a] font-heading tracking-wide uppercase flex items-center gap-2 mb-4 border-b border-[#93c5fd] pb-2">
-                   <Activity className="w-3.5 h-3.5 text-orange-500" />
+              <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col h-[350px]">
+                 <h3 className="font-bold text-xs text-slate-900 font-heading tracking-wide uppercase flex items-center gap-2 mb-4 border-b border-slate-200 pb-2">
+                   <Activity className="w-3.5 h-3.5 text-amber-600" />
                    Recent Activity
                  </h3>
                  <div className="flex-1 overflow-y-auto scroll-container pr-2 flex flex-col gap-3">
                    {recentActivityList.length > 0 ? recentActivityList.slice(0, 20).map((act, i) => (
                       <div key={i} className="flex gap-3">
                          <div className="flex flex-col items-center">
-                            <div className={`w-2 h-2 rounded-full mt-1 ${act.isRev ? 'bg-blue-500' : 'bg-green-500'}`} />
-                            {i < Math.min(20, recentActivityList.length) - 1 && <div className="w-[1px] flex-1 bg-[#93c5fd] my-1" />}
+                            <div className={`w-2 h-2 rounded-full mt-1 ${act.isRev ? 'bg-amber-500' : 'bg-emerald-500'}`} />
+                            {i < Math.min(20, recentActivityList.length) - 1 && <div className="w-[1px] flex-1 bg-slate-200 my-1" />}
                          </div>
                          <div className="flex-1 pb-3">
                             <div className="flex justify-between items-start">
-                              <span className="text-[10px] font-bold text-[#0f172a] uppercase">{act.status || act.description}</span>
+                              <span className="text-[10px] font-bold text-slate-900 uppercase">{act.status || act.description}</span>
                               <span className="text-[8px] font-mono text-slate-500">{parseSafeDate(act.date).toLocaleDateString('en-GB').replace(/\//g, ':')}</span>
                             </div>
                             <p className="text-[9px] text-slate-600 mt-0.5 leading-tight">{act.point}</p>
@@ -3690,31 +3683,31 @@ export default function ProjectDetailPage() {
               </div>
 
               {/* LATEST REVISIONS */}
-              <div className="bg-white border border-[#93c5fd] p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col">
-                 <h3 className="font-bold text-xs text-[#0f172a] font-heading tracking-wide uppercase flex items-center gap-2 mb-3 border-b border-[#93c5fd] pb-2">
-                   <FileText className="w-3.5 h-3.5 text-[#2563eb]" />
+              <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col">
+                 <h3 className="font-bold text-xs text-slate-900 font-heading tracking-wide uppercase flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                   <FileText className="w-3.5 h-3.5 text-amber-600" />
                    Latest Revisions
                  </h3>
                  <div className="flex flex-col gap-2">
                    {latestRevisionsList.length > 0 ? latestRevisionsList.slice(0, 4).map((rev, i) => (
-                      <div key={i} className="flex justify-between items-center bg-white p-2 rounded border border-[#bfdbfe]">
+                      <div key={i} className="flex justify-between items-center bg-slate-50 p-2 rounded border border-slate-200">
                          <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-[#0f172a] truncate max-w-[150px]" title={rev.point}>{rev.point}</span>
+                            <span className="text-[10px] font-bold text-slate-900 truncate max-w-[150px]" title={rev.point}>{rev.point}</span>
                             <span className="text-[8px] text-slate-500">{parseSafeDate(rev.dateReceived).toLocaleDateString('en-GB').replace(/\//g, ':')}</span>
                          </div>
-                         <span className="text-[9px] font-bold font-mono text-[#2563eb] bg-blue-100 px-2 py-0.5 rounded">Rev.{rev.revisionNumber}</span>
+                         <span className="text-[9px] font-bold font-mono text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded">Rev.{rev.revisionNumber}</span>
                       </div>
                    )) : (
                       <span className="text-[10px] font-mono text-slate-400 italic block text-center my-2">No revisions found</span>
                    )}
-                   <button className="text-[9px] text-[#2563eb] font-bold uppercase tracking-wider hover:text-blue-700 mt-1 w-full text-center">View Revision History</button>
+                   <button className="text-[9px] text-amber-700 font-bold uppercase tracking-wider hover:text-amber-800 mt-1 w-full text-center">View Revision History</button>
                  </div>
               </div>
 
               {/* UPCOMING TARGET DATES */}
-              <div className="bg-white border border-[#93c5fd] p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col">
-                 <h3 className="font-bold text-xs text-[#0f172a] font-heading tracking-wide uppercase flex items-center gap-2 mb-3 border-b border-[#93c5fd] pb-2">
-                   <Calendar className="w-3.5 h-3.5 text-pink-500" />
+              <div className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm relative overflow-hidden flex flex-col">
+                 <h3 className="font-bold text-xs text-slate-900 font-heading tracking-wide uppercase flex items-center gap-2 mb-3 border-b border-slate-200 pb-2">
+                   <Calendar className="w-3.5 h-3.5 text-amber-600" />
                    Upcoming Targets
                  </h3>
                  <div className="flex flex-col gap-2">
@@ -3722,14 +3715,14 @@ export default function ProjectDetailPage() {
                       const daysLeft = Math.ceil((parseSafeDate(td.date).getTime() - new Date().getTime()) / (1000 * 3600 * 24));
                       const isToday = daysLeft === 0;
                       return (
-                      <div key={i} className="flex justify-between items-center bg-white p-2 rounded border border-[#bfdbfe]">
+                      <div key={i} className="flex justify-between items-center bg-slate-50 p-2 rounded border border-slate-200">
                          <div className="flex flex-col">
-                            <span className="text-[10px] font-bold text-[#0f172a] truncate max-w-[150px]" title={td.title}>{td.title}</span>
+                            <span className="text-[10px] font-bold text-slate-900 truncate max-w-[150px]" title={td.title}>{td.title}</span>
                             <span className="text-[8px] text-slate-500 truncate max-w-[150px]">{td.stage}</span>
                          </div>
                          <div className="flex flex-col items-end">
-                            <span className="text-[9px] font-bold font-mono text-pink-600">{parseSafeDate(td.date).toLocaleDateString('en-GB').replace(/\//g, ':')}</span>
-                            <span className={`text-[8px] font-bold ${isToday ? 'text-orange-500' : 'text-slate-400'}`}>{isToday ? 'TODAY' : `${daysLeft} days`}</span>
+                            <span className="text-[9px] font-bold font-mono text-amber-700">{parseSafeDate(td.date).toLocaleDateString('en-GB').replace(/\//g, ':')}</span>
+                            <span className={`text-[8px] font-bold ${isToday ? 'text-orange-600' : 'text-slate-400'}`}>{isToday ? 'TODAY' : `${daysLeft} days`}</span>
                          </div>
                       </div>
                    )}) : (
@@ -3807,13 +3800,13 @@ export default function ProjectDetailPage() {
         return (
           <div className="flex flex-col gap-6">
             {/* Engineering Canvas board container */}
-            <div className="bg-white p-6 md:p-8 rounded-2xl border-2 border-[#93c5fd] relative overflow-x-hidden overflow-y-scroll max-h-[85vh] scroll-container-light shadow-lg">
+            <div className="bg-white p-6 md:p-8 rounded-2xl border border-slate-200 relative overflow-x-hidden overflow-y-scroll max-h-[85vh] scroll-container-light shadow-sm">
 
               <div className="relative z-10 flex flex-col gap-6">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b-2 border-[#93c5fd] pb-4">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-200 pb-4">
                   <div>
-                    <h3 className="font-bold text-base text-[#0f172a] font-heading tracking-wide">Project Execution Flow</h3>
+                    <h3 className="font-bold text-base text-slate-900 font-heading tracking-wide">Project Execution Flow</h3>
                   </div>
                   
                   <div className="flex items-center gap-3.5 flex-wrap">
@@ -3821,24 +3814,24 @@ export default function ProjectDetailPage() {
                     {isUserAuthorized && (
                       <button
                         onClick={() => setIsAddLineOpen(true)}
-                        className="px-4 py-2 text-xs font-bold tracking-wide bg-[#2563eb] hover:bg-[#1d4ed8] text-white flex items-center gap-1.5 rounded-xl transition-all duration-300 active:scale-95 shadow-md hover:shadow-lg"
+                        className="px-4 py-2 text-xs font-bold tracking-wide bg-amber-500 hover:bg-amber-400 text-slate-950 flex items-center gap-1.5 rounded-xl transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         <Plus className="w-4 h-4" /> Add Line
                       </button>
                     )}
  
-                    <div className="flex gap-3 text-[9px] font-bold bg-white border-2 border-[#93c5fd] px-3 py-1.5 rounded-xl shadow-sm uppercase tracking-wider">
+                    <div className="flex gap-3 text-[9px] font-bold bg-slate-50 border border-slate-200 px-3 py-1.5 rounded-xl shadow-sm uppercase tracking-wider">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-green-500 flex-shrink-0" />
-                        <span className="text-green-700">Completed</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 flex-shrink-0" />
+                        <span className="text-emerald-700">Completed</span>
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <span className="w-2.5 h-2.5 rounded-full bg-orange-400 flex-shrink-0" />
-                        <span className="text-orange-600">In Progress</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-amber-500 flex-shrink-0" />
+                        <span className="text-amber-700">In Progress</span>
                       </div>
                       <div className="flex items-center gap-1.5">
                         <span className="w-2.5 h-2.5 rounded-full bg-slate-300 border border-slate-400 flex-shrink-0" />
-                        <span className="text-slate-500">Pending</span>
+                        <span className="text-slate-600">Pending</span>
                       </div>
                     </div>
                   </div>
@@ -3847,14 +3840,14 @@ export default function ProjectDetailPage() {
                 
                 {/* --- INLINE CHECKLIST MANAGER --- */}
                 {selectedStageForSubTasks && subTasksData ? (
-                <div className="bg-white p-4 md:p-5 rounded-2xl shadow-xl flex flex-col gap-2 mb-4 relative">
-                  <div className="flex flex-col md:flex-row justify-between items-center border-b border-gray-200 pb-2 gap-4">
+                <div className="bg-white p-4 md:p-5 rounded-2xl border border-slate-200 shadow-lg flex flex-col gap-2 mb-4 relative">
+                  <div className="flex flex-col md:flex-row justify-between items-center border-b border-slate-200 pb-2 gap-4">
                     <div className="flex-1 w-full">
-                      <h3 className="font-bold text-base text-[#0f172a] uppercase tracking-wider flex items-center gap-2">
-                        <span className="w-2 h-4 bg-[#2563eb] inline-block rounded-full animate-pulse" />
+                      <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                        <span className="w-2 h-4 bg-amber-500 inline-block rounded-full animate-pulse" />
                         {selectedStageForSubTasks.stage_name.includes(' - ') ? selectedStageForSubTasks.stage_name.split(' - ')[1] : selectedStageForSubTasks.stage_name} Checklist
                       </h3>
-                      <span className="text-xs text-[#64748b] font-bold uppercase tracking-widest block mt-1">
+                      <span className="text-xs text-slate-500 font-bold uppercase tracking-widest block mt-1">
                         Stage: {selectedStageForSubTasks.stage_name}
                       </span>
                     </div>
@@ -3863,7 +3856,7 @@ export default function ProjectDetailPage() {
                       <button
                         type="button"
                         onClick={() => setIsOverallStatusOpen(true)}
-                        className="px-4 py-2 text-xs font-bold bg-white text-[#2563eb] border-2 border-[#93c5fd] rounded-xl hover:bg-[#dbeafe] transition-all flex items-center gap-2 shadow-sm"
+                        className="px-4 py-2 text-xs font-bold bg-white text-amber-800 border border-amber-300 rounded-xl hover:bg-amber-50 transition-all flex items-center gap-2 shadow-sm"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                         Overall Status
@@ -3878,7 +3871,7 @@ export default function ProjectDetailPage() {
                           setSelectedStageForSubTasks(null);
                           setSubTasksData(null);
                         }}
-                        className="px-4 py-2 text-xs font-bold bg-white text-[#64748b] border-2 border-[#e2e8f0] rounded-xl hover:bg-[#f1f5f9] transition-all"
+                        className="px-4 py-2 text-xs font-bold bg-white text-slate-700 border border-slate-300 rounded-xl hover:bg-slate-50 transition-all"
                       >
                         Back
                       </button>
@@ -3886,7 +3879,7 @@ export default function ProjectDetailPage() {
                         type="button"
                         onClick={handleSaveSubTasks}
                         disabled={subTaskSaveLoading}
-                        className="px-4 py-2 text-xs font-bold bg-[#2563eb] text-white border-2 border-[#2563eb] rounded-xl hover:bg-[#1d4ed8] transition-all flex items-center gap-2"
+                        className="px-4 py-2 text-xs font-bold bg-amber-500 text-slate-950 border border-amber-500 rounded-xl hover:bg-amber-400 transition-all flex items-center gap-2 shadow-sm"
                       >
                         {subTaskSaveLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save'}
                       </button>
@@ -3922,35 +3915,35 @@ export default function ProjectDetailPage() {
                     const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
                     return (
                       <div className="grid grid-cols-3 md:grid-cols-5 gap-3">
-                        <div className="bg-white border border-[#bfdbfe] rounded-xl p-3 shadow-sm flex flex-col justify-center">
-                          <span className="text-[10px] text-[#64748b] font-bold uppercase tracking-widest">Progress</span>
+                        <div className="bg-white border border-amber-200 rounded-xl p-3 shadow-sm flex flex-col justify-center">
+                          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Progress</span>
                           <div className="flex items-end gap-2 mt-1">
-                            <span className="text-xl font-bold text-[#2563eb] leading-none">{pct}%</span>
-                            <span className="text-xs text-[#64748b] font-semibold mb-0.5">{completed}/{total}</span>
+                            <span className="text-xl font-bold text-amber-700 leading-none">{pct}%</span>
+                            <span className="text-xs text-slate-500 font-semibold mb-0.5">{completed}/{total}</span>
                           </div>
                         </div>
-                        <div className="bg-white border border-[#e2e8f0] rounded-xl p-3 shadow-sm flex flex-col justify-center">
-                          <span className="text-[10px] text-[#64748b] font-bold uppercase tracking-widest">Pending</span>
+                        <div className="bg-white border border-slate-200 rounded-xl p-3 shadow-sm flex flex-col justify-center">
+                          <span className="text-[10px] text-slate-500 font-bold uppercase tracking-widest">Pending</span>
                           <div className="flex items-end gap-2 mt-1">
-                            <span className="text-xl font-bold text-[#64748b] leading-none">{pending}</span>
+                            <span className="text-xl font-bold text-slate-700 leading-none">{pending}</span>
                           </div>
                         </div>
-                        <div className="bg-white border border-[#bfdbfe] rounded-xl p-3 shadow-sm flex flex-col justify-center">
-                          <span className="text-[10px] text-[#2563eb] font-bold uppercase tracking-widest">In Progress</span>
+                        <div className="bg-white border border-amber-200 rounded-xl p-3 shadow-sm flex flex-col justify-center">
+                          <span className="text-[10px] text-amber-700 font-bold uppercase tracking-widest">In Progress</span>
                           <div className="flex items-end gap-2 mt-1">
-                            <span className="text-xl font-bold text-[#2563eb] leading-none">{inProgress}</span>
+                            <span className="text-xl font-bold text-amber-700 leading-none">{inProgress}</span>
                           </div>
                         </div>
-                        <div className="bg-white border border-[#a7f3d0] rounded-xl p-3 shadow-sm flex flex-col justify-center">
-                          <span className="text-[10px] text-[#059669] font-bold uppercase tracking-widest">Completed</span>
+                        <div className="bg-white border border-emerald-200 rounded-xl p-3 shadow-sm flex flex-col justify-center">
+                          <span className="text-[10px] text-emerald-700 font-bold uppercase tracking-widest">Completed</span>
                           <div className="flex items-end gap-2 mt-1">
-                            <span className="text-xl font-bold text-[#059669] leading-none">{completed}</span>
+                            <span className="text-xl font-bold text-emerald-700 leading-none">{completed}</span>
                           </div>
                         </div>
                         <div className="bg-white border border-red-200 rounded-xl p-3 shadow-sm flex flex-col justify-center">
-                          <span className="text-[10px] text-red-600 font-bold uppercase tracking-widest">Delayed</span>
+                          <span className="text-[10px] text-red-700 font-bold uppercase tracking-widest">Delayed</span>
                           <div className="flex items-end gap-2 mt-1">
-                            <span className="text-xl font-bold text-red-600 leading-none">{delayed}</span>
+                            <span className="text-xl font-bold text-red-700 leading-none">{delayed}</span>
                           </div>
                         </div>
                       </div>
@@ -3962,7 +3955,7 @@ export default function ProjectDetailPage() {
                     <button
                       type="button"
                       onClick={() => setIsOverallStatusOpen(true)}
-                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-[#2563eb] border border-[#93c5fd] rounded-lg hover:bg-[#dbeafe] transition-all flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-amber-800 border border-amber-300 rounded-lg hover:bg-amber-50 transition-all flex items-center gap-1.5 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                       Overall Status
@@ -4006,7 +3999,7 @@ export default function ProjectDetailPage() {
                         setSubTasksData(updated);
                         logActivity('Activity Added', { activity: customTaskName, stage_name: selectedStageForSubTasks.stage_name });
                       }}
-                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-[#2563eb] border border-[#93c5fd] rounded-lg hover:bg-[#dbeafe] transition-all flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 text-[11px] font-bold bg-amber-500 text-slate-950 border border-amber-500 rounded-lg hover:bg-amber-400 transition-all flex items-center gap-1.5 shadow-sm"
                     >
                       <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4v16m8-8H4"></path></svg>
                       Add Activity
@@ -4014,23 +4007,23 @@ export default function ProjectDetailPage() {
                     <button
                       type="button"
                       onClick={() => fileInputRef.current?.click()}
-                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-[#475569] border border-[#cbd5e1] rounded-lg hover:bg-[#f8fafc] transition-all flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-all flex items-center gap-1.5 shadow-sm"
                     >
-                      <svg className="w-3.5 h-3.5 text-blue-600 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                      <svg className="w-3.5 h-3.5 text-amber-600 rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                       Import
                     </button>
                     <button
                       type="button"
                       onClick={exportToExcel}
-                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-[#475569] border border-[#cbd5e1] rounded-lg hover:bg-[#f8fafc] transition-all flex items-center gap-1.5 shadow-sm"
+                      className="px-3 py-1.5 text-[11px] font-bold bg-white text-slate-700 border border-slate-300 rounded-lg hover:bg-slate-50 transition-all flex items-center gap-1.5 shadow-sm"
                     >
-                      <svg className="w-3.5 h-3.5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                      <svg className="w-3.5 h-3.5 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                       Export
                     </button>
                   </div>
 
                   {/* Checklist items Header */}
-                  <div className="flex items-center text-[9px] font-bold text-gray-400 uppercase tracking-widest px-4 pb-1.5 border-b-2 border-[#93c5fd]/30 mt-2 gap-4">
+                  <div className="flex items-center text-[9px] font-bold text-slate-500 uppercase tracking-widest px-4 pb-1.5 border-b border-slate-200 mt-2 gap-4">
                     <div className="w-[30px] shrink-0 text-center">ID</div>
                     <div className="flex-1 min-w-[200px]">ACTIVITY / CHECKPOINT</div>
                     <div className="w-[80px] shrink-0 text-center hidden lg:block">REVISION</div>
@@ -4052,11 +4045,11 @@ export default function ProjectDetailPage() {
                       const isDelayed = isTaskDelayed(task.targetDate, task.status);
 
                       return (
-                        <div key={index} className={`border-b transition-all py-2.5 px-4 flex flex-col gap-1.5 group ${isDelayed ? 'bg-red-50 border-red-200 hover:bg-red-100' : 'border-[#93c5fd]/20 hover:bg-[#93c5fd]/5'}`}>
+                        <div key={index} className={`border-b transition-all py-2.5 px-4 flex flex-col gap-1.5 group ${isDelayed ? 'bg-red-50 border-red-200 hover:bg-red-100/70' : 'border-slate-200 hover:bg-slate-50'}`}>
                           <div className="flex flex-wrap sm:flex-nowrap items-center gap-4">
                             {/* ID */}
                             <div className="w-[30px] shrink-0 flex justify-center">
-                              <div className="w-6 h-6 rounded-full bg-emerald-500/10 text-emerald-600 font-bold flex items-center justify-center text-[10px]">
+                              <div className="w-6 h-6 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold flex items-center justify-center text-[10px]">
                                 {index + 1}
                               </div>
                             </div>
@@ -4066,7 +4059,7 @@ export default function ProjectDetailPage() {
                               <button
                                 type="button"
                                 onClick={() => setExpandedTasks(prev => ({ ...prev, [index]: expandedTasks[index] === false ? true : false }))}
-                                className="text-[12px] font-mono text-[#2563eb] hover:text-[#1d4ed8] font-bold w-4 h-4 flex items-center justify-center rounded transition-colors shrink-0"
+                                className="text-[12px] font-mono text-amber-700 hover:text-amber-800 font-bold w-4 h-4 flex items-center justify-center rounded transition-colors shrink-0"
                               >
                                 {expandedTasks[index] !== false ? '▼' : '▶'}
                               </button>
@@ -4077,7 +4070,7 @@ export default function ProjectDetailPage() {
                                   setNewSubItemData({ name: '', targetDate: '' });
                                   setIsAddSubItemModalOpen(true);
                                 }}
-                                className="w-4 h-4 rounded bg-white hover:bg-[#dbeafe] text-[#2563eb] border border-[#bfdbfe] font-bold flex items-center justify-center transition-all shadow-sm shrink-0 text-[10px]"
+                                className="w-4 h-4 rounded bg-white hover:bg-amber-50 text-amber-700 border border-amber-300 font-bold flex items-center justify-center transition-all shadow-sm shrink-0 text-[10px]"
                                 title="Add Sub Item"
                               >
                                 +
@@ -4095,11 +4088,11 @@ export default function ProjectDetailPage() {
                                   }}
                                   title={task.isNew ? "Click to edit activity name" : undefined}
                                   className={`col-start-1 row-start-1 bg-transparent outline-none rounded px-1.5 py-0.5 -ml-1.5 text-xs w-full transition-colors resize-none overflow-hidden ${
-                                    task.isNew ? "border border-dashed border-gray-300 hover:border-gray-400 focus:border-[#2563eb] focus:border-solid" : "border border-transparent pointer-events-none"
+                                    task.isNew ? "border border-dashed border-slate-300 hover:border-slate-400 focus:border-amber-500 focus:border-solid" : "border border-transparent pointer-events-none"
                                   } ${
                                     isCompleted
-                                      ? (task.status === 'not_applicable' ? 'text-gray-400' : 'text-[#10b981] font-bold')
-                                      : 'text-[#0f172a] font-bold'
+                                      ? (task.status === 'not_applicable' ? 'text-slate-400' : 'text-emerald-700 font-bold')
+                                      : 'text-slate-900 font-bold'
                                   }`}
                                 />
                                 <div className={`col-start-1 row-start-1 invisible whitespace-pre-wrap px-1.5 py-0.5 -ml-1.5 text-xs w-full break-words ${
@@ -4114,11 +4107,11 @@ export default function ProjectDetailPage() {
                             <div className="w-[80px] shrink-0 text-center hidden lg:block cursor-pointer hover:bg-white p-1 rounded transition-colors" onClick={() => setExpandedHistoryTasks(prev => ({ ...prev, [index]: !prev[index] }))} title="View History">
                               {!hasSubPoints && task.revisions && task.revisions.length > 0 ? (
                                 <div className="flex flex-col items-center">
-                                  <span className="text-xs font-bold text-[#2563eb]">{task.revisions[task.revisions.length - 1].revisionNumber}</span>
-                                  <span className="text-[9px] text-[#64748b]">({task.revisions.length} total)</span>
+                                  <span className="text-xs font-bold text-amber-700">{task.revisions[task.revisions.length - 1].revisionNumber}</span>
+                                  <span className="text-[9px] text-slate-500">({task.revisions.length} total)</span>
                                 </div>
                               ) : (
-                                <span className="text-gray-300">-</span>
+                                <span className="text-slate-300">-</span>
                               )}
                             </div>
 
@@ -4134,7 +4127,7 @@ export default function ProjectDetailPage() {
                                   updated.subTasks[index].startDate = e.target.value;
                                   setSubTasksData(updated);
                                 }}
-                                className="bg-transparent border border-transparent hover:border-gray-200 focus:border-[#2563eb]/50 outline-none rounded px-1.5 py-0.5 text-xs text-[#0f172a] font-mono text-center w-full"
+                                className="bg-transparent border border-transparent hover:border-slate-200 focus:border-amber-500 outline-none rounded px-1.5 py-0.5 text-xs text-slate-900 font-mono text-center w-full"
                               />
                             </div>
 
@@ -4158,7 +4151,7 @@ export default function ProjectDetailPage() {
                                   }
                                   handleUpdateCheckPointTargetDate(index, e.target.value);
                                 }}
-                                className="bg-transparent border border-transparent hover:border-gray-200 focus:border-[#2563eb]/50 outline-none rounded px-1.5 py-0.5 text-xs text-[#0f172a] font-mono text-center w-full"
+                                className="bg-transparent border border-transparent hover:border-slate-200 focus:border-amber-500 outline-none rounded px-1.5 py-0.5 text-xs text-slate-900 font-mono text-center w-full"
                               />
                             </div>
 
@@ -4168,10 +4161,10 @@ export default function ProjectDetailPage() {
                                 type="button"
                                 onClick={() => handleToggleCheckPointStatus(index, task.status === 'pending' || !task.status ? 'in_progress' : task.status === 'in_progress' ? 'complete' : task.status === 'complete' ? 'not_applicable' : 'pending')}
                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors border ${
-                                  task.status === 'complete' ? 'bg-[#d1fae5] text-[#059669] border-[#10b981]/30 hover:bg-[#a7f3d0]' :
-                                  task.status === 'in_progress' ? 'bg-[#fef3c7] text-[#d97706] border-[#f59e0b]/30 hover:bg-[#fde68a]' :
-                                  task.status === 'not_applicable' ? 'bg-[#f1f5f9] text-[#64748b] border-[#cbd5e1] hover:bg-[#e2e8f0]' :
-                                  'bg-white text-[#94a3b8] border-[#e2e8f0] hover:bg-[#f8fafc]'
+                                  task.status === 'complete' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' :
+                                  task.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' :
+                                  task.status === 'not_applicable' ? 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200' :
+                                  'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                                 }`}
                                 title="Click to cycle status"
                               >
@@ -4183,14 +4176,14 @@ export default function ProjectDetailPage() {
 
                             {/* UPDATED BY */}
                             <div className="w-[130px] shrink-0 text-center hidden xl:block">
-                               <span className="text-[10px] text-[#475569] font-bold truncate block px-1" title={task.completedBy || task.untickedBy || '-'}>
+                               <span className="text-[10px] text-slate-700 font-bold truncate block px-1" title={task.completedBy || task.untickedBy || '-'}>
                                  {task.completedBy || task.untickedBy || '-'}
                                </span>
                             </div>
 
                             {/* LAST UPDATE */}
                             <div className="w-[90px] shrink-0 text-center hidden xl:block">
-                               <span className="text-[10px] text-[#64748b] font-mono">
+                               <span className="text-[10px] text-slate-500 font-mono">
                                  {task.completedDate ? task.completedDate.split(',')[0] : (task.untickedDate ? task.untickedDate.split(',')[0] : '-')}
                                </span>
                             </div>
@@ -4206,7 +4199,7 @@ export default function ProjectDetailPage() {
                                     setNewRevisionData({ revisionNumber: '', dateReceived: '', remarks: '' });
                                     setIsAddRevisionModalOpen(true);
                                   }}
-                                  className="px-2.5 py-1 bg-white text-[#2563eb] hover:bg-[#dbeafe] rounded-lg border border-[#bfdbfe] text-[10px] font-bold transition-colors shadow-sm"
+                                  className="px-2.5 py-1 bg-white text-amber-800 hover:bg-amber-50 rounded-lg border border-amber-300 text-[10px] font-bold transition-colors shadow-sm"
                                 >
                                   + Rev
                                 </button>
@@ -4215,7 +4208,7 @@ export default function ProjectDetailPage() {
                                 <button
                                   type="button"
                                   onClick={() => handleAddDelayReason(index)}
-                                  className="px-2 py-1 bg-red-100 text-red-600 hover:bg-red-200 rounded-lg border border-red-200 text-[10px] font-bold transition-colors shadow-sm whitespace-nowrap"
+                                  className="px-2 py-1 bg-red-50 text-red-700 hover:bg-red-100 rounded-lg border border-red-200 text-[10px] font-bold transition-colors shadow-sm whitespace-nowrap"
                                   title="Add Delay Reason"
                                 >
                                   Delay Rsn
@@ -4224,7 +4217,7 @@ export default function ProjectDetailPage() {
                               <button
                                 type="button"
                                 onClick={() => setExpandedHistoryTasks(prev => ({ ...prev, [index]: !prev[index] }))}
-                                className="px-2.5 py-1 bg-white text-[#475569] hover:bg-[#f8fafc] rounded-lg border border-[#cbd5e1] text-[10px] font-bold transition-colors shadow-sm"
+                                className="px-2.5 py-1 bg-white text-slate-700 hover:bg-slate-50 rounded-lg border border-slate-300 text-[10px] font-bold transition-colors shadow-sm"
                                 title="View History"
                               >
                                 History
@@ -4241,7 +4234,7 @@ export default function ProjectDetailPage() {
                                       setSubTasksData(updated);
                                     }
                                   }}
-                                  className="text-[#ef4444] hover:text-[#b91c1c] p-1.5 rounded-lg hover:bg-[#fef2f2] transition-colors"
+                                  className="text-red-500 hover:text-red-700 p-1.5 rounded-lg hover:bg-red-50 transition-colors"
                                   title="Delete Activity"
                                 >
                                   ❌
@@ -4270,11 +4263,11 @@ export default function ProjectDetailPage() {
                             const displayHistory = aggregatedHistory;
 
                             return (
-                              <div className="mt-3 pl-[46px] pr-4 pb-2 border-t border-[#93c5fd]/10 pt-4 bg-[#f8fafc] rounded-b-xl -mx-4 px-4 shadow-inner">
+                              <div className="mt-3 pl-[46px] pr-4 pb-2 border-t border-slate-200 pt-4 bg-slate-50 rounded-b-xl -mx-4 px-4 shadow-inner">
                                 <div className="flex justify-between items-end mb-3">
                                   <div className="flex items-center gap-4">
-                                    <h4 className="text-[11px] font-bold text-[#475569] uppercase tracking-widest flex items-center gap-2">
-                                      <svg className="w-4 h-4 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <h4 className="text-[11px] font-bold text-slate-700 uppercase tracking-widest flex items-center gap-2">
+                                      <svg className="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                       Activity History
                                     </h4>
                                   </div>
@@ -4287,7 +4280,7 @@ export default function ProjectDetailPage() {
                                         setNewRevisionData({ revisionNumber: '', dateReceived: '', remarks: '' });
                                         setIsAddRevisionModalOpen(true);
                                       }}
-                                      className="px-2.5 py-1.5 bg-[#2563eb] text-white hover:bg-[#1d4ed8] rounded-lg border border-[#1e40af] text-[9px] font-bold transition-colors flex items-center gap-1.5 shadow-sm"
+                                      className="px-2.5 py-1.5 bg-amber-500 text-slate-950 hover:bg-amber-400 rounded-lg text-[9px] font-bold transition-colors flex items-center gap-1.5 shadow-sm"
                                     >
                                       <Plus className="w-3 h-3" />
                                       Add Revision
@@ -4295,10 +4288,10 @@ export default function ProjectDetailPage() {
                                   )}
                                 </div>
 
-                                <div className="bg-white border border-[#e2e8f0] rounded-xl overflow-hidden shadow-sm mb-4">
+                                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm mb-4">
                                   <table className="w-full text-left border-collapse">
                                     <thead>
-                                      <tr className="bg-[#f1f5f9] text-[9px] font-bold text-[#64748b] uppercase tracking-wider border-b border-[#e2e8f0]">
+                                      <tr className="bg-slate-50 text-[9px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
                                         <th className="py-2.5 px-4 w-[140px]">Date & Time</th>
                                         <th className="py-2.5 px-4 w-[200px]">Point</th>
                                         <th className="py-2.5 px-4">Action</th>
@@ -4309,21 +4302,21 @@ export default function ProjectDetailPage() {
                                     <tbody>
                                       {displayHistory.length > 0 ? (
                                         displayHistory.map((h: any, rIdx: number) => (
-                                          <tr key={rIdx} className="border-b border-[#e2e8f0] last:border-b-0 hover:bg-[#f8fafc] transition-colors text-[11px]">
-                                            <td className="py-2.5 px-4 text-[#475569] whitespace-nowrap">{h.dateTime}</td>
-                                            <td className="py-2.5 px-4 font-medium text-[#0f172a]">{h.point}</td>
-                                            <td className="py-2.5 px-4 text-[#475569]">
-                                              <span className={h.isRevision ? "font-bold text-[#2563eb]" : ""}>{h.action}</span>
-                                              {h.remarks && <span className="text-[#64748b] text-[10px] block mt-0.5">{h.remarks}</span>}
+                                          <tr key={rIdx} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50 transition-colors text-[11px]">
+                                            <td className="py-2.5 px-4 text-slate-600 whitespace-nowrap">{h.dateTime}</td>
+                                            <td className="py-2.5 px-4 font-medium text-slate-900">{h.point}</td>
+                                            <td className="py-2.5 px-4 text-slate-700">
+                                              <span className={h.isRevision ? "font-bold text-amber-700" : ""}>{h.action}</span>
+                                              {h.remarks && <span className="text-slate-500 text-[10px] block mt-0.5">{h.remarks}</span>}
                                             </td>
-                                            <td className="py-2.5 px-4 text-[#64748b] truncate font-medium">{h.user || '-'}</td>
+                                            <td className="py-2.5 px-4 text-slate-500 truncate font-medium">{h.user || '-'}</td>
                                             <td className="py-2.5 px-4 text-center">
                                             </td>
                                           </tr>
                                         ))
                                       ) : (
                                         <tr>
-                                          <td colSpan={5} className="py-6 px-4 text-center text-[11px] text-[#94a3b8] italic">
+                                          <td colSpan={5} className="py-6 px-4 text-center text-[11px] text-slate-400 italic">
                                             No history recorded yet.
                                           </td>
                                         </tr>
@@ -4337,25 +4330,25 @@ export default function ProjectDetailPage() {
 
                           {/* Expanded Sub Points Section */}
                           {expandedTasks[index] !== false && hasSubPoints && (
-                            <div className="mt-3 pl-[46px] pr-4 pb-2 border-t border-[#93c5fd]/10 pt-4 bg-white rounded-b-xl -mx-4 px-4 shadow-inner">
+                            <div className="mt-3 pl-[46px] pr-4 pb-2 border-t border-slate-200 pt-4 bg-white rounded-b-xl -mx-4 px-4 shadow-inner">
                               {/* Backwards Compatibility for Old Sub-Points */}
                               <div>
-                                  <h4 className="text-[11px] font-bold text-[#475569] uppercase tracking-widest flex items-center gap-2 mb-2">
-                                    <svg className="w-4 h-4 text-[#10b981]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                                  <h4 className="text-[11px] font-bold text-slate-600 uppercase tracking-widest flex items-center gap-2 mb-2">
+                                    <svg className="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
                                     Sub-Items
                                   </h4>
-                                  <div className="flex flex-col border border-[#e2e8f0] rounded-xl overflow-hidden bg-white mb-2">
+                                  <div className="flex flex-col border border-slate-200 rounded-xl overflow-hidden bg-white mb-2">
                                     {task.subPoints.map((subPoint: any, spIndex: number) => {
                                       const isSpCompleted = subPoint.status === 'complete' || subPoint.status === 'not_applicable';
                                       const isSpAllowedToComplete = user?.role === 'team_leader' || user?.role === 'team_member';
                                       const isSpDelayed = isTaskDelayed(subPoint.targetDate, subPoint.status);
 
                                       return (
-                                        <div key={spIndex} className={`flex flex-col border-b border-[#e2e8f0] last:border-b-0 group/sub ${isSpDelayed ? 'bg-red-50' : ''}`}>
-                                          <div className={`flex flex-wrap lg:flex-nowrap items-center gap-4 py-2.5 px-4 transition-colors ${isSpDelayed ? 'hover:bg-red-100' : 'hover:bg-[#f8fafc]'}`}>
+                                        <div key={spIndex} className={`flex flex-col border-b border-slate-200 last:border-b-0 group/sub ${isSpDelayed ? 'bg-red-50' : ''}`}>
+                                          <div className={`flex flex-wrap lg:flex-nowrap items-center gap-4 py-2.5 px-4 transition-colors ${isSpDelayed ? 'hover:bg-red-100/70' : 'hover:bg-slate-50'}`}>
                                             {/* ID */}
                                             <div className="w-[30px] shrink-0 flex justify-center">
-                                              <div className="w-5 h-5 rounded-full bg-[#f1f5f9] text-[#475569] font-bold flex items-center justify-center text-[9px]">
+                                              <div className="w-5 h-5 rounded-full bg-slate-100 text-slate-600 font-bold flex items-center justify-center text-[9px]">
                                                 {index + 1}.{spIndex + 1}
                                               </div>
                                             </div>
@@ -4374,13 +4367,13 @@ export default function ProjectDetailPage() {
                                                 }}
                                                 title={subPoint.isNew ? "Click to edit sub-item name" : undefined}
                                                 className={`col-start-1 row-start-1 bg-transparent outline-none rounded px-1.5 py-0.5 -ml-1.5 text-[11px] w-full transition-colors resize-none overflow-hidden ${
-                                                  subPoint.isNew ? "border border-dashed border-gray-300 hover:border-gray-400 focus:border-[#2563eb] focus:border-solid" : "border border-transparent pointer-events-none"
+                                                  subPoint.isNew ? "border border-dashed border-slate-300 hover:border-slate-400 focus:border-amber-500 focus:border-solid" : "border border-transparent pointer-events-none"
                                                 } ${
                                                   subPoint.status === 'complete'
-                                                    ? 'text-[#10b981] font-bold'
+                                                    ? 'text-emerald-700 font-bold'
                                                     : subPoint.status === 'not_applicable'
-                                                    ? 'text-gray-500'
-                                                    : 'text-[#0f172a] font-bold'
+                                                    ? 'text-slate-400'
+                                                    : 'text-slate-900 font-bold'
                                                 }`}
                                               />
                                               <div className={`col-start-1 row-start-1 invisible whitespace-pre-wrap px-1.5 py-0.5 -ml-1.5 text-[11px] w-full break-words ${
@@ -4394,11 +4387,11 @@ export default function ProjectDetailPage() {
                                             <div className="w-[80px] shrink-0 text-center hidden lg:block cursor-pointer hover:bg-white p-1 rounded transition-colors" onClick={() => setExpandedHistoryTasks(prev => ({ ...prev, [`${index}-${spIndex}`]: !prev[`${index}-${spIndex}`] }))} title="View History">
                                               {subPoint.revisions && subPoint.revisions.length > 0 ? (
                                                 <div className="flex flex-col items-center">
-                                                  <span className="text-[11px] font-bold text-[#2563eb]">{subPoint.revisions[subPoint.revisions.length - 1].revisionNumber}</span>
-                                                  <span className="text-[9px] text-[#64748b]">({subPoint.revisions.length} total)</span>
+                                                  <span className="text-[11px] font-bold text-amber-700">{subPoint.revisions[subPoint.revisions.length - 1].revisionNumber}</span>
+                                                  <span className="text-[9px] text-slate-500">({subPoint.revisions.length} total)</span>
                                                 </div>
                                               ) : (
-                                                <span className="text-gray-300">-</span>
+                                                <span className="text-slate-300">-</span>
                                               )}
                                             </div>
 
@@ -4411,7 +4404,7 @@ export default function ProjectDetailPage() {
                                                 type="date"
                                                 value={subPoint.targetDate || ''}
                                                 onChange={(e) => handleUpdateSubPointTargetDate(index, spIndex, e.target.value)}
-                                                className="bg-transparent border border-transparent hover:border-gray-200 focus:border-[#2563eb]/50 outline-none rounded px-1.5 py-0.5 text-[10px] text-[#64748b] font-mono text-center w-full transition-colors"
+                                                className="bg-transparent border border-transparent hover:border-slate-200 focus:border-amber-500 outline-none rounded px-1.5 py-0.5 text-[10px] text-slate-600 font-mono text-center w-full transition-colors"
                                               />
                                             </div>
 
@@ -4421,10 +4414,10 @@ export default function ProjectDetailPage() {
                                                 type="button"
                                                 onClick={() => handleToggleSubPointStatus(index, spIndex, subPoint.status === 'pending' || !subPoint.status ? 'in_progress' : subPoint.status === 'in_progress' ? 'complete' : subPoint.status === 'complete' ? 'not_applicable' : 'pending')}
                                                 className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider transition-colors border ${
-                                                  subPoint.status === 'complete' ? 'bg-[#d1fae5] text-[#059669] border-[#10b981]/30 hover:bg-[#a7f3d0]' :
-                                                  subPoint.status === 'in_progress' ? 'bg-[#fef3c7] text-[#d97706] border-[#f59e0b]/30 hover:bg-[#fde68a]' :
-                                                  subPoint.status === 'not_applicable' ? 'bg-[#f1f5f9] text-[#64748b] border-[#cbd5e1] hover:bg-[#e2e8f0]' :
-                                                  'bg-white text-[#94a3b8] border-[#e2e8f0] hover:bg-[#f8fafc]'
+                                                  subPoint.status === 'complete' ? 'bg-emerald-50 text-emerald-700 border-emerald-200 hover:bg-emerald-100' :
+                                                  subPoint.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200 hover:bg-amber-100' :
+                                                  subPoint.status === 'not_applicable' ? 'bg-slate-100 text-slate-600 border-slate-200 hover:bg-slate-200' :
+                                                  'bg-white text-slate-500 border-slate-200 hover:bg-slate-50'
                                                 }`}
                                                 title="Click to cycle status"
                                               >
@@ -4436,14 +4429,14 @@ export default function ProjectDetailPage() {
 
                                             {/* UPDATED BY */}
                                             <div className="w-[130px] shrink-0 text-center hidden xl:block">
-                                               <span className="text-[10px] text-[#475569] font-bold truncate block px-1" title={subPoint.completedBy || subPoint.untickedBy || '-'}>
+                                               <span className="text-[10px] text-slate-700 font-bold truncate block px-1" title={subPoint.completedBy || subPoint.untickedBy || '-'}>
                                                  {subPoint.completedBy || subPoint.untickedBy || '-'}
                                                </span>
                                             </div>
 
                                             {/* LAST UPDATE */}
                                             <div className="w-[90px] shrink-0 text-center hidden xl:block">
-                                               <span className="text-[10px] text-[#64748b] font-mono">
+                                               <span className="text-[10px] text-slate-500 font-mono">
                                                  {subPoint.completedDate ? subPoint.completedDate.split(',')[0] : (subPoint.untickedDate ? subPoint.untickedDate.split(',')[0] : '-')}
                                                </span>
                                             </div>
@@ -4458,7 +4451,7 @@ export default function ProjectDetailPage() {
                                                   setNewRevisionData({ revisionNumber: '', dateReceived: '', remarks: '' });
                                                   setIsAddRevisionModalOpen(true);
                                                 }}
-                                                className="px-2 py-1 bg-white text-[#2563eb] hover:bg-[#dbeafe] rounded-lg border border-[#bfdbfe] text-[9px] font-bold transition-colors shadow-sm"
+                                                className="px-2 py-1 bg-white text-amber-800 hover:bg-amber-50 rounded-lg border border-amber-300 text-[9px] font-bold transition-colors shadow-sm"
                                                 title="Add Sub-item Revision"
                                               >
                                                 + Rev
@@ -4468,7 +4461,7 @@ export default function ProjectDetailPage() {
                                                 <button
                                                   type="button"
                                                   onClick={() => handleAddDelayReason(index, spIndex)}
-                                                  className="px-2 py-1 bg-red-100 text-red-600 hover:bg-red-200 rounded-lg border border-red-200 text-[9px] font-bold transition-colors shadow-sm whitespace-nowrap"
+                                                  className="px-2 py-1 bg-red-50 text-red-700 hover:bg-red-100 rounded-lg border border-red-200 text-[9px] font-bold transition-colors shadow-sm whitespace-nowrap"
                                                   title="Add Delay Reason"
                                                 >
                                                   Delay Rsn
@@ -4477,7 +4470,7 @@ export default function ProjectDetailPage() {
                                               <button
                                                 type="button"
                                                 onClick={() => setExpandedHistoryTasks(prev => ({ ...prev, [`${index}-${spIndex}`]: !prev[`${index}-${spIndex}`] }))}
-                                                className="px-2 py-1 bg-white text-[#475569] hover:bg-[#f8fafc] rounded-lg border border-[#cbd5e1] text-[9px] font-bold transition-colors shadow-sm"
+                                                className="px-2 py-1 bg-white text-slate-700 hover:bg-slate-50 rounded-lg border border-slate-300 text-[9px] font-bold transition-colors shadow-sm"
                                                 title="View Sub-Point History"
                                               >
                                                 History
@@ -4498,7 +4491,7 @@ export default function ProjectDetailPage() {
                                                       setSubTasksData(updated);
                                                     }
                                                   }}
-                                                  className="text-red-400 hover:text-red-600 hover:bg-red-50 p-1.5 rounded-lg transition-colors"
+                                                  className="text-red-500 hover:text-red-700 hover:bg-red-50 p-1.5 rounded-lg transition-colors"
                                                   title="Delete Sub-Item"
                                                 >
                                                   <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
@@ -4525,18 +4518,18 @@ export default function ProjectDetailPage() {
                                             subHistory.sort((a, b) => b.timestamp - a.timestamp);
                                             
                                             return (
-                                              <div className="bg-[#f8fafc] border-t border-[#e2e8f0] p-4 shadow-inner">
+                                              <div className="bg-slate-50 border-t border-slate-200 p-4 shadow-inner">
                                                 <div className="flex justify-between items-end mb-3">
-                                                  <h4 className="text-[10px] font-bold text-[#475569] uppercase tracking-widest flex items-center gap-2">
-                                                    <svg className="w-3.5 h-3.5 text-[#2563eb]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                                  <h4 className="text-[10px] font-bold text-slate-700 uppercase tracking-widest flex items-center gap-2">
+                                                    <svg className="w-3.5 h-3.5 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                                                     Sub-Item History
                                                   </h4>
                                                 </div>
 
-                                                <div className="bg-white border border-[#e2e8f0] rounded-xl overflow-hidden shadow-sm">
+                                                <div className="bg-white border border-slate-200 rounded-xl overflow-hidden shadow-sm">
                                                   <table className="w-full text-left border-collapse">
                                                     <thead>
-                                                      <tr className="bg-[#f1f5f9] text-[9px] font-bold text-[#64748b] uppercase tracking-wider border-b border-[#e2e8f0]">
+                                                      <tr className="bg-slate-50 text-[9px] font-bold text-slate-600 uppercase tracking-wider border-b border-slate-200">
                                                         <th className="py-2 px-3 w-[140px]">Date & Time</th>
                                                         <th className="py-2 px-3">Action</th>
                                                         <th className="py-2 px-3 w-[120px]">User</th>
@@ -4545,18 +4538,18 @@ export default function ProjectDetailPage() {
                                                     <tbody>
                                                       {subHistory.length > 0 ? (
                                                         subHistory.map((h: any, rIdx: number) => (
-                                                          <tr key={rIdx} className="border-b border-[#e2e8f0] last:border-b-0 hover:bg-[#f8fafc] transition-colors text-[10px]">
-                                                            <td className="py-2 px-3 text-[#475569] whitespace-nowrap">{h.dateTime}</td>
-                                                            <td className="py-2 px-3 text-[#475569]">
-                                                              <span className={h.isRevision ? "font-bold text-[#2563eb]" : ""}>{h.action}</span>
-                                                              {h.remarks && <span className="text-[#64748b] text-[9px] block mt-0.5">{h.remarks}</span>}
+                                                          <tr key={rIdx} className="border-b border-slate-100 last:border-b-0 hover:bg-slate-50 transition-colors text-[10px]">
+                                                            <td className="py-2 px-3 text-slate-600 whitespace-nowrap">{h.dateTime}</td>
+                                                            <td className="py-2 px-3 text-slate-700">
+                                                              <span className={h.isRevision ? "font-bold text-amber-700" : ""}>{h.action}</span>
+                                                              {h.remarks && <span className="text-slate-500 text-[9px] block mt-0.5">{h.remarks}</span>}
                                                             </td>
-                                                            <td className="py-2 px-3 text-[#64748b] truncate font-medium">{h.user || '-'}</td>
+                                                            <td className="py-2 px-3 text-slate-500 truncate font-medium">{h.user || '-'}</td>
                                                           </tr>
                                                         ))
                                                       ) : (
                                                         <tr>
-                                                          <td colSpan={3} className="py-4 px-3 text-center text-[10px] text-[#94a3b8] italic">
+                                                          <td colSpan={3} className="py-4 px-3 text-center text-[10px] text-slate-400 italic">
                                                             No history recorded yet.
                                                           </td>
                                                         </tr>
@@ -4602,16 +4595,16 @@ export default function ProjectDetailPage() {
                       return (
                         <div key={line.lineName} className="flex-shrink-0 w-[11.5rem] lg:w-48 flex flex-col items-center">
                           {/* Line Header Card */}
-                          <div className={`w-full bg-white border-2 p-2.5 rounded-2xl flex flex-col gap-2 shadow-md transition-all duration-300 ${
+                          <div className={`w-full bg-white border-2 p-2.5 rounded-2xl flex flex-col gap-2 shadow-sm transition-all duration-300 ${
                             isLineCompleted 
-                              ? 'border-green-400' 
+                              ? 'border-emerald-400' 
                               : hasLineActive 
-                              ? 'border-orange-400' 
-                              : 'border-[#93c5fd]'
+                              ? 'border-amber-400' 
+                              : 'border-slate-200'
                           }`}>
                             <div className="flex flex-col items-center justify-center text-center w-full gap-1">
                               <div className="flex items-center justify-center gap-1.5 w-full min-w-0">
-                                <span className="font-semibold text-xs text-[#0f172a] truncate text-left flex-1" title={line.lineName}>
+                                <span className="font-semibold text-xs text-slate-900 truncate text-left flex-1" title={line.lineName}>
                                   {line.lineName}
                                 </span>
                                 {isUserAuthorized && (
@@ -4622,7 +4615,7 @@ export default function ProjectDetailPage() {
                                         setNewRenameLineName(line.lineName);
                                         setIsRenameLineOpen(true);
                                       }}
-                                      className="px-1.5 py-0.5 bg-white border border-[#93c5fd] hover:bg-[#dbeafe] rounded-lg transition-all text-xs"
+                                      className="px-1.5 py-0.5 bg-white border border-slate-200 hover:bg-amber-50 hover:border-amber-300 rounded-lg transition-all text-xs"
                                       title="Rename Line"
                                     >
                                       ✏️
@@ -4642,38 +4635,38 @@ export default function ProjectDetailPage() {
                                   </div>
                                 )}
                               </div>
-                              <span className="text-[9px] text-[#64748b] font-semibold">
+                              <span className="text-[9px] text-slate-500 font-semibold">
                                 {line.completedCount}/7 Done
                               </span>
                             </div>
-                            <div className="w-full h-2.5 bg-[#dbeafe] rounded-full overflow-hidden">
+                            <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                               <div 
                                 className={`h-full rounded-full transition-all duration-500 ${
                                   isLineCompleted 
-                                    ? 'bg-green-500' 
-                                    : 'bg-gradient-to-r from-[#2563eb] to-[#06b6d4]'
+                                    ? 'bg-emerald-500' 
+                                    : 'bg-amber-500'
                                 }`} 
                                 style={{ width: `${line.progressPercent}%` }}
                               />
                             </div>
-                            <span className="text-[9px] text-center text-[#64748b] font-semibold">{line.progressPercent}% Complete</span>
+                            <span className="text-[9px] text-center text-slate-500 font-semibold">{line.progressPercent}% Complete</span>
                           </div>
 
                           {/* Arrow from header to first stage */}
                           <div className="w-full flex flex-col items-center select-none pointer-events-none">
                             <div className={`w-[3px] h-5 transition-colors duration-300 ${
                               isLineCompleted 
-                                ? 'bg-green-500' 
+                                ? 'bg-emerald-500' 
                                 : hasLineActive
-                                ? 'bg-orange-400'
-                                : 'bg-[#93c5fd]'
+                                ? 'bg-amber-400'
+                                : 'bg-slate-300'
                             }`} />
                             <div className={`w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent transition-colors duration-300 ${
                               isLineCompleted 
-                                ? 'border-t-green-500' 
+                                ? 'border-t-emerald-500' 
                                 : hasLineActive
-                                ? 'border-t-orange-400'
-                                : 'border-t-[#93c5fd]'
+                                ? 'border-t-amber-400'
+                                : 'border-t-slate-300'
                             }`} />
                           </div>
 {/* Vertical stack of small boxes for the line */}
@@ -4696,35 +4689,35 @@ export default function ProjectDetailPage() {
                                         handleOpenSubTasksModal(stage);
                                       }
                                     }}
-                                    className={`relative group bg-white border-2 hover:shadow-lg transition-all duration-300 rounded-2xl p-2.5 flex flex-col gap-2 justify-between w-full ${
+                                    className={`relative group bg-white border-2 hover:shadow-md transition-all duration-300 rounded-2xl p-2.5 flex flex-col gap-2 justify-between w-full ${
                                       (isUserAuthorized) ? 'cursor-pointer' : ''
                                     } ${
                                       isCompleted
-                                        ? 'border-green-400 shadow-sm'
+                                        ? 'border-emerald-400 shadow-sm'
                                         : isInProgress
-                                        ? 'border-orange-400 shadow-sm'
-                                        : 'border-[#93c5fd]'
+                                        ? 'border-amber-400 shadow-sm'
+                                        : 'border-slate-200'
                                     }`}
                                   >
  
                                     <div className="flex flex-col gap-1.5">
                                       <div className="flex justify-between items-center">
-                                        <span className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[9px] flex-shrink-0 bg-[#2563eb] text-white">
+                                        <span className="w-5 h-5 rounded-full flex items-center justify-center font-bold text-[9px] flex-shrink-0 bg-amber-500 text-slate-950">
                                           {(stageIdx + 1).toString().padStart(2, '0')}
                                         </span>
-                                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide transition ${
+                                        <span className={`px-2 py-0.5 rounded-full text-[9px] font-bold uppercase tracking-wide transition border ${
                                           isCompleted
-                                            ? 'bg-green-100 text-green-700'
+                                            ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                                             : isInProgress
-                                            ? 'bg-orange-100 text-orange-600'
-                                            : 'bg-slate-100 text-slate-500'
+                                            ? 'bg-amber-50 text-amber-800 border-amber-200'
+                                            : 'bg-slate-100 text-slate-600 border-slate-200'
                                         }`}>
                                           {isInProgress ? 'In Progress' : isCompleted ? 'Complete' : 'Pending'}
                                         </span>
                                       </div>
  
                                       <div>
-                                        <h4 className="font-semibold text-xs text-[#0f172a] leading-snug group-hover:text-[#2563eb] transition-colors duration-200">
+                                        <h4 className="font-semibold text-xs text-slate-900 leading-snug group-hover:text-amber-700 transition-colors duration-200">
                                           {stage.displayName}
                                         </h4>
                                       </div>
@@ -4744,18 +4737,18 @@ export default function ProjectDetailPage() {
                                           progress.completed = progress.total;
                                         }
                                         return (
-                                          <div className="bg-white border border-[#93c5fd] rounded-xl p-2.5 flex flex-col gap-1.5 mt-1">
+                                          <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-2.5 flex flex-col gap-1.5 mt-1">
                                             <div className="flex justify-between items-center">
-                                              <span className="text-[10px] text-[#64748b] font-semibold">Progress</span>
-                                              <span className="text-[10px] font-bold text-[#2563eb]">{progress.percent}% Complete</span>
+                                              <span className="text-[10px] text-slate-500 font-semibold">Progress</span>
+                                              <span className="text-[10px] font-bold text-amber-700">{progress.percent}% Complete</span>
                                             </div>
-                                            <div className="w-full h-2.5 bg-[#dbeafe] rounded-full overflow-hidden">
+                                            <div className="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
                                               <div 
-                                                className="h-full bg-gradient-to-r from-[#2563eb] to-[#06b6d4] rounded-full transition-all duration-500" 
+                                                className={`h-full rounded-full transition-all duration-500 ${isCompleted ? 'bg-emerald-500' : 'bg-amber-500'}`}
                                                 style={{ width: `${progress.percent}%` }}
                                               />
                                             </div>
-                                            <span className="text-[9px] text-[#64748b]">{progress.completed}/{progress.total} Tasks Done</span>
+                                            <span className="text-[9px] text-slate-500">{progress.completed}/{progress.total} Tasks Done</span>
                                           </div>
                                         );
                                       })()}
@@ -4767,17 +4760,17 @@ export default function ProjectDetailPage() {
                                     <div className="flex flex-col items-center select-none pointer-events-none w-full">
                                       <div className={`w-[3px] h-5 transition-colors duration-300 ${
                                         isCompleted 
-                                          ? 'bg-green-500' 
+                                          ? 'bg-emerald-500' 
                                           : isInProgress
-                                          ? 'bg-orange-400'
-                                          : 'bg-[#93c5fd]'
+                                          ? 'bg-amber-400'
+                                          : 'bg-slate-300'
                                       }`} />
                                       <div className={`w-0 h-0 border-l-[6px] border-r-[6px] border-t-[8px] border-l-transparent border-r-transparent transition-colors duration-300 ${
                                         isCompleted 
-                                          ? 'border-t-green-500' 
+                                          ? 'border-t-emerald-500' 
                                           : isInProgress
-                                          ? 'border-t-orange-400'
-                                          : 'border-t-[#93c5fd]'
+                                          ? 'border-t-amber-400'
+                                          : 'border-t-slate-300'
                                       }`} />
                                     </div>
                                   )}
@@ -5126,13 +5119,13 @@ export default function ProjectDetailPage() {
         return (
           <div className="flex flex-col gap-6">
             <div className="flex justify-between items-center bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
-               <h2 className="text-sm font-bold text-[#0f172a] font-mono tracking-widest uppercase flex items-center gap-2">
-                 <span className="w-1.5 h-3.5 bg-purple-500 inline-block rounded-full animate-pulse" />
+               <h2 className="text-sm font-bold text-slate-900 font-mono tracking-widest uppercase flex items-center gap-2">
+                 <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
                  // PROJECT TIMELINE (GANTT CHART) //
                </h2>
                <div className="flex gap-4 text-[10px] font-mono font-bold uppercase tracking-wider">
-                 <div className="flex items-center gap-1.5"><div className="w-3 h-3 bg-blue-500 rounded-sm"></div> PLANNED</div>
-                 <div className="flex items-center gap-1.5"><div className="w-3 h-3 bg-green-500 rounded-sm"></div> ACTUAL</div>
+                 <div className="flex items-center gap-1.5"><div className="w-3 h-3 bg-sky-500 rounded-sm"></div> PLANNED</div>
+                 <div className="flex items-center gap-1.5"><div className="w-3 h-3 bg-emerald-500 rounded-sm"></div> ACTUAL</div>
                  <div className="flex items-center gap-1.5"><div className="w-3 h-3 bg-red-400 rounded-sm"></div> DELAYED</div>
                </div>
             </div>
@@ -5148,7 +5141,7 @@ export default function ProjectDetailPage() {
                       onClick={() => setActiveTimelineTab(line)}
                       className={`px-4 py-2 rounded-lg text-xs font-bold font-mono tracking-wider transition-colors whitespace-nowrap ${
                         isActive 
-                        ? 'bg-blue-600 text-white shadow-md' 
+                        ? 'bg-amber-500 text-slate-950 shadow-sm' 
                         : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                       }`}
                     >
@@ -5160,7 +5153,7 @@ export default function ProjectDetailPage() {
               
               <button
                 onClick={handleExportTimelineExcel}
-                className="flex items-center gap-2 px-4 py-2 ml-4 bg-green-600 text-white rounded-lg text-xs font-bold font-mono tracking-wider hover:bg-green-700 transition-colors shrink-0 shadow-sm"
+                className="flex items-center gap-2 px-4 py-2 ml-4 bg-emerald-600 text-white rounded-lg text-xs font-bold font-mono tracking-wider hover:bg-emerald-700 transition-colors shrink-0 shadow-sm"
               >
                 <Download className="w-4 h-4" />
                 EXPORT EXCEL
@@ -5190,7 +5183,7 @@ export default function ProjectDetailPage() {
                     {timelineTasks.map((task, idx) => (
                       <div key={task.id} className="flex items-center border-b border-slate-200 hover:bg-slate-100 transition-colors h-10 bg-white">
                         <div className="w-[30px] p-2 border-r border-slate-200 text-center font-bold">{idx + 1}</div>
-                        <div className={`flex-1 p-2 border-r border-slate-200 truncate font-bold ${task.aEnd ? 'text-green-600' : 'text-[#0f172a]'}`} title={task.taskName}>{task.taskName}</div>
+                        <div className={`flex-1 p-2 border-r border-slate-200 truncate font-bold ${task.aEnd ? 'text-emerald-700' : 'text-slate-900'}`} title={task.taskName}>{task.taskName}</div>
                         <div className="w-[120px] p-2 border-r border-slate-200 text-center text-[8px]">
                           {task.pStart ? task.pStart.toLocaleDateString('en-GB').replace(/\//g, ':') : '-'} <br/> {task.pEnd ? task.pEnd.toLocaleDateString('en-GB').replace(/\//g, ':') : '-'}
                         </div>
@@ -5274,7 +5267,7 @@ export default function ProjectDetailPage() {
                                {/* Planned Bar */}
                                {task.pStart && task.pEnd && (
                                  <div 
-                                   className="absolute h-[10px] bg-blue-500 rounded-sm shadow-sm"
+                                   className="absolute h-[10px] bg-sky-500 rounded-sm shadow-sm"
                                    style={{ ...getStyle(task.pStart, task.pEnd), top: '7px' }}
                                    title={`Planned: ${task.pStart.toLocaleDateString('en-GB').replace(/\//g, ':')} to ${task.pEnd.toLocaleDateString('en-GB').replace(/\//g, ':')}`}
                                  />
@@ -5351,61 +5344,56 @@ export default function ProjectDetailPage() {
         <div className="flex flex-col gap-6">
           {/* TASKS STATS */}
           <div className="grid grid-cols-3 gap-4">
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Total Tasks</span>
-              <span className="text-2xl font-bold text-[#2563eb] font-mono leading-none">{tasks.length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Total Tasks</span>
+              <span className="text-2xl font-bold text-amber-700 font-mono leading-none">{tasks.length}</span>
             </div>
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Pending Tasks</span>
-              <span className="text-2xl font-bold text-[#f59e0b] font-mono leading-none">{tasks.filter(t => t.status !== 'closed' && t.status !== 'approved_by_manager').length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Pending Tasks</span>
+              <span className="text-2xl font-bold text-amber-600 font-mono leading-none">{tasks.filter(t => t.status !== 'closed' && t.status !== 'approved_by_manager').length}</span>
             </div>
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Completed Tasks</span>
-              <span className="text-2xl font-bold text-[#10b981] font-mono leading-none">{tasks.filter(t => t.status === 'closed' || t.status === 'approved_by_manager').length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Completed Tasks</span>
+              <span className="text-2xl font-bold text-emerald-700 font-mono leading-none">{tasks.filter(t => t.status === 'closed' || t.status === 'approved_by_manager').length}</span>
             </div>
           </div>
           {/* PENDING MANAGER APPROVALS ROW (Visible only to Manager) */}
           {(role === 'manager') && tasks.filter(t => t.status === 'approved_by_tl').length > 0 && (
             <div 
-              className="relative bg-amber-50 border border-amber-300 p-5 rounded-xl flex flex-col gap-4 shadow-sm overflow-hidden"
+              className="relative bg-amber-50 border border-amber-200 p-5 rounded-xl flex flex-col gap-4 shadow-sm overflow-hidden"
             >
-              <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-amber-400" />
-              <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-amber-400" />
-              <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-amber-400" />
-              <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-amber-400" />
-
-              <h2 className="font-bold text-xs font-mono text-amber-600 flex items-center gap-2 uppercase tracking-widest">
-                <AlertTriangle className="w-4 h-4 text-amber-500 animate-pulse" />
+              <h2 className="font-bold text-xs font-mono text-amber-800 flex items-center gap-2 uppercase tracking-widest">
+                <AlertTriangle className="w-4 h-4 text-amber-600 animate-pulse" />
                 // PENDING MANAGER VERIFICATION ({tasks.filter(t => t.status === 'approved_by_tl').length}) //
               </h2>
               <div className="grid grid-cols-1 gap-3">
                 {tasks.filter(t => t.status === 'approved_by_tl').map(task => (
                   <div key={task.id} className="relative bg-white border border-amber-200 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono shadow-sm">
                     <div>
-                      <h4 className="font-bold text-amber-900 tracking-wide uppercase">{task.title}</h4>
-                      <p className="text-amber-700 mt-1 leading-relaxed text-[11px]">{task.description}</p>
+                      <h4 className="font-bold text-slate-900 tracking-wide uppercase">{task.title}</h4>
+                      <p className="text-slate-600 mt-1 leading-relaxed text-[11px]">{task.description}</p>
                       <div className="flex flex-wrap gap-4 mt-2.5 text-slate-500 text-[9px] uppercase tracking-wider">
-                        <span>OWNER: <strong className="text-[#2563eb] font-bold">{getUserName(task.assigned_to)}</strong></span>
-                        <span>TL_REV: <strong className="text-purple-600 font-bold">{getUserName(project.assigned_team_leader_id)}</strong></span>
+                        <span>OWNER: <strong className="text-amber-700 font-bold">{getUserName(task.assigned_to)}</strong></span>
+                        <span>TL_REV: <strong className="text-purple-700 font-bold">{getUserName(project.assigned_team_leader_id)}</strong></span>
                       </div>
                     </div>
                     {/* Action buttons */}
                     <div className="flex gap-2 flex-shrink-0">
                       <button
                         onClick={() => handleManagerReview(task.id, 'approve')}
-                        className="bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Approve & Close
                       </button>
                       <button
                         onClick={() => handleManagerReview(task.id, 'rework')}
-                        className="bg-orange-100 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-300 hover:border-orange-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-orange-50 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-200 hover:border-orange-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Send Back Rework
                       </button>
                       <button
                         onClick={() => handleManagerReview(task.id, 'reject')}
-                        className="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white border border-red-300 hover:border-red-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Reject
                       </button>
@@ -5419,45 +5407,40 @@ export default function ProjectDetailPage() {
           {/* PENDING TL REVIEWS ROW (Visible only to Team Leader) */}
           {role === 'team_leader' && tasks.filter(t => t.status === 'completed_by_member').length > 0 && (
             <div 
-              className="relative bg-purple-50 border border-purple-300 p-5 rounded-xl flex flex-col gap-4 shadow-sm overflow-hidden"
+              className="relative bg-purple-50 border border-purple-200 p-5 rounded-xl flex flex-col gap-4 shadow-sm overflow-hidden"
             >
-              <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-purple-400" />
-              <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-purple-400" />
-              <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-purple-400" />
-              <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-purple-400" />
-
-              <h2 className="font-bold text-xs font-mono text-purple-600 flex items-center gap-2 uppercase tracking-widest">
-                <AlertOctagon className="w-4 h-4 text-purple-500 animate-pulse" />
+              <h2 className="font-bold text-xs font-mono text-purple-800 flex items-center gap-2 uppercase tracking-widest">
+                <AlertOctagon className="w-4 h-4 text-purple-600 animate-pulse" />
                 // PENDING LEADER VERIFICATION ({tasks.filter(t => t.status === 'completed_by_member').length}) //
               </h2>
               <div className="grid grid-cols-1 gap-3">
                 {tasks.filter(t => t.status === 'completed_by_member').map(task => (
                   <div key={task.id} className="relative bg-white border border-purple-200 p-4 rounded-lg flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs font-mono shadow-sm">
                     <div>
-                      <h4 className="font-bold text-purple-900 tracking-wide uppercase">{task.title}</h4>
-                      <p className="text-purple-700 mt-1 leading-relaxed text-[11px]">{task.description}</p>
+                      <h4 className="font-bold text-slate-900 tracking-wide uppercase">{task.title}</h4>
+                      <p className="text-slate-600 mt-1 leading-relaxed text-[11px]">{task.description}</p>
                       <div className="flex flex-wrap gap-4 mt-2.5 text-slate-500 text-[9px] uppercase tracking-wider">
-                        <span>OWNER: <strong className="text-[#2563eb] font-bold">{getUserName(task.assigned_to)}</strong></span>
-                        <span>WORKFLOW: <strong className="text-purple-600 font-bold">{task.assigned_by_role === 'manager' ? 'A (MANAGER TASK)' : 'B (TL TASK)'}</strong></span>
+                        <span>OWNER: <strong className="text-amber-700 font-bold">{getUserName(task.assigned_to)}</strong></span>
+                        <span>WORKFLOW: <strong className="text-purple-700 font-bold">{task.assigned_by_role === 'manager' ? 'A (MANAGER TASK)' : 'B (TL TASK)'}</strong></span>
                       </div>
                     </div>
                     {/* Action buttons */}
                     <div className="flex gap-2 flex-shrink-0">
                       <button
                         onClick={() => handleTeamLeaderReview(task.id, 'approve')}
-                        className="bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Approve
                       </button>
                       <button
                         onClick={() => handleTeamLeaderReview(task.id, 'rework')}
-                        className="bg-orange-100 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-300 hover:border-orange-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-orange-50 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-200 hover:border-orange-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Rework
                       </button>
                       <button
                         onClick={() => handleTeamLeaderReview(task.id, 'reject')}
-                        className="bg-red-100 hover:bg-red-600 text-red-700 hover:text-white border border-red-300 hover:border-red-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                        className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Reject
                       </button>
@@ -5469,15 +5452,15 @@ export default function ProjectDetailPage() {
           )}
 
           {/* FILTERS ROW */}
-          <div className="relative bg-white border border-[#93c5fd] p-4 rounded-xl flex flex-wrap gap-5 items-center text-xs font-mono shadow-sm">
-            <span className="font-bold text-[#2563eb] uppercase tracking-widest">// FILTER CONSOLE //</span>
+          <div className="relative bg-white border border-slate-200 p-4 rounded-xl flex flex-wrap gap-5 items-center text-xs font-mono shadow-sm">
+            <span className="font-bold text-amber-700 uppercase tracking-widest">// FILTER CONSOLE //</span>
             
             <div className="flex flex-col gap-1 min-w-[120px]">
               <label className="text-[8px] text-slate-500 font-bold uppercase tracking-widest">STATUS</label>
               <select 
                 value={taskStatusFilter} 
                 onChange={(e) => setTaskStatusFilter(e.target.value)}
-                className="bg-slate-50 border border-[#93c5fd] rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-[#0f172a] outline-none focus:border-[#2563eb]/50 focus:shadow-[0_0_8px_rgba(37,99,235,0.1)] transition-all duration-200"
+                className="bg-slate-50 border border-slate-300 rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all duration-200"
               >
                 <option value="all">All Statuses</option>
                 <option value="pending">Pending</option>
@@ -5496,7 +5479,7 @@ export default function ProjectDetailPage() {
               <select 
                 value={taskPriorityFilter} 
                 onChange={(e) => setTaskPriorityFilter(e.target.value)}
-                className="bg-slate-50 border border-[#93c5fd] rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-[#0f172a] outline-none focus:border-[#2563eb]/50 focus:shadow-[0_0_8px_rgba(37,99,235,0.1)] transition-all duration-200"
+                className="bg-slate-50 border border-slate-300 rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all duration-200"
               >
                 <option value="all">All Priorities</option>
                 <option value="low">Low</option>
@@ -5511,7 +5494,7 @@ export default function ProjectDetailPage() {
               <select 
                 value={taskAssigneeFilter} 
                 onChange={(e) => setTaskAssigneeFilter(e.target.value)}
-                className="bg-slate-50 border border-[#93c5fd] rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-[#0f172a] outline-none focus:border-[#2563eb]/50 focus:shadow-[0_0_8px_rgba(37,99,235,0.1)] transition-all duration-200"
+                className="bg-slate-50 border border-slate-300 rounded-lg text-[10.5px] font-mono px-3 py-1.5 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all duration-200"
               >
                 <option value="all">All Assignees</option>
                 <option value={project.assigned_team_leader_id || ''}>{getUserName(project.assigned_team_leader_id)} (TL)</option>
@@ -5523,22 +5506,16 @@ export default function ProjectDetailPage() {
           </div>
 
           {/* ALL TASKS TABLE */}
-          <div className="relative bg-white border border-[#93c5fd] p-5 rounded-xl shadow-sm overflow-hidden">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#2563eb]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-[#2563eb]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-[#2563eb]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#2563eb]/40 rounded-br" />
-
-            <h2 className="font-bold text-xs text-[#0f172a] font-mono tracking-widest uppercase mb-4 flex items-center gap-2">
-              <span className="w-1 h-3 bg-[#2563eb] inline-block rounded-full" />
+          <div className="relative bg-white border border-slate-200 p-5 rounded-xl shadow-sm overflow-hidden">
+            <h2 className="font-bold text-xs text-slate-900 font-mono tracking-widest uppercase mb-4 flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full" />
               // TASKS DATA LEDGER //
             </h2>
             
             <div className="overflow-x-auto">
               <table className="w-full border-collapse text-left text-xs font-mono">
                 <thead>
-                  <tr className="border-b border-[#93c5fd] text-slate-500 font-bold uppercase tracking-wider text-[9px]">
+                  <tr className="border-b border-slate-200 bg-slate-50 text-slate-600 font-bold uppercase tracking-wider text-[9px]">
                     <th className="py-3.5 px-4">// TASK TITLE</th>
                     <th className="py-3.5 px-4">ASSIGNEE</th>
                     <th className="py-3.5 px-4">ASSIGNER</th>
@@ -5547,7 +5524,7 @@ export default function ProjectDetailPage() {
                     <th className="py-3.5 px-4">STATUS</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-200 text-slate-600">
+                <tbody className="divide-y divide-slate-200 text-slate-700">
                   {filteredTasks.map(task => (
                     <tr 
                       key={task.id} 
@@ -5555,10 +5532,10 @@ export default function ProjectDetailPage() {
                         setSelectedTask(task);
                         setIsTaskDetailsOpen(true);
                       }}
-                      className="hover:bg-blue-50 transition-all duration-200 cursor-pointer text-[10.5px] group"
+                      className="hover:bg-amber-50/40 transition-all duration-200 cursor-pointer text-[10.5px] group"
                     >
-                      <td className="py-4 px-4 font-bold text-[#0f172a] max-w-xs truncate uppercase tracking-wide group-hover:text-[#2563eb]">{task.title}</td>
-                      <td className="py-4 px-4 text-slate-600 font-semibold">{getUserName(task.assigned_to)}</td>
+                      <td className="py-4 px-4 font-bold text-slate-900 max-w-xs truncate uppercase tracking-wide group-hover:text-amber-700">{task.title}</td>
+                      <td className="py-4 px-4 text-slate-700 font-semibold">{getUserName(task.assigned_to)}</td>
                       <td className="py-4 px-4 text-slate-500">{getUserName(task.assigned_by) || getUserName(project?.created_by)}</td>
                       <td className="py-4 px-4">
                         <span className={`px-2 py-0.5 rounded text-[8.5px] font-bold uppercase border ${getPriorityColorClass(task.priority)}`}>
@@ -5590,21 +5567,21 @@ export default function ProjectDetailPage() {
         <div className="flex flex-col gap-6">
           {/* TASKS STATS */}
           <div className="grid grid-cols-3 gap-4">
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Total Tasks</span>
-              <span className="text-2xl font-bold text-[#2563eb] font-mono leading-none">{tasks.length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Total Tasks</span>
+              <span className="text-2xl font-bold text-amber-700 font-mono leading-none">{tasks.length}</span>
             </div>
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Pending Tasks</span>
-              <span className="text-2xl font-bold text-[#f59e0b] font-mono leading-none">{tasks.filter(t => t.status !== 'closed' && t.status !== 'approved_by_manager').length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Pending Tasks</span>
+              <span className="text-2xl font-bold text-amber-600 font-mono leading-none">{tasks.filter(t => t.status !== 'closed' && t.status !== 'approved_by_manager').length}</span>
             </div>
-            <div className="bg-white border-2 border-[#93c5fd] px-6 py-4 rounded-xl text-center shadow-sm">
-              <span className="block text-[10px] text-[#64748b] font-bold tracking-widest uppercase mb-1">Completed Tasks</span>
-              <span className="text-2xl font-bold text-[#10b981] font-mono leading-none">{tasks.filter(t => t.status === 'closed' || t.status === 'approved_by_manager').length}</span>
+            <div className="bg-white border border-slate-200 px-6 py-4 rounded-xl text-center shadow-sm">
+              <span className="block text-[10px] text-slate-500 font-bold tracking-widest uppercase mb-1">Completed Tasks</span>
+              <span className="text-2xl font-bold text-emerald-700 font-mono leading-none">{tasks.filter(t => t.status === 'closed' || t.status === 'approved_by_manager').length}</span>
             </div>
           </div>
-          <h2 className="text-sm font-bold text-[#0f172a] font-mono tracking-widest uppercase flex items-center gap-2">
-            <span className="w-1.5 h-3.5 bg-[#2563eb] inline-block rounded-full animate-pulse" />
+          <h2 className="text-sm font-bold text-slate-900 font-mono tracking-widest uppercase flex items-center gap-2">
+            <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
             // PERSONAL OPERATIONS CHECKSHEETS //
           </h2>
 
@@ -5617,14 +5594,8 @@ export default function ProjectDetailPage() {
                     setSelectedTask(task);
                     setIsTaskDetailsOpen(true);
                   }}
-                  className="relative bg-white border border-slate-200 hover:border-[#93c5fd] p-5 rounded-xl flex flex-wrap justify-between items-center gap-4 transition-all duration-300 group shadow-sm cursor-pointer"
+                  className="relative bg-white border border-slate-200 hover:border-amber-300 p-5 rounded-xl flex flex-wrap justify-between items-center gap-4 transition-all duration-300 group shadow-sm cursor-pointer"
                 >
-                  {/* Micro L-brackets */}
-                  <div className="absolute top-0 left-0 w-1.5 h-1.5 border-t border-l border-slate-200 group-hover:border-[#93c5fd] rounded-tl transition" />
-                  <div className="absolute top-0 right-0 w-1.5 h-1.5 border-t border-r border-slate-200 group-hover:border-[#93c5fd] rounded-tr transition" />
-                  <div className="absolute bottom-0 left-0 w-1.5 h-1.5 border-b border-l border-slate-200 group-hover:border-[#93c5fd] rounded-bl transition" />
-                  <div className="absolute bottom-0 right-0 w-1.5 h-1.5 border-b border-r border-slate-200 group-hover:border-[#93c5fd] rounded-br transition" />
-
                   <div className="flex-1 min-w-0 font-mono">
                     <div className="flex items-center gap-2.5 flex-wrap">
                       <span className={`px-2 py-0.5 rounded text-[8.5px] font-bold uppercase border ${getPriorityColorClass(task.priority)}`}>
@@ -5632,7 +5603,7 @@ export default function ProjectDetailPage() {
                       </span>
                       <span className="text-[9px] text-slate-500 uppercase tracking-wider">TARGET_TX_DEADLINE: {task.target_date || '-'}</span>
                     </div>
-                    <h3 className="font-bold text-xs text-[#0f172a] mt-2 group-hover:text-[#2563eb] uppercase tracking-wider transition-colors truncate">{task.title}</h3>
+                    <h3 className="font-bold text-xs text-slate-900 mt-2 group-hover:text-amber-700 uppercase tracking-wider transition-colors truncate">{task.title}</h3>
                   </div>
 
                   <div className="flex items-center gap-4">
@@ -5642,7 +5613,7 @@ export default function ProjectDetailPage() {
                         {task.status === 'closed' ? 'APPROVED' : task.status.replace(/_/g, ' ')}
                       </span>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-[#2563eb] group-hover:translate-x-1 transition-all duration-300" />
+                    <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-amber-600 group-hover:translate-x-1 transition-all duration-300" />
                   </div>
                 </div>
               );
@@ -5659,7 +5630,7 @@ export default function ProjectDetailPage() {
       {/* TAB: ACHIEVEMENTS */}
       {activeTab === 'achievements' && (
         <div className="flex flex-col gap-6">
-          <h2 className="text-sm font-bold text-[#0f172a] font-mono tracking-widest uppercase flex items-center gap-2">
+          <h2 className="text-sm font-bold text-slate-900 font-mono tracking-widest uppercase flex items-center gap-2">
             <span className="w-1.5 h-3.5 bg-emerald-500 inline-block rounded-full animate-pulse" />
             // PROJECT LOGGED ACHIEVEMENTS //
           </h2>
@@ -5667,25 +5638,19 @@ export default function ProjectDetailPage() {
           <div className="flex flex-col gap-4">
             {achievements.map(ach => (
               <div key={ach.id} className="relative bg-white border border-emerald-200 hover:border-emerald-300 p-5 rounded-xl flex flex-col gap-3 text-xs transition-all duration-300 shadow-sm overflow-hidden group">
-                {/* Emerald L-brackets */}
-                <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-emerald-300 rounded-tl" />
-                <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-emerald-300 rounded-tr" />
-                <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-emerald-300 rounded-bl" />
-                <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-emerald-300 rounded-br" />
-                
                 {/* Header */}
                 <div className="flex justify-between items-start gap-4 border-b border-slate-200 pb-2">
                   <div>
-                    <h3 className="font-bold text-sm text-[#0f172a] font-mono uppercase tracking-wider group-hover:text-emerald-600 transition-colors">{ach.title}</h3>
+                    <h3 className="font-bold text-sm text-slate-900 font-mono uppercase tracking-wider group-hover:text-emerald-700 transition-colors">{ach.title}</h3>
                     <span className="text-[9px] text-slate-500 mt-1 block font-mono uppercase tracking-wider">
                       TX_SYS_LOGGED: <strong className="text-slate-700 font-bold">{getUserName(ach.submitted_by)}</strong> ON {new Date(ach.submitted_at).toLocaleDateString('en-GB').replace(/\//g, ':')}
                     </span>
                   </div>
                   {/* Status Badge */}
                   <span className={`px-2 py-0.5 rounded text-[8.5px] font-bold font-mono uppercase border tracking-wider transition ${
-                    ach.approval_status === 'approved' ? 'bg-emerald-50 text-emerald-600 border-emerald-200' :
-                    ach.approval_status === 'rejected' ? 'bg-red-50 text-red-600 border-red-200' :
-                    'bg-amber-50 text-amber-600 border-amber-200 animate-pulse'
+                    ach.approval_status === 'approved' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                    ach.approval_status === 'rejected' ? 'bg-red-50 text-red-700 border-red-200' :
+                    'bg-amber-50 text-amber-800 border-amber-200'
                   }`}>
                     {ach.approval_status}
                   </span>
@@ -5695,7 +5660,7 @@ export default function ProjectDetailPage() {
                 <p className="text-slate-600 leading-relaxed text-xs font-mono">{ach.details}</p>
 
                 {ach.attachment_url && (
-                  <div className="mt-1 flex items-center gap-1.5 text-blue-600 font-mono text-[9px] uppercase tracking-wider">
+                  <div className="mt-1 flex items-center gap-1.5 text-amber-700 font-mono text-[9px] uppercase tracking-wider">
                     <FileText className="w-3.5 h-3.5" />
                     <span>Attachment: {ach.attachment_url}</span>
                   </div>
@@ -5704,11 +5669,6 @@ export default function ProjectDetailPage() {
                 {/* Manager remarks */}
                 {ach.manager_remarks && (
                   <div className="relative bg-slate-50 border border-slate-200 p-3 rounded-lg mt-2 max-w-md font-mono text-[10px]">
-                    <div className="absolute top-0 left-0 w-1 h-1 border-t border-l border-slate-300" />
-                    <div className="absolute top-0 right-0 w-1 h-1 border-t border-r border-slate-300" />
-                    <div className="absolute bottom-0 left-0 w-1 h-1 border-b border-l border-slate-300" />
-                    <div className="absolute bottom-0 right-0 w-1 h-1 border-b border-r border-slate-300" />
-
                     <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-widest">// MANAGER FEEDBACK SYS //</span>
                     <p className="text-slate-700 mt-1 leading-normal italic font-semibold">&quot;{ach.manager_remarks}&quot;</p>
                     <span className="text-[8px] text-slate-500 mt-1 block uppercase">REVIEWER: {getUserName(ach.reviewed_by)}</span>
@@ -5717,9 +5677,9 @@ export default function ProjectDetailPage() {
 
                 {/* Manager Review Action triggers */}
                 {(role === 'manager') && ach.approval_status === 'pending' && (
-                  <div className="border-t border-white/10 pt-4 mt-2 flex flex-col gap-3 max-w-md text-xs font-mono">
+                  <div className="border-t border-slate-200 pt-4 mt-2 flex flex-col gap-3 max-w-md text-xs font-mono">
                     <div className="form-group flex flex-col gap-1.5">
-                      <label className="text-[8px] text-gray-400 font-bold tracking-widest uppercase">REVIEW EVALUATION REMARKS</label>
+                      <label className="text-[8px] text-slate-600 font-bold tracking-widest uppercase">REVIEW EVALUATION REMARKS</label>
                       <input
                         type="text"
                         placeholder="Provide feedback remarks for the team..."
@@ -5728,19 +5688,19 @@ export default function ProjectDetailPage() {
                           setSelectedAchievementId(ach.id);
                           setReviewRemarks(e.target.value);
                         }}
-                        className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 font-mono transition-all"
+                        className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-mono transition-all"
                       />
                     </div>
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleReviewAchievement(ach.id, 'approved')}
-                        className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] tracking-widest uppercase transition-all duration-300 active:scale-95 shadow-[0_0_10px_rgba(16,185,129,0.1)]"
+                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] tracking-widest uppercase transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Approve
                       </button>
                       <button
                         onClick={() => handleReviewAchievement(ach.id, 'rejected')}
-                        className="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] tracking-widest uppercase transition-all duration-300 active:scale-95"
+                        className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] tracking-widest uppercase transition-all duration-300 active:scale-95 shadow-sm"
                       >
                         Reject
                       </button>
@@ -5751,8 +5711,8 @@ export default function ProjectDetailPage() {
               </div>
             ))}
             {achievements.length === 0 && (
-              <div className="relative bg-[#090f1d]/40 border border-dashed border-white/10 p-8 rounded-xl text-center">
-                <p className="text-gray-500 italic font-mono text-xs">// NO ARCHIVED PROJECT ACHIEVEMENTS LOGGED //</p>
+              <div className="relative bg-slate-50 border border-dashed border-slate-200 p-8 rounded-xl text-center">
+                <p className="text-slate-500 italic font-mono text-xs">// NO ARCHIVED PROJECT ACHIEVEMENTS LOGGED //</p>
               </div>
             )}
           </div>
@@ -5816,11 +5776,11 @@ export default function ProjectDetailPage() {
                   </div>
                   <div>
                     <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">Responsible Person</span>
-                    <span className="text-[#0f172a] font-bold block mt-0.5 uppercase">{getUserName(iss.responsible_person_id)}</span>
+                    <span className="text-slate-900 font-bold block mt-0.5 uppercase">{getUserName(iss.responsible_person_id)}</span>
                   </div>
                   <div>
                     <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">Location (P/L/S)</span>
-                    <span className="text-[#0f172a] font-bold block mt-0.5 uppercase text-[#2563eb]">
+                    <span className="text-amber-700 font-bold block mt-0.5 uppercase">
                       {iss.plant || '-'}{iss.line ? ` / ${iss.line}` : ''}{iss.station ? ` / ${iss.station}` : ''}
                     </span>
                   </div>
@@ -5847,7 +5807,7 @@ export default function ProjectDetailPage() {
                 </div>
 
                   {iss.attachment_url && (
-                    <div className="mt-2 pt-2 border-t border-slate-200 flex items-center gap-1.5 text-blue-600 font-mono text-[9px] uppercase tracking-wider">
+                    <div className="mt-2 pt-2 border-t border-slate-200 flex items-center gap-1.5 text-amber-700 font-mono text-[9px] uppercase tracking-wider">
                       <FileText className="w-3.5 h-3.5" />
                       <span>Attachment: {iss.attachment_url}</span>
                     </div>
@@ -5856,13 +5816,8 @@ export default function ProjectDetailPage() {
                   {/* Resolution remarks details */}
                   {iss.resolution_remarks && (
                     <div className="relative bg-emerald-50 border border-emerald-200 p-3.5 rounded-lg mt-2 max-w-md font-mono text-[10px]">
-                      <div className="absolute top-0 left-0 w-1 h-1 border-t border-l border-emerald-300" />
-                      <div className="absolute top-0 right-0 w-1 h-1 border-t border-r border-emerald-300" />
-                      <div className="absolute bottom-0 left-0 w-1 h-1 border-b border-l border-emerald-300" />
-                      <div className="absolute bottom-0 right-0 w-1 h-1 border-b border-r border-emerald-300" />
-
-                      <span className="block text-[8px] text-emerald-600 font-bold uppercase tracking-widest">// RESOLVED SYSTEM COUNTERMEASURE //</span>
-                      <p className="text-[#0f172a] mt-1 leading-normal italic font-semibold">&quot;{iss.resolution_remarks}&quot;</p>
+                      <span className="block text-[8px] text-emerald-700 font-bold uppercase tracking-widest">// RESOLVED SYSTEM COUNTERMEASURE //</span>
+                      <p className="text-slate-900 mt-1 leading-normal italic font-semibold">&quot;{iss.resolution_remarks}&quot;</p>
                       <span className="text-[8px] text-slate-500 mt-1 block uppercase">RESOLVED DATE: {iss.occurrence_date ? new Date(iss.occurrence_date).toLocaleDateString('en-GB').replace(/\//g, ':') : 'N/A'}</span>
                     </div>
                   )}
@@ -5875,7 +5830,7 @@ export default function ProjectDetailPage() {
                         setSelectedIssueId(iss.id);
                         setIsResolveIssueOpen(true);
                       }}
-                      className="bg-emerald-100 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-300 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
+                      className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold px-3 py-1.5 rounded-lg text-[9px] uppercase tracking-widest transition-all duration-300 active:scale-95 shadow-sm"
                     >
                       Mark as Resolved
                     </button>
@@ -5903,35 +5858,35 @@ export default function ProjectDetailPage() {
         return (
         <div className="bg-white border border-slate-200 rounded-xl shadow-sm p-4 lg:p-6 min-h-[500px]">
           <div className="flex flex-col gap-4 mb-6">
-            <h2 className="text-xl font-bold font-heading text-[#0f172a] uppercase tracking-widest flex items-center gap-2">
-              <CheckCircle className="w-5 h-5 text-blue-600" />
+            <h2 className="text-xl font-bold font-heading text-slate-900 uppercase tracking-widest flex items-center gap-2">
+              <CheckCircle className="w-5 h-5 text-amber-600" />
               Punch Points
             </h2>
 
             {/* KPI CARDS */}
             <div className="grid grid-cols-3 gap-4 mb-2">
-              <div className="bg-white border border-[#93c5fd] p-3 rounded-lg flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-[#dbeafe] transition-all">
+              <div className="bg-white border border-amber-200 p-3 rounded-xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-slate-50 transition-all">
                  <span className="text-[10px] font-bold tracking-widest text-slate-500 mb-1">TOTAL PUNCH POINTS</span>
-                 <span className="text-3xl font-black font-mono tracking-tighter text-[#2563eb]">{totalPunchPoints}</span>
+                 <span className="text-3xl font-black font-mono tracking-tighter text-amber-700">{totalPunchPoints}</span>
               </div>
-              <div className="bg-white border border-amber-300 p-3 rounded-lg flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-[#dbeafe] transition-all">
+              <div className="bg-white border border-amber-200 p-3 rounded-xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-slate-50 transition-all">
                  <span className="text-[10px] font-bold tracking-widest text-slate-500 mb-1">OPEN</span>
                  <span className="text-3xl font-black font-mono tracking-tighter text-amber-600">{openPunchPoints}</span>
               </div>
-              <div className="bg-white border border-green-300 p-3 rounded-lg flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-[#dbeafe] transition-all">
+              <div className="bg-white border border-emerald-200 p-3 rounded-xl flex flex-col items-center justify-center shadow-sm relative overflow-hidden group hover:bg-slate-50 transition-all">
                  <span className="text-[10px] font-bold tracking-widest text-slate-500 mb-1">CLOSED</span>
-                 <span className="text-3xl font-black font-mono tracking-tighter text-green-600">{closedPunchPoints}</span>
+                 <span className="text-3xl font-black font-mono tracking-tighter text-emerald-700">{closedPunchPoints}</span>
               </div>
             </div>
             
             {/* FILTERS */}
-            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3 bg-slate-50 p-4 rounded-xl border border-slate-200">
               <div className="flex flex-col gap-1.5">
                 <label className="text-[10px] font-bold text-slate-500 uppercase tracking-widest">Line</label>
                 <select
                   value={punchPointFilters.line}
                   onChange={(e) => setPunchPointFilters({ ...punchPointFilters, line: e.target.value })}
-                  className="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 transition-colors"
+                  className="w-full text-xs p-2 bg-white border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                 >
                   <option value="">All Lines</option>
                   <option value="Common">Common</option>
@@ -5945,7 +5900,7 @@ export default function ProjectDetailPage() {
                 <select
                   value={punchPointFilters.status}
                   onChange={(e) => setPunchPointFilters({ ...punchPointFilters, status: e.target.value })}
-                  className="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 transition-colors"
+                  className="w-full text-xs p-2 bg-white border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                 >
                   <option value="">All Statuses</option>
                   <option value="Open">Open</option>
@@ -5960,7 +5915,7 @@ export default function ProjectDetailPage() {
                   type="date"
                   value={punchPointFilters.issue_raised_date}
                   onChange={(e) => setPunchPointFilters({ ...punchPointFilters, issue_raised_date: e.target.value })}
-                  className="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 transition-colors"
+                  className="w-full text-xs p-2 bg-white border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -5969,7 +5924,7 @@ export default function ProjectDetailPage() {
                   type="date"
                   value={punchPointFilters.target_date}
                   onChange={(e) => setPunchPointFilters({ ...punchPointFilters, target_date: e.target.value })}
-                  className="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 transition-colors"
+                  className="w-full text-xs p-2 bg-white border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                 />
               </div>
               <div className="flex flex-col gap-1.5">
@@ -5979,7 +5934,7 @@ export default function ProjectDetailPage() {
                   placeholder="Filter by name..."
                   value={punchPointFilters.closed_by}
                   onChange={(e) => setPunchPointFilters({ ...punchPointFilters, closed_by: e.target.value })}
-                  className="w-full text-xs p-2 bg-white border border-slate-200 rounded-lg outline-none focus:border-blue-500 transition-colors"
+                  className="w-full text-xs p-2 bg-white border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 transition-colors"
                 />
               </div>
             </div>
@@ -6001,10 +5956,10 @@ export default function ProjectDetailPage() {
                   <th className="p-3 text-center">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 bg-white text-[#0f172a]">
+              <tbody className="divide-y divide-slate-100 bg-white text-slate-900">
                 {punchPointsLoading ? (
                   <tr>
-                    <td colSpan={10} className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-blue-500" /></td>
+                    <td colSpan={10} className="p-8 text-center"><Loader2 className="w-6 h-6 animate-spin mx-auto text-amber-500" /></td>
                   </tr>
                 ) : (
                   punchPoints.map((p, idx) => ({ ...p, originalIndex: idx + 1 })).filter(p => {
@@ -6030,11 +5985,11 @@ export default function ProjectDetailPage() {
                       <td className="p-3">{(p.issue_raised_date && !p.issue_raised_date.startsWith('1970-01-01')) ? new Date(p.issue_raised_date).toLocaleDateString('en-GB').replace(/\//g, ':') : '-'}</td>
                       <td className="p-3">{(p.target_date && !p.target_date.startsWith('1970-01-01')) ? new Date(p.target_date).toLocaleDateString('en-GB').replace(/\//g, ':') : '-'}</td>
                       <td className="p-3">
-                        <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider ${
-                          p.status?.toLowerCase() === 'closed' ? 'bg-green-100 text-green-700' :
-                          p.status?.toLowerCase() === 'open' ? 'bg-amber-100 text-amber-700' :
-                          p.status?.toLowerCase() === 'wip' ? 'bg-blue-100 text-blue-700' :
-                          'bg-slate-100 text-slate-700'
+                        <span className={`px-2 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider border ${
+                          p.status?.toLowerCase() === 'closed' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                          p.status?.toLowerCase() === 'open' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                          p.status?.toLowerCase() === 'wip' ? 'bg-sky-50 text-sky-700 border-sky-200' :
+                          'bg-slate-100 text-slate-700 border-slate-200'
                         }`}>
                           {p.status}
                         </span>
@@ -6069,39 +6024,33 @@ export default function ProjectDetailPage() {
 
       {/* TAB: ACTIVITY LOG */}
       {activeTab === 'activity-log' && (
-        <div className="relative bg-white border border-[#93c5fd] p-6 rounded-xl shadow-sm overflow-hidden">
-          {/* L-brackets */}
-          <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#2563eb]/50 rounded-tl" />
-          <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-[#2563eb]/50 rounded-tr" />
-          <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-[#2563eb]/50 rounded-bl" />
-          <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#2563eb]/50 rounded-br" />
-
-          <h2 className="text-sm font-bold text-[#0f172a] mb-6 font-mono tracking-widest uppercase flex items-center gap-2">
-            <span className="w-1.5 h-3.5 bg-[#2563eb] inline-block rounded-full animate-pulse" />
+        <div className="relative bg-white border border-slate-200 p-6 rounded-xl shadow-sm overflow-hidden">
+          <h2 className="text-sm font-bold text-slate-900 mb-6 font-mono tracking-widest uppercase flex items-center gap-2">
+            <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
             // TELEMETRY CHRONOLOGICAL SYSTEM LOGS //
           </h2>
 
           <div className="overflow-x-auto max-h-[480px] scroll-container">
             <table className="w-full border-collapse text-left text-xs font-mono">
               <thead>
-                <tr className="border-b border-[#93c5fd] text-slate-500 font-bold uppercase tracking-wider text-[9px] sticky top-0 bg-slate-50 z-10 py-3">
+                <tr className="border-b border-slate-200 text-slate-600 font-bold uppercase tracking-wider text-[9px] sticky top-0 bg-slate-50 z-10 py-3">
                   <th className="py-3 px-4">// TIMESTAMP</th>
                   <th className="py-3 px-4">SYS_ACTOR</th>
                   <th className="py-3 px-4">SYS_ACTION</th>
                   <th className="py-3 px-4">TX_PAYLOAD_DETAILS</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-slate-600">
+              <tbody className="divide-y divide-slate-200 text-slate-700">
                 {logs.map(log => (
-                  <tr key={log.id} className="hover:bg-blue-50/50 transition-all duration-200 align-top text-[10.5px]">
-                    <td className="py-3.5 px-4 text-emerald-600 font-bold whitespace-nowrap">
+                  <tr key={log.id} className="hover:bg-amber-50/40 transition-all duration-200 align-top text-[10.5px]">
+                    <td className="py-3.5 px-4 text-emerald-700 font-bold whitespace-nowrap">
                       {new Date(log.created_at).toLocaleString()}
                     </td>
-                    <td className="py-3.5 px-4 font-bold text-[#0f172a] whitespace-nowrap uppercase">
+                    <td className="py-3.5 px-4 font-bold text-slate-900 whitespace-nowrap uppercase">
                       {getUserName(log.user_id)}
                     </td>
                     <td className="py-3.5 px-4 whitespace-nowrap">
-                      <span className="px-2.5 py-0.5 rounded text-[8.5px] font-bold bg-blue-50 text-blue-600 border border-blue-200 uppercase tracking-wider">
+                      <span className="px-2.5 py-0.5 rounded text-[8.5px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase tracking-wider">
                         {log.action}
                       </span>
                     </td>
@@ -6124,27 +6073,21 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: ASSIGN MEMBER --- */}
       {isAssignMemberOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               // ASSIGN PROJECT MEMBER //
             </h3>
             
             <form onSubmit={handleAssignMember} className="flex flex-col gap-4">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">SELECT TEAM MEMBER CANDIDATE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">SELECT TEAM MEMBER CANDIDATE</label>
                 <select
                   value={selectedMemberId}
                   onChange={(e) => setSelectedMemberId(e.target.value)}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 >
                   <option value="">Select Candidate</option>
                   {/* Filter candidates that are Team Members and NOT already assigned to this project */}
@@ -6164,14 +6107,14 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={memberLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {memberLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Assign Member'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAssignMemberOpen(false)}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6183,50 +6126,44 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: ASSIGN TASK --- */}
       {isAssignTaskOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               {role === 'manager' ? '// ASSIGN MANAGER TASK //' : '// ASSIGN TL TASK //'}
             </h3>
 
             <form onSubmit={handleAssignTask} className="flex flex-col gap-4 text-xs p-5 max-h-[70vh] overflow-y-auto custom-scrollbar">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ACTIVITY / TITLE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ACTIVITY / TITLE</label>
                 <input
                   type="text"
                   value={taskForm.title}
                   onChange={(e) => setTaskForm({ ...taskForm, title: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">DESCRIPTION</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">DESCRIPTION</label>
                 <textarea
                   value={taskForm.description}
                   onChange={(e) => setTaskForm({ ...taskForm, description: e.target.value })}
                   rows={3}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">
                   {role === 'manager' ? 'ASSIGN TO TEAM LEADER' : 'ASSIGN TO PROJECT MEMBER'}
                 </label>
                 <select
                   value={taskForm.assigned_to}
                   onChange={(e) => setTaskForm({ ...taskForm, assigned_to: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 >
                   <option value="">{role === 'manager' ? 'Select Team Leader' : 'Select Project Member'}</option>
                   {role === 'manager' 
@@ -6244,12 +6181,12 @@ export default function ProjectDetailPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">PRIORITY</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">PRIORITY</label>
                   <select
                     value={taskForm.priority}
                     onChange={(e) => setTaskForm({ ...taskForm, priority: e.target.value as any })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                   >
                     <option value="low">Low</option>
                     <option value="medium">Medium</option>
@@ -6258,36 +6195,36 @@ export default function ProjectDetailPage() {
                   </select>
                 </div>
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">START DATE</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">START DATE</label>
                   <input
                     type="date"
                     value={taskForm.start_date}
                     onChange={(e) => setTaskForm({ ...taskForm, start_date: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                   />
                 </div>
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">TARGET DATE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">TARGET DATE</label>
                 <input
                   type="date"
                   value={taskForm.target_date}
                   onChange={(e) => setTaskForm({ ...taskForm, target_date: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">REMARKS / GUIDELINES</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">REMARKS / GUIDELINES</label>
                 <input
                   type="text"
                   placeholder="Additional remarks..."
                   value={taskForm.remarks}
                   onChange={(e) => setTaskForm({ ...taskForm, remarks: e.target.value })}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
@@ -6295,14 +6232,14 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={taskFormLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {taskFormLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Assign Task'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAssignTaskOpen(false)}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6314,52 +6251,46 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: ADD ACHIEVEMENT --- */}
       {isAddAchievementOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               // LOG PROJECT ACHIEVEMENT //
             </h3>
 
             <form onSubmit={handleSubmitAchievement} className="flex flex-col gap-3.5">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ACHIEVEMENT TITLE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ACHIEVEMENT TITLE</label>
                 <input
                   type="text"
                   placeholder="e.g. Migration completed early"
                   value={achievementForm.title}
                   onChange={(e) => setAchievementForm({ ...achievementForm, title: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">DETAILS</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">DETAILS</label>
                 <textarea
                   placeholder="Summarize the impact and details..."
                   value={achievementForm.details}
                   onChange={(e) => setAchievementForm({ ...achievementForm, details: e.target.value })}
                   rows={3}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ATTACHMENT FILENAME / URL (OPTIONAL)</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ATTACHMENT FILENAME / URL (OPTIONAL)</label>
                 <input
                   type="text"
                   placeholder="e.g. report.pdf"
                   value={achievementForm.attachment_url}
                   onChange={(e) => setAchievementForm({ ...achievementForm, attachment_url: e.target.value })}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
@@ -6367,14 +6298,14 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={achievementFormLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {achievementFormLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Log Achievement'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsAddAchievementOpen(false)}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6386,100 +6317,94 @@ export default function ProjectDetailPage() {
  
       {/* --- POPUP MODAL: LOG ISSUE & LESSON LEARNED --- */}
       {isRaiseIssueOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-red-500/30 w-full max-w-lg p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* Red L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-red-500/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-red-500/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-red-500/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-red-500/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-red-400 uppercase tracking-wider flex items-center gap-2">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-red-200 w-full max-w-lg p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-red-700 uppercase tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-3.5 bg-red-500 inline-block rounded-full animate-pulse" />
               // LOG ISSUE & LESSON LEARNED //
             </h3>
 
             <form onSubmit={handleRaiseIssue} className="flex flex-col gap-3.5">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ISSUE TITLE / SUMMARY</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ISSUE TITLE / SUMMARY</label>
                 <input
                   type="text"
                   placeholder="e.g. Robot collision on line 3"
                   value={issueForm.title}
                   onChange={(e) => setIssueForm({ ...issueForm, title: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ISSUE REPORTED BY</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ISSUE REPORTED BY</label>
                   <input
                     type="text"
                     placeholder="Reporter's name"
                     value={issueForm.reported_by_name}
                     onChange={(e) => setIssueForm({ ...issueForm, reported_by_name: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   />
                 </div>
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">OCCURRENCE DATE</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">OCCURRENCE DATE</label>
                   <input
                     type="date"
                     value={issueForm.occurrence_date}
                     onChange={(e) => setIssueForm({ ...issueForm, occurrence_date: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">PLANT</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">PLANT</label>
                   <input
                     type="text"
                     placeholder="Plant name/code"
                     value={issueForm.plant}
                     onChange={(e) => setIssueForm({ ...issueForm, plant: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   />
                 </div>
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">LINE</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">LINE</label>
                   <input
                     type="text"
                     placeholder="Line code"
                     value={issueForm.line}
                     onChange={(e) => setIssueForm({ ...issueForm, line: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   />
                 </div>
                 <div className="form-group flex flex-col gap-1.5">
-                  <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">STATION</label>
+                  <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">STATION</label>
                   <input
                     type="text"
                     placeholder="Station ID"
                     value={issueForm.station}
                     onChange={(e) => setIssueForm({ ...issueForm, station: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   />
                 </div>
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">RESPONSIBLE PERSON</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">RESPONSIBLE PERSON</label>
                 {project && (
                   <select
                     value={issueForm.responsible_person_id}
                     onChange={(e) => setIssueForm({ ...issueForm, responsible_person_id: e.target.value })}
                     required
-                    className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                   >
                     <option value="">Select Candidate ({projectMembers.length + (project.assigned_team_leader_id ? 1 : 0)} available)</option>
                     {project.assigned_team_leader_id && (
@@ -6497,61 +6422,61 @@ export default function ProjectDetailPage() {
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ISSUE DESCRIPTION</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ISSUE DESCRIPTION</label>
                 <textarea
                   placeholder="Explain the incident/issue..."
                   value={issueForm.description}
                   onChange={(e) => setIssueForm({ ...issueForm, description: e.target.value })}
                   rows={2}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">CONDITION FOR OCCURRENCE OF THE ISSUE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">CONDITION FOR OCCURRENCE OF THE ISSUE</label>
                 <textarea
                   placeholder="Describe occurrence conditions (e.g. software state, hardware load)..."
                   value={issueForm.occurrence_condition}
                   onChange={(e) => setIssueForm({ ...issueForm, occurrence_condition: e.target.value })}
                   rows={2}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">TEMPORARY ACTION TAKEN</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">TEMPORARY ACTION TAKEN</label>
                 <textarea
                   placeholder="Describe immediate/short-term actions..."
                   value={issueForm.temporary_action}
                   onChange={(e) => setIssueForm({ ...issueForm, temporary_action: e.target.value })}
                   rows={2}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">PERMANENT COUNTERMEASURE</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">PERMANENT COUNTERMEASURE</label>
                 <textarea
                   placeholder="Describe long-term preventive countermeasures/lessons learned..."
                   value={issueForm.permanent_countermeasure}
                   onChange={(e) => setIssueForm({ ...issueForm, permanent_countermeasure: e.target.value })}
                   rows={2}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 resize-none transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 resize-none transition-all"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">ATTACHMENT FILENAME / URL (OPTIONAL)</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">ATTACHMENT FILENAME / URL (OPTIONAL)</label>
                 <input
                   type="text"
                   placeholder="e.g. capture.png"
                   value={issueForm.attachment_url}
                   onChange={(e) => setIssueForm({ ...issueForm, attachment_url: e.target.value })}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-red-500/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-200 transition-all"
                 />
               </div>
 
@@ -6559,14 +6484,14 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={issueFormLoading}
-                  className="flex-1 bg-red-600 hover:bg-red-500 disabled:bg-red-900 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(239,68,68,0.2)] border border-red-500/30"
+                  className="flex-1 bg-red-600 hover:bg-red-700 disabled:bg-red-300 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm"
                 >
                   {issueFormLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Log Issue & Lesson'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsRaiseIssueOpen(false)}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6578,16 +6503,10 @@ export default function ProjectDetailPage() {
  
       {/* --- POPUP MODAL: TASK DETAILS --- */}
       {isTaskDetailsOpen && selectedTask && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-2xl p-6 rounded-xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2.5 h-2.5 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2.5 h-2.5 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2.5 h-2.5 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2.5 h-2.5 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-2xl p-6 rounded-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
             {/* Header */}
-            <div className="flex justify-between items-start border-b border-white/10 pb-3">
+            <div className="flex justify-between items-start border-b border-slate-200 pb-3">
               <div>
                 <div className="flex items-center gap-2 flex-wrap text-[9px] font-bold">
                   <span className={`px-2 py-0.5 rounded uppercase border ${getPriorityColorClass(selectedTask.priority)}`}>
@@ -6597,8 +6516,8 @@ export default function ProjectDetailPage() {
                     Status: {selectedTask.status === 'closed' ? 'Approved' : selectedTask.status.replace(/_/g, ' ')}
                   </span>
                 </div>
-                <h3 className="font-bold text-sm text-white uppercase mt-2 tracking-wide flex items-center gap-2">
-                  <span className="w-1.5 h-3 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+                <h3 className="font-bold text-sm text-slate-900 uppercase mt-2 tracking-wide flex items-center gap-2">
+                  <span className="w-1.5 h-3 bg-amber-500 inline-block rounded-full animate-pulse" />
                   {selectedTask.title}
                 </h3>
               </div>
@@ -6607,49 +6526,49 @@ export default function ProjectDetailPage() {
                   setIsTaskDetailsOpen(false);
                   setSelectedTask(null);
                 }}
-                className="text-gray-400 hover:text-white transition font-mono font-bold text-xs bg-[#0d1527] border border-slate-700 hover:bg-white/10 px-2 py-1 rounded border border-white/10"
+                className="text-slate-500 hover:text-slate-900 transition font-mono font-bold text-xs bg-slate-50 border border-slate-200 hover:bg-slate-100 px-2.5 py-1 rounded-lg"
               >
                 ✕ CLOSE
               </button>
             </div>
 
             {/* Details Fields Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-[10px] bg-black/45 p-3.5 rounded-lg border border-white/5">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-[10px] bg-slate-50 p-3.5 rounded-lg border border-slate-200">
               <div>
-                <span className="block text-[8px] text-gray-500 font-bold uppercase tracking-wider">ASSIGNED TO</span>
-                <span className="text-[#00f0ff] font-bold block mt-0.5 uppercase">{getUserName(selectedTask.assigned_to)}</span>
+                <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">ASSIGNED TO</span>
+                <span className="text-amber-700 font-bold block mt-0.5 uppercase">{getUserName(selectedTask.assigned_to)}</span>
               </div>
               <div>
-                <span className="block text-[8px] text-gray-500 font-bold uppercase tracking-wider">ASSIGNED BY</span>
-                <span className="text-white font-bold block mt-0.5 uppercase">
+                <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">ASSIGNED BY</span>
+                <span className="text-slate-900 font-bold block mt-0.5 uppercase">
                   {getUserName(selectedTask.assigned_by) || getUserName(project?.created_by)}
                 </span>
               </div>
               <div>
-                <span className="block text-[8px] text-gray-500 font-bold uppercase tracking-wider">TARGET DATE</span>
-                <span className="text-white font-bold block mt-0.5">{selectedTask.target_date || '-'}</span>
+                <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">TARGET DATE</span>
+                <span className="text-slate-900 font-bold block mt-0.5">{selectedTask.target_date || '-'}</span>
               </div>
               <div>
-                <span className="block text-[8px] text-gray-500 font-bold uppercase tracking-wider">START DATE</span>
-                <span className="text-white font-bold block mt-0.5">{selectedTask.start_date || '-'}</span>
+                <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">START DATE</span>
+                <span className="text-slate-900 font-bold block mt-0.5">{selectedTask.start_date || '-'}</span>
               </div>
               <div className="col-span-2">
-                <span className="block text-[8px] text-gray-500 font-bold uppercase tracking-wider">REMARKS / GUIDELINES</span>
-                <span className="text-gray-300 block mt-0.5 italic">{selectedTask.remarks || '-'}</span>
+                <span className="block text-[8px] text-slate-500 font-bold uppercase tracking-wider">REMARKS / GUIDELINES</span>
+                <span className="text-slate-700 block mt-0.5 italic">{selectedTask.remarks || '-'}</span>
               </div>
             </div>
 
             {/* Description */}
             <div className="text-xs">
-              <h4 className="font-bold text-gray-500 uppercase tracking-widest text-[8px] mb-1">// TASK DESCRIPTION //</h4>
-              <p className="text-gray-300 leading-relaxed bg-[#0d1527]/50 p-3 rounded border border-white/5">
+              <h4 className="font-bold text-slate-500 uppercase tracking-widest text-[8px] mb-1">// TASK DESCRIPTION //</h4>
+              <p className="text-slate-700 leading-relaxed bg-slate-50 p-3 rounded border border-slate-200">
                 {selectedTask.description || 'No description provided.'}
               </p>
             </div>
 
             {/* Actions Section depending on role */}
-            <div className="border-t border-white/10 pt-4">
-              <h4 className="font-bold text-gray-500 uppercase tracking-widest text-[8px] mb-2">// ACTIONS OPERATION CHANNEL //</h4>
+            <div className="border-t border-slate-200 pt-4">
+              <h4 className="font-bold text-slate-500 uppercase tracking-widest text-[8px] mb-2">// ACTIONS OPERATION CHANNEL //</h4>
               
               {/* TM ACTIONS */}
               {role === 'team_member' && selectedTask.assigned_to === user?.id && (
@@ -6657,7 +6576,7 @@ export default function ProjectDetailPage() {
                   {(selectedTask.status === 'assigned' || selectedTask.status === 'rework_required') && (
                     <button
                       onClick={() => handleStartTask(selectedTask.id)}
-                      className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                      className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm"
                     >
                       Start Task
                     </button>
@@ -6665,13 +6584,13 @@ export default function ProjectDetailPage() {
                   {selectedTask.status !== 'completed_by_member' && selectedTask.status !== 'closed' && selectedTask.status !== 'approved_by_tl' && (
                     <button
                       onClick={() => handleUpdateTaskStatus(selectedTask.id, true)}
-                      className="flex-1 bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_10px_rgba(16,185,129,0.1)]"
+                      className="flex-1 bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm"
                     >
                       Mark Completed
                     </button>
                   )}
                   {(selectedTask.status === 'completed_by_member' || selectedTask.status === 'approved_by_tl' || selectedTask.status === 'closed') && (
-                    <span className="text-gray-500 italic">// NO ACTIVE ACTIONS REQUIRED. OPERATIONS PENDING VERIFICATION //</span>
+                    <span className="text-slate-500 italic">// NO ACTIVE ACTIONS REQUIRED. OPERATIONS PENDING VERIFICATION //</span>
                   )}
                 </div>
               )}
@@ -6684,19 +6603,19 @@ export default function ProjectDetailPage() {
                     <div className="flex gap-2">
                       <button
                         onClick={() => handleTeamLeaderReview(selectedTask.id, 'approve')}
-                        className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 flex-1"
+                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 flex-1 shadow-sm"
                       >
                         {selectedTask.assigned_by_role === 'team_leader' ? 'Approve & Close Task' : 'Approve & Submit'}
                       </button>
                       <button
                         onClick={() => handleTeamLeaderReview(selectedTask.id, 'rework')}
-                        className="bg-orange-600/20 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 flex-1"
+                        className="bg-orange-50 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-200 hover:border-orange-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 flex-1 shadow-sm"
                       >
                         Rework
                       </button>
                       <button
                         onClick={() => handleTeamLeaderReview(selectedTask.id, 'reject')}
-                        className="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 flex-1"
+                        className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 flex-1 shadow-sm"
                       >
                         Reject
                       </button>
@@ -6709,7 +6628,7 @@ export default function ProjectDetailPage() {
                       {selectedTask.status !== 'approved_by_tl' && selectedTask.status !== 'closed' && (
                         <button
                           onClick={() => handleTLMarkCompleted(selectedTask.id)}
-                          className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_10px_rgba(16,185,129,0.1)] w-full"
+                          className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm w-full"
                         >
                           Mark Completed (Submit to Manager)
                         </button>
@@ -6717,13 +6636,13 @@ export default function ProjectDetailPage() {
 
                       {/* Delegation options for Manager-assigned task */}
                       {selectedTask.assigned_by_role === 'manager' && selectedTask.status !== 'closed' && (
-                        <div className="relative bg-black/45 border border-white/5 p-3.5 rounded-lg flex flex-col gap-2">
-                          <label className="text-[8px] text-gray-500 font-bold uppercase tracking-widest">// Delegate Task to Project Member //</label>
+                        <div className="relative bg-slate-50 border border-slate-200 p-3.5 rounded-lg flex flex-col gap-2">
+                          <label className="text-[8px] text-slate-600 font-bold uppercase tracking-widest">// Delegate Task to Project Member //</label>
                           <div className="flex gap-2">
                             <select
                               value={delegateMemberId}
                               onChange={(e) => setDelegateMemberId(e.target.value)}
-                              className="flex-1 bg-[#0d1527] border border-white/10 rounded-lg text-xs px-2.5 py-1 text-white outline-none"
+                              className="flex-1 bg-white border border-slate-300 rounded-lg text-xs px-2.5 py-1 text-slate-900 outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500"
                             >
                               <option value="">Select Candidate</option>
                               {projectMembers
@@ -6735,7 +6654,7 @@ export default function ProjectDetailPage() {
                             <button
                               disabled={isDelegating}
                               onClick={() => handleDelegateTask(selectedTask.id, delegateMemberId)}
-                              className="bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-1 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 text-[10px]"
+                              className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-1 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 text-[10px] shadow-sm"
                             >
                               {isDelegating ? 'Delegating...' : 'Delegate'}
                             </button>
@@ -6746,10 +6665,10 @@ export default function ProjectDetailPage() {
                   )}
 
                   {selectedTask.status === 'approved_by_tl' && (
-                    <span className="text-gray-500 italic">// APPROVED BY YOU. AWAITING MANAGER SIGN-OFF //</span>
+                    <span className="text-slate-500 italic">// APPROVED BY YOU. AWAITING MANAGER SIGN-OFF //</span>
                   )}
                   {selectedTask.status === 'closed' && (
-                    <span className="text-emerald-400 font-bold italic">// TASK CLOSED & VALIDATED //</span>
+                    <span className="text-emerald-700 font-bold italic">// TASK CLOSED & VALIDATED //</span>
                   )}
                 </div>
               )}
@@ -6758,7 +6677,7 @@ export default function ProjectDetailPage() {
               {(role === 'manager') && (
                 <div className="flex gap-3">
                   {selectedTask.assigned_by_role === 'team_leader' ? (
-                    <span className="text-gray-500 italic">
+                    <span className="text-slate-500 italic">
                       {selectedTask.status === 'closed' 
                         ? '// TASK COMPLETED AND CLOSED BY TEAM LEADER //' 
                         : `// STATUS: ${selectedTask.status.replace(/_/g, ' ')}. TL FLOW ASSIGNED //`}
@@ -6767,51 +6686,51 @@ export default function ProjectDetailPage() {
                     <div className="flex gap-2 w-full">
                       <button
                         onClick={() => handleManagerReview(selectedTask.id, 'approve')}
-                        className="bg-emerald-600/20 hover:bg-emerald-600 text-emerald-400 hover:text-white border border-emerald-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition"
+                        className="bg-emerald-50 hover:bg-emerald-600 text-emerald-700 hover:text-white border border-emerald-200 hover:border-emerald-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition shadow-sm"
                       >
                         Approve & Close
                       </button>
                       <button
                         onClick={() => handleManagerReview(selectedTask.id, 'rework')}
-                        className="bg-orange-600/20 hover:bg-orange-600 text-orange-400 hover:text-white border border-orange-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition"
+                        className="bg-orange-50 hover:bg-orange-600 text-orange-700 hover:text-white border border-orange-200 hover:border-orange-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition shadow-sm"
                       >
                         Rework
                       </button>
                       <button
                         onClick={() => handleManagerReview(selectedTask.id, 'reject')}
-                        className="bg-red-600/20 hover:bg-red-600 text-red-400 hover:text-white border border-red-500/30 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition"
+                        className="bg-red-50 hover:bg-red-600 text-red-700 hover:text-white border border-red-200 hover:border-red-600 font-mono font-bold py-2 px-4 rounded-lg tracking-widest uppercase flex-1 transition shadow-sm"
                       >
                         Reject
                       </button>
                     </div>
                   ) : selectedTask.status === 'closed' ? (
-                    <span className="text-emerald-400 font-bold italic">// TASK COMPLETED AND CLOSED //</span>
+                    <span className="text-emerald-700 font-bold italic">// TASK COMPLETED AND CLOSED //</span>
                   ) : (
-                    <span className="text-gray-500 italic">// STATUS: {selectedTask.status.replace(/_/g, ' ')}. PENDING MEMBER RESOLUTION //</span>
+                    <span className="text-slate-500 italic">// STATUS: {selectedTask.status.replace(/_/g, ' ')}. PENDING MEMBER RESOLUTION //</span>
                   )}
                 </div>
               )}
             </div>
 
             {/* Comments / Discussions Section */}
-            <div className="border-t border-white/10 pt-4">
-              <h4 className="font-bold text-gray-500 uppercase tracking-widest text-[8px] mb-3 flex items-center gap-1.5">
+            <div className="border-t border-slate-200 pt-4">
+              <h4 className="font-bold text-slate-500 uppercase tracking-widest text-[8px] mb-3 flex items-center gap-1.5">
                 <MessageSquare className="w-3.5 h-3.5" /> // COMMUNICATIONS LOGS //
               </h4>
               
               {/* comments list */}
               <div className="flex flex-col gap-2.5 max-h-[180px] overflow-y-auto scroll-container mb-3.5">
                 {(comments[selectedTask.id] || []).map(comm => (
-                  <div key={comm.id} className="relative bg-[#0d1527] border border-white/5 p-3 rounded-lg leading-relaxed text-[11px]">
-                    <div className="flex justify-between items-center text-[9px] font-semibold text-gray-500 mb-1">
-                      <span className="text-[#00f0ff] font-bold">{getUserName(comm.author_id)}</span>
+                  <div key={comm.id} className="relative bg-slate-50 border border-slate-200 p-3 rounded-lg leading-relaxed text-[11px]">
+                    <div className="flex justify-between items-center text-[9px] font-semibold text-slate-500 mb-1">
+                      <span className="text-amber-700 font-bold">{getUserName(comm.author_id)}</span>
                       <span>{new Date(comm.created_at).toLocaleString()}</span>
                     </div>
-                    <p className="text-gray-300">{comm.comment}</p>
+                    <p className="text-slate-700">{comm.comment}</p>
                   </div>
                 ))}
                 {(comments[selectedTask.id] || []).length === 0 && (
-                  <p className="text-gray-500 italic text-[10px]">// DISCUSSION LOGSTREAM EMPTY //</p>
+                  <p className="text-slate-400 italic text-[10px]">// DISCUSSION LOGSTREAM EMPTY //</p>
                 )}
               </div>
 
@@ -6822,13 +6741,13 @@ export default function ProjectDetailPage() {
                   placeholder="Type logs, operations remarks, status updates..."
                   value={newTaskComment}
                   onChange={(e) => setNewTaskComment(e.target.value)}
-                  className="flex-1 bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50"
+                  className="flex-1 bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20"
                   required
                 />
                 <button
                   type="submit"
                   disabled={submittingComment}
-                  className="bg-[#0d1527] border border-slate-700 hover:bg-[#00f0ff]/10 hover:text-[#00f0ff] border border-white/10 hover:border-[#00f0ff]/30 py-2 px-4 rounded-lg transition"
+                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 border border-amber-500 py-2 px-4 rounded-lg transition shadow-sm"
                 >
                   <Send className="w-3.5 h-3.5" />
                 </button>
@@ -6840,30 +6759,24 @@ export default function ProjectDetailPage() {
       )}
       {/* --- POPUP MODAL: UPDATE STAGE --- */}
       {isUpdateStageOpen && selectedStageToUpdate && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               // UPDATE STAGE STATUS //
             </h3>
-            <span className="text-[10px] text-cyan-400 font-bold uppercase tracking-widest -mt-2">
+            <span className="text-[10px] text-amber-700 font-bold uppercase tracking-widest -mt-2">
               SYSTEM NODE: {selectedStageToUpdate.stage_name}
             </span>
             
             <form onSubmit={handleUpdateStage} className="flex flex-col gap-4">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">STAGE STATUS</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">STAGE STATUS</label>
                 <select
                   value={selectedStageToUpdate.status}
                   onChange={(e) => setSelectedStageToUpdate({ ...selectedStageToUpdate, status: e.target.value })}
                   required
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 >
                   <option value="pending">Pending</option>
                   <option value="in_progress">In Progress</option>
@@ -6872,13 +6785,13 @@ export default function ProjectDetailPage() {
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">REMARKS / STATUS SUMMARY</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">REMARKS / STATUS SUMMARY</label>
                 <textarea
                   value={selectedStageToUpdate.remarks || ''}
                   onChange={(e) => setSelectedStageToUpdate({ ...selectedStageToUpdate, remarks: e.target.value })}
                   placeholder="Summarize the current progress or notes for this stage..."
                   rows={4}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all resize-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all resize-none"
                 />
               </div>
 
@@ -6886,7 +6799,7 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={stageUpdateLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {stageUpdateLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Save Changes'}
                 </button>
@@ -6896,7 +6809,7 @@ export default function ProjectDetailPage() {
                     setIsUpdateStageOpen(false);
                     setSelectedStageToUpdate(null);
                   }}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6908,30 +6821,24 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: ADD LINE --- */}
       {isAddLineOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               // ADD LINE PIPELINE //
             </h3>
-            <p className="text-[10px] text-gray-400 tracking-wide -mt-2">Creates a new parallel execution milestone flow for this project starting after the Kickoff stage.</p>
+            <p className="text-[10px] text-slate-500 tracking-wide -mt-2">Creates a new parallel execution milestone flow for this project starting after the Kickoff stage.</p>
             
             <form onSubmit={handleAddLine} className="flex flex-col gap-4">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">LINE NAME</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">LINE NAME</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Line 2, Shop Floor A, Station 5"
                   value={newLineName}
                   onChange={(e) => setNewLineName(e.target.value)}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
@@ -6939,7 +6846,7 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={stageUpdateLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {stageUpdateLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Create Flow'}
                 </button>
@@ -6949,7 +6856,7 @@ export default function ProjectDetailPage() {
                     setIsAddLineOpen(false);
                     setNewLineName('');
                   }}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -6961,28 +6868,22 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: DELETE LINE --- */}
       {isDeleteLineOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <div className="flex items-center gap-3 border-b border-white/5 pb-3">
-              <div className="w-8 h-8 rounded bg-red-500/20 border border-red-500/50 flex items-center justify-center text-red-400">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 shadow-2xl font-mono text-xs">
+            <div className="flex items-center gap-3 border-b border-slate-200 pb-3">
+              <div className="w-8 h-8 rounded bg-red-50 border border-red-200 flex items-center justify-center text-red-600">
                 <Trash2 className="w-4 h-4" />
               </div>
               <div>
-                <h3 className="font-bold text-sm text-white tracking-widest uppercase">Delete Line</h3>
-                <p className="text-[10px] text-gray-500 tracking-wider">Are you sure you want to delete this line?</p>
+                <h3 className="font-bold text-sm text-slate-900 tracking-widest uppercase">Delete Line</h3>
+                <p className="text-[10px] text-slate-500 tracking-wider">Are you sure you want to delete this line?</p>
               </div>
             </div>
 
             <form onSubmit={handleDeleteLine} className="flex flex-col gap-4">
-              <div className="bg-red-500/10 border border-red-500/20 p-3 rounded-lg">
-                <p className="text-red-400 leading-relaxed text-[10px] tracking-wide">
-                  <strong className="text-white">Warning:</strong> Deleting the <strong className="text-[#00f0ff]">{lineToDelete}</strong> line will permanently remove all associated stages and their progress. This action cannot be undone.
+              <div className="bg-red-50 border border-red-200 p-3 rounded-lg">
+                <p className="text-red-700 leading-relaxed text-[10px] tracking-wide">
+                  <strong className="text-red-900">Warning:</strong> Deleting the <strong className="text-slate-900">{lineToDelete}</strong> line will permanently remove all associated stages and their progress. This action cannot be undone.
                 </p>
               </div>
 
@@ -6990,14 +6891,14 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={stageUpdateLoading}
-                  className="flex-1 bg-gradient-to-r from-red-600 to-rose-500 hover:from-red-500 hover:to-rose-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(225,29,72,0.2)]"
+                  className="flex-1 bg-red-600 hover:bg-red-700 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm"
                 >
                   {stageUpdateLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Delete Line'}
                 </button>
                 <button
                   type="button"
                   onClick={() => setIsDeleteLineOpen(false)}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -7009,40 +6910,34 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: RENAME LINE --- */}
       {isRenameLineOpen && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
-              <span className="w-1.5 h-3.5 bg-[#00f0ff] inline-block rounded-full animate-pulse" />
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <span className="w-1.5 h-3.5 bg-amber-500 inline-block rounded-full animate-pulse" />
               // RENAME LINE PIPELINE //
             </h3>
-            <p className="text-[10px] text-gray-400 tracking-wide -mt-2">Updates the name prefix for all stages under this milestone pipeline.</p>
+            <p className="text-[10px] text-slate-500 tracking-wide -mt-2">Updates the name prefix for all stages under this milestone pipeline.</p>
             
             <form onSubmit={handleRenameLine} className="flex flex-col gap-4">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">CURRENT LINE NAME</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">CURRENT LINE NAME</label>
                 <input
                   type="text"
                   disabled
                   value={oldLineToRename}
-                  className="w-full bg-[#0d1527]/50 border border-white/5 rounded-lg text-xs px-3 py-2 text-gray-500 cursor-not-allowed"
+                  className="w-full bg-slate-100 border border-slate-200 rounded-lg text-xs px-3 py-2 text-slate-500 cursor-not-allowed"
                 />
               </div>
 
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">NEW LINE NAME</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">NEW LINE NAME</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Line 1, Main Line, Station A"
                   value={newRenameLineName}
                   onChange={(e) => setNewRenameLineName(e.target.value)}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-[#00f0ff]/50 transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
 
@@ -7050,7 +6945,7 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={stageUpdateLoading}
-                  className="flex-1 bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(6,182,212,0.2)]"
+                  className="flex-1 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {stageUpdateLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Rename Pipeline'}
                 </button>
@@ -7061,7 +6956,7 @@ export default function ProjectDetailPage() {
                     setOldLineToRename('');
                     setNewRenameLineName('');
                   }}
-                  className="flex-1 bg-[#0d1527] border border-slate-700 hover:bg-white/10 text-white border border-white/10 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97"
+                  className="flex-1 bg-white border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200"
                 >
                   Cancel
                 </button>
@@ -7073,38 +6968,32 @@ export default function ProjectDetailPage() {
 
       {/* --- POPUP MODAL: RESOLVE ISSUE --- */}
       {isResolveIssueOpen && selectedIssueId && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-[#090f1d]/95 border border-white/10 w-full max-w-md p-6 rounded-xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl shadow-black/80 font-mono text-xs">
-            {/* L-brackets */}
-            <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-            <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-            <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-            <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-
-            <h3 className="font-bold text-base text-white uppercase tracking-wider flex items-center gap-2">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-md p-6 rounded-2xl flex flex-col gap-4 max-h-[90vh] overflow-y-auto shadow-2xl font-mono text-xs">
+            <h3 className="font-bold text-base text-slate-900 uppercase tracking-wider flex items-center gap-2">
               <span className="w-1.5 h-3.5 bg-emerald-500 inline-block rounded-full animate-pulse" />
               // RESOLVE SYSTEM ISSUE //
             </h3>
             {(() => {
               const currentIssue = issues.find(i => i.id === selectedIssueId);
               return currentIssue ? (
-                <div className="bg-red-500/10 border border-red-500/20 p-3 rounded-lg flex flex-col gap-1">
-                  <span className="text-[9px] text-red-400 font-bold uppercase tracking-widest">ACTIVE THREAT: {currentIssue.title}</span>
-                  <p className="text-gray-400 text-[10px] leading-relaxed mt-1">{currentIssue.description}</p>
+                <div className="bg-red-50 border border-red-200 p-3 rounded-lg flex flex-col gap-1">
+                  <span className="text-[9px] text-red-700 font-bold uppercase tracking-widest">ACTIVE THREAT: {currentIssue.title}</span>
+                  <p className="text-slate-700 text-[10px] leading-relaxed mt-1">{currentIssue.description}</p>
                 </div>
               ) : null;
             })()}
 
             <form onSubmit={handleResolveIssue} className="flex flex-col gap-4">
               <div className="form-group flex flex-col gap-1.5">
-                <label className="text-[9px] text-gray-500 font-bold uppercase tracking-widest">COUNTERMEASURES & RESOLUTION REMARKS</label>
+                <label className="text-[9px] text-slate-600 font-bold uppercase tracking-widest">COUNTERMEASURES & RESOLUTION REMARKS</label>
                 <textarea
                   value={resolutionRemarks}
                   onChange={(e) => setResolutionRemarks(e.target.value)}
                   placeholder="Detail the countermeasure steps taken to resolve this issue..."
                   required
                   rows={4}
-                  className="w-full bg-[#0d1527] border border-white/10 rounded-lg text-xs px-3 py-2 text-white outline-none focus:border-emerald-500/50 transition-all resize-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg text-xs px-3 py-2 text-slate-900 outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-200 transition-all resize-none"
                 />
               </div>
 
@@ -7112,7 +7001,7 @@ export default function ProjectDetailPage() {
                 <button
                   type="submit"
                   disabled={resolvingLoading}
-                  className="flex-1 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-300 active:scale-97 shadow-[0_0_12px_rgba(16,185,129,0.2)]"
+                  className="flex-1 bg-emerald-600 hover:bg-emerald-700 text-white font-bold font-mono py-2 px-4 rounded-lg tracking-widest uppercase transition-all duration-200 shadow-sm disabled:opacity-50"
                 >
                   {resolvingLoading ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : 'Resolve Issue'}
                 </button>
@@ -7127,7 +7016,7 @@ export default function ProjectDetailPage() {
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn">
           <div className="relative bg-white border border-slate-200 w-full max-w-md rounded-2xl shadow-2xl flex flex-col max-h-[90vh]">
             <div className="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
-              <h3 className="font-bold text-[#0f172a]">Reason for Date Change</h3>
+              <h3 className="font-bold text-slate-900">Reason for Date Change</h3>
               <button
                 onClick={() => {
                   const updated = { ...subTasksData };
@@ -7152,12 +7041,12 @@ export default function ProjectDetailPage() {
                 value={targetDateChangePrompt.reason}
                 onChange={e => setTargetDateChangePrompt(prev => prev ? { ...prev, reason: e.target.value } : null)}
                 placeholder="Enter mandatory reason for this change..."
-                className="w-full text-sm p-3 bg-white border border-slate-200 rounded-lg outline-none focus:border-[#2563eb] focus:bg-white transition-all font-medium text-[#0f172a]"
+                className="w-full text-sm p-3 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                 rows={4}
                 autoFocus
               />
             </div>
-            <div className="px-6 py-4 border-t border-slate-100 flex justify-end gap-2 bg-slate-50/50 rounded-b-2xl">
+            <div className="px-6 py-4 border-t border-slate-200 flex justify-end gap-2 bg-slate-50 rounded-b-2xl">
               <button
                 onClick={() => {
                   const updated = { ...subTasksData };
@@ -7188,7 +7077,7 @@ export default function ProjectDetailPage() {
                   setSubTasksData(updated);
                   setTargetDateChangePrompt(null);
                 }}
-                className="px-4 py-2 text-xs font-bold text-white bg-[#2563eb] hover:bg-blue-700 rounded-lg shadow-sm transition-colors"
+                className="px-4 py-2 text-xs font-bold text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-lg shadow-sm transition-colors"
               >
                 Save
               </button>
@@ -7199,25 +7088,25 @@ export default function ProjectDetailPage() {
 
       {/* OVERALL STATUS MODAL */}
       {isOverallStatusOpen && subTasksData && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-white w-full max-w-6xl p-4 md:p-6 rounded-2xl flex flex-col gap-4 max-h-[95vh] shadow-2xl">
-            <div className="flex justify-between items-center border-b pb-4">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
+          <div className="relative bg-white border border-slate-200 w-full max-w-6xl p-4 md:p-6 rounded-2xl flex flex-col gap-4 max-h-[95vh] shadow-2xl">
+            <div className="flex justify-between items-center border-b border-slate-200 pb-4">
               <div>
-                <h2 className="text-lg md:text-xl font-bold text-[#0f172a] uppercase tracking-wider flex items-center gap-2">
-                  <span className="w-2 h-5 bg-[#2563eb] inline-block rounded-full" />
+                <h2 className="text-lg md:text-xl font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+                  <span className="w-2 h-5 bg-amber-500 inline-block rounded-full" />
                   Overall Status
                 </h2>
-                <p className="text-xs text-gray-500 font-bold uppercase tracking-widest mt-1">Stage: {selectedStageForSubTasks?.stage_name}</p>
+                <p className="text-xs text-slate-500 font-bold uppercase tracking-widest mt-1">Stage: {selectedStageForSubTasks?.stage_name}</p>
               </div>
               <button
                 onClick={() => setIsOverallStatusOpen(false)}
-                className="w-10 h-10 rounded-full bg-gray-100 hover:bg-gray-200 text-gray-600 flex items-center justify-center transition shadow-sm"
+                className="w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition shadow-sm"
               >
                 ✕
               </button>
             </div>
             
-            <div className="flex-1 overflow-auto rounded-xl border border-gray-200 bg-white">
+            <div className="flex-1 overflow-auto rounded-xl border border-slate-200 bg-white">
               {(() => {
                 const uniqueStations = Array.from(new Set(
                   subTasksData.subTasks.flatMap((t: any) =>
@@ -7227,13 +7116,13 @@ export default function ProjectDetailPage() {
 
                 return (
                   <table className="w-full text-left text-xs whitespace-nowrap">
-                    <thead className="bg-white text-[#2563eb] sticky top-0 z-10 shadow-sm border-b-2 border-[#93c5fd]">
+                    <thead className="bg-slate-50 text-slate-700 sticky top-0 z-10 shadow-sm border-b border-slate-200">
                       <tr>
-                        <th className="px-4 py-3 font-bold uppercase border-r border-[#93c5fd]/30">#</th>
-                        <th className="px-4 py-3 font-bold uppercase border-r border-[#93c5fd]/30 min-w-[200px]">Activity / Checkpoint</th>
-                        <th className="px-4 py-3 font-bold uppercase border-r border-[#93c5fd]/30">Target Date</th>
+                        <th className="px-4 py-3 font-bold uppercase border-r border-slate-200">#</th>
+                        <th className="px-4 py-3 font-bold uppercase border-r border-slate-200 min-w-[200px]">Activity / Checkpoint</th>
+                        <th className="px-4 py-3 font-bold uppercase border-r border-slate-200">Target Date</th>
                         {uniqueStations.map((st: any) => (
-                          <th key={st} className="px-4 py-3 font-bold uppercase border-r border-[#93c5fd]/30 text-center min-w-[100px]">{st}</th>
+                          <th key={st} className="px-4 py-3 font-bold uppercase border-r border-slate-200 text-center min-w-[100px]">{st}</th>
                         ))}
                       </tr>
                     </thead>
@@ -7241,23 +7130,23 @@ export default function ProjectDetailPage() {
                       {subTasksData.subTasks.map((task: any, idx: number) => {
                         const hasSubPoints = task.subPoints && task.subPoints.length > 0;
                         return (
-                          <tr key={idx} className="border-b border-gray-100 hover:bg-blue-50/30 transition-colors">
-                            <td className="px-4 py-3 font-mono text-gray-500 border-r border-gray-100 text-center">{idx + 1}</td>
-                            <td className="px-4 py-3 font-bold text-gray-800 border-r border-gray-100 whitespace-normal min-w-[200px]">{task.title}</td>
-                            <td className="px-4 py-3 font-mono text-gray-600 border-r border-gray-100">{task.targetDate || '-'}</td>
+                          <tr key={idx} className="border-b border-slate-100 hover:bg-amber-50/30 transition-colors">
+                            <td className="px-4 py-3 font-mono text-slate-500 border-r border-slate-100 text-center">{idx + 1}</td>
+                            <td className="px-4 py-3 font-bold text-slate-800 border-r border-slate-100 whitespace-normal min-w-[200px]">{task.title}</td>
+                            <td className="px-4 py-3 font-mono text-slate-600 border-r border-slate-100">{task.targetDate || '-'}</td>
                             {hasSubPoints ? (
                               uniqueStations.map((st: any) => {
                                 const sp = task.subPoints.find((p: any) => p.title === st);
-                                if (!sp) return <td key={st} className="px-4 py-3 border-r border-gray-100 bg-gray-50/50 text-center text-gray-300">-</td>;
+                                if (!sp) return <td key={st} className="px-4 py-3 border-r border-slate-100 bg-slate-50/50 text-center text-slate-400">-</td>;
                                 
                                 let badge = '';
-                                if (sp.status === 'complete') badge = 'bg-emerald-100 text-emerald-700 border-emerald-200';
-                                else if (sp.status === 'in_progress') badge = 'bg-blue-100 text-blue-700 border-blue-200';
-                                else if (sp.status === 'not_applicable') badge = 'bg-gray-100 text-gray-500 border-gray-200';
-                                else badge = 'border-transparent text-gray-400';
+                                if (sp.status === 'complete') badge = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+                                else if (sp.status === 'in_progress') badge = 'bg-amber-50 text-amber-800 border-amber-200';
+                                else if (sp.status === 'not_applicable') badge = 'bg-slate-100 text-slate-500 border-slate-200';
+                                else badge = 'border-transparent text-slate-400';
                                 
                                 return (
-                                  <td key={st} className="px-4 py-3 border-r border-gray-100 text-center">
+                                  <td key={st} className="px-4 py-3 border-r border-slate-100 text-center">
                                     <span className={`px-2 py-1 rounded border text-[10px] font-bold uppercase tracking-wider ${badge}`}>
                                       {sp.status === 'not_applicable' ? 'N/A' : (sp.status || 'Pending').replace('_', ' ')}
                                     </span>
@@ -7266,29 +7155,29 @@ export default function ProjectDetailPage() {
                               })
                             ) : (
                               uniqueStations.length > 0 ? (
-                                <td colSpan={uniqueStations.length} className="px-4 py-3 border-r border-gray-100 text-center bg-[#f8fafc]">
+                                <td colSpan={uniqueStations.length} className="px-4 py-3 border-r border-slate-100 text-center bg-slate-50">
                                   <div className="flex flex-col items-center justify-center gap-1.5">
-                                    <span className="text-[9px] text-gray-400 font-bold uppercase tracking-widest">Common for all stations</span>
+                                    <span className="text-[9px] text-slate-400 font-bold uppercase tracking-widest">Common for all stations</span>
                                     <span className={`px-2.5 py-1 rounded border text-[10px] font-bold uppercase tracking-wider inline-block ${
-                                      task.status === 'complete' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' :
-                                      task.status === 'in_progress' ? 'bg-blue-100 text-blue-700 border-blue-200' :
-                                      task.status === 'not_applicable' ? 'bg-gray-100 text-gray-500 border-gray-200' :
-                                      'border-transparent text-gray-400'
+                                      task.status === 'complete' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                      task.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                                      task.status === 'not_applicable' ? 'bg-slate-100 text-slate-500 border-slate-200' :
+                                      'border-transparent text-slate-400'
                                     }`}>
                                       {task.status === 'not_applicable' ? 'N/A' : (task.status || 'Pending').replace('_', ' ')}
                                     </span>
                                   </div>
                                 </td>
                               ) : (
-                                <td className="px-4 py-3 border-r border-gray-100 text-center bg-[#f8fafc]">
+                                <td className="px-4 py-3 border-r border-slate-100 text-center bg-slate-50">
                                   <span className={`px-2.5 py-1 rounded border text-[10px] font-bold uppercase tracking-wider inline-block ${
-                                      task.status === 'complete' ? 'bg-emerald-100 text-emerald-700 border-emerald-200' :
-                                      task.status === 'in_progress' ? 'bg-blue-100 text-blue-700 border-blue-200' :
-                                      task.status === 'not_applicable' ? 'bg-gray-100 text-gray-500 border-gray-200' :
-                                      'border-transparent text-gray-400'
+                                      task.status === 'complete' ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                      task.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200' :
+                                      task.status === 'not_applicable' ? 'bg-slate-100 text-slate-500 border-slate-200' :
+                                      'border-transparent text-slate-400'
                                     }`}>
                                       {task.status === 'not_applicable' ? 'N/A' : (task.status || 'Pending').replace('_', ' ')}
-                                  </span>
+                                    </span>
                                 </td>
                               )
                             )}
@@ -7305,12 +7194,12 @@ export default function ProjectDetailPage() {
       )}
       {/* ADD REVISION MODAL */}
       {isAddRevisionModalOpen && selectedTaskIndexForRevision !== null && subTasksData && (
-        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col">
-            <div className="bg-gradient-to-r from-[#2563eb] to-[#1e40af] p-4 flex justify-between items-center text-white">
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-[100]">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl w-full max-w-md overflow-hidden flex flex-col">
+            <div className="bg-slate-50 border-b border-slate-200 p-4 flex justify-between items-center">
               <div>
-                <h3 className="font-bold text-lg">Add Revision</h3>
-                <p className="text-[10px] text-blue-200 font-mono line-clamp-1 mt-0.5">
+                <h3 className="font-bold text-lg text-slate-900">Add Revision</h3>
+                <p className="text-[10px] text-amber-700 font-mono line-clamp-1 mt-0.5">
                   {selectedSubTaskIndexForRevision !== null 
                     ? subTasksData.subTasks[selectedTaskIndexForRevision].subPoints[selectedSubTaskIndexForRevision].title 
                     : subTasksData.subTasks[selectedTaskIndexForRevision].title}
@@ -7318,7 +7207,7 @@ export default function ProjectDetailPage() {
               </div>
               <button 
                 onClick={() => setIsAddRevisionModalOpen(false)}
-                className="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center transition-colors"
+                className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition-colors"
               >
                 ✕
               </button>
@@ -7326,40 +7215,40 @@ export default function ProjectDetailPage() {
             
             <div className="p-5 flex flex-col gap-4">
               <div>
-                <label className="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">Revision Number <span className="text-red-500">*</span></label>
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Revision Number <span className="text-red-500">*</span></label>
                 <input
                   type="text"
                   placeholder="e.g. Rev.1, Rev.2..."
                   value={newRevisionData.revisionNumber}
                   onChange={(e) => setNewRevisionData({...newRevisionData, revisionNumber: e.target.value})}
-                  className="w-full bg-[#f8fafc] border border-[#cbd5e1] rounded-xl px-3 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">Date Received <span className="text-red-500">*</span></label>
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Date Received <span className="text-red-500">*</span></label>
                 <input
                   type="date"
                   value={newRevisionData.dateReceived}
                   onChange={(e) => setNewRevisionData({...newRevisionData, dateReceived: e.target.value})}
-                  className="w-full bg-[#f8fafc] border border-[#cbd5e1] rounded-xl px-3 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all"
                 />
               </div>
               <div>
-                <label className="block text-[11px] font-bold text-[#64748b] uppercase tracking-wider mb-1.5">Description / Remarks <span className="text-red-500">*</span></label>
+                <label className="block text-[11px] font-bold text-slate-600 uppercase tracking-wider mb-1.5">Description / Remarks <span className="text-red-500">*</span></label>
                 <textarea
                   placeholder="What changed in this revision?"
                   value={newRevisionData.remarks}
                   onChange={(e) => setNewRevisionData({...newRevisionData, remarks: e.target.value})}
-                  className="w-full bg-[#f8fafc] border border-[#cbd5e1] rounded-xl px-3 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#2563eb] focus:ring-1 focus:ring-[#2563eb] transition-all min-h-[80px] resize-y"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all min-h-[80px] resize-y"
                 />
               </div>
             </div>
 
-            <div className="bg-[#f8fafc] border-t border-[#e2e8f0] p-4 flex justify-end gap-3">
+            <div className="bg-slate-50 border-t border-slate-200 p-4 flex justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setIsAddRevisionModalOpen(false)}
-                className="px-4 py-2 font-bold text-sm text-[#64748b] hover:text-[#0f172a] transition-colors"
+                className="px-4 py-2 font-bold text-sm text-slate-600 hover:text-slate-900 transition-colors"
               >
                 Cancel
               </button>
@@ -7401,7 +7290,7 @@ export default function ProjectDetailPage() {
                     setExpandedHistoryTasks(prev => ({ ...prev, [selectedTaskIndexForRevision]: true }));
                   }
                 }}
-                className="px-5 py-2 font-bold text-sm bg-[#2563eb] text-white hover:bg-[#1d4ed8] rounded-xl shadow-md transition-all"
+                className="px-5 py-2 font-bold text-sm bg-amber-500 text-slate-950 hover:bg-amber-400 rounded-xl shadow-sm transition-all"
               >
                 Save Revision
               </button>
@@ -7413,37 +7302,37 @@ export default function ProjectDetailPage() {
       {isTaskLogsOpen && selectedTaskIndexForLogs !== null && subTasksData && (
         <>
           <div 
-            className="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-[99]"
+            className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[99]"
             onClick={() => {
               setIsTaskLogsOpen(false);
               setSelectedTaskIndexForLogs(null);
             }}
           />
-          <div className="fixed top-0 right-0 h-screen w-full md:w-[400px] bg-white z-[100] shadow-2xl flex flex-col transform transition-transform duration-300">
+          <div className="fixed top-0 right-0 h-screen w-full md:w-[400px] bg-white border-l border-slate-200 z-[100] shadow-2xl flex flex-col transform transition-transform duration-300">
             {/* Header */}
-            <div className="flex items-center justify-between p-5 border-b border-gray-100 bg-white">
+            <div className="flex items-center justify-between p-5 border-b border-slate-200 bg-white">
               <div>
-                <h2 className="text-sm font-bold text-[#0f172a] tracking-wider uppercase">Task Logs</h2>
-                <p className="text-[10px] text-gray-500 font-mono mt-1 line-clamp-1">{subTasksData.subTasks[selectedTaskIndexForLogs].title}</p>
+                <h2 className="text-sm font-bold text-slate-900 tracking-wider uppercase">Task Logs</h2>
+                <p className="text-[10px] text-slate-500 font-mono mt-1 line-clamp-1">{subTasksData.subTasks[selectedTaskIndexForLogs].title}</p>
               </div>
               <button
                 onClick={() => {
                   setIsTaskLogsOpen(false);
                   setSelectedTaskIndexForLogs(null);
                 }}
-                className="w-8 h-8 rounded-full bg-white text-gray-500 hover:text-gray-800 hover:bg-gray-100 flex items-center justify-center transition shadow-sm"
+                className="w-8 h-8 rounded-full bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 flex items-center justify-center transition shadow-sm"
               >
                 ✕
               </button>
             </div>
 
             {/* Logs Timeline */}
-            <div className="flex-1 overflow-y-auto p-5 bg-gray-50/50">
+            <div className="flex-1 overflow-y-auto p-5 bg-slate-50/50">
               {(() => {
                 const logs = subTasksData.subTasks[selectedTaskIndexForLogs].logs || [];
                 if (logs.length === 0) {
                   return (
-                    <div className="flex flex-col items-center justify-center h-full text-gray-400 opacity-60">
+                    <div className="flex flex-col items-center justify-center h-full text-slate-400 opacity-60">
                       <FileText className="w-12 h-12 mb-3" />
                       <p className="text-xs font-bold uppercase tracking-widest">No logs recorded yet.</p>
                     </div>
@@ -7451,7 +7340,7 @@ export default function ProjectDetailPage() {
                 }
 
                 return (
-                  <div className="flex flex-col gap-5 relative before:absolute before:inset-y-0 before:left-[15px] before:w-px before:bg-blue-100">
+                  <div className="flex flex-col gap-5 relative before:absolute before:inset-y-0 before:left-[15px] before:w-px before:bg-slate-200">
                     {logs.map((log: any, idx: number) => {
                       const statusStr = typeof log.status === 'string' ? log.status.toLowerCase() : '';
                       const isUntick = statusStr === 'pending' || statusStr.includes('pending');
@@ -7459,49 +7348,49 @@ export default function ProjectDetailPage() {
                       const isNA = statusStr === 'not_applicable' || statusStr.includes('not_applicable');
                       const isInProgress = statusStr === 'in_progress' || statusStr.includes('in_progress');
 
-                      let dotColor = 'bg-gray-400';
-                      let borderColor = 'border-gray-100';
-                      let badgeClasses = 'bg-gray-100 text-gray-600';
-                      let remarkClasses = 'bg-gray-50 text-gray-600 border-gray-100';
+                      let dotColor = 'bg-slate-400';
+                      let borderColor = 'border-slate-200';
+                      let badgeClasses = 'bg-slate-100 text-slate-600';
+                      let remarkClasses = 'bg-slate-50 text-slate-600 border-slate-200';
                       let displayStatus = log.status;
 
                       if (isUntick) {
                         dotColor = 'bg-red-500';
-                        borderColor = 'border-red-100';
-                        badgeClasses = 'bg-red-50 text-red-600';
-                        remarkClasses = 'bg-[#fee2e2] text-[#991b1b] border-[#f87171]';
+                        borderColor = 'border-red-200';
+                        badgeClasses = 'bg-red-50 text-red-700';
+                        remarkClasses = 'bg-red-50 text-red-800 border-red-200';
                         displayStatus = statusStr === 'pending' ? 'Unticked' : log.status;
                       } else if (isComplete) {
                         dotColor = 'bg-emerald-500';
-                        borderColor = 'border-emerald-100';
-                        badgeClasses = 'bg-emerald-50 text-emerald-600';
-                        remarkClasses = 'bg-[#d1fae5] text-[#065f46] border-[#34d399]';
+                        borderColor = 'border-emerald-200';
+                        badgeClasses = 'bg-emerald-50 text-emerald-700';
+                        remarkClasses = 'bg-emerald-50 text-emerald-800 border-emerald-200';
                       } else if (isNA) {
-                        dotColor = 'bg-blue-500';
-                        borderColor = 'border-blue-100';
-                        badgeClasses = 'bg-blue-50 text-blue-600';
-                        remarkClasses = 'bg-white text-[#1e3a8a] border-[#93c5fd]';
+                        dotColor = 'bg-slate-400';
+                        borderColor = 'border-slate-200';
+                        badgeClasses = 'bg-slate-100 text-slate-600';
+                        remarkClasses = 'bg-slate-50 text-slate-700 border-slate-200';
                         displayStatus = statusStr === 'not_applicable' ? 'N/A' : log.status;
                       } else if (isInProgress) {
                         dotColor = 'bg-amber-500';
-                        borderColor = 'border-amber-100';
-                        badgeClasses = 'bg-amber-50 text-amber-600';
-                        remarkClasses = 'bg-[#fef3c7] text-[#92400e] border-[#fcd34d]';
+                        borderColor = 'border-amber-200';
+                        badgeClasses = 'bg-amber-50 text-amber-800';
+                        remarkClasses = 'bg-amber-50 text-amber-900 border-amber-200';
                         displayStatus = statusStr === 'in_progress' ? 'In Progress' : log.status;
                       }
 
                       return (
                         <div key={idx} className="relative pl-10">
-                          <div className={`absolute left-[11px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-[#eff6ff] shadow-sm ${dotColor}`} />
+                          <div className={`absolute left-[11px] top-1.5 w-2.5 h-2.5 rounded-full ring-4 ring-slate-100 shadow-sm ${dotColor}`} />
                           <div className={`bg-white p-3.5 rounded-xl border shadow-sm flex flex-col gap-2 relative ${borderColor}`}>
-                            <div className="absolute top-3 right-3 text-[9px] font-mono text-gray-400">{log.date}</div>
+                            <div className="absolute top-3 right-3 text-[9px] font-mono text-slate-400">{log.date}</div>
                             <div className="flex items-center gap-2">
                               <span className={`px-2 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider ${badgeClasses}`}>
                                 {displayStatus}
                               </span>
                             </div>
-                            <div className="text-xs text-gray-600 mt-1">
-                              <span className="font-bold text-gray-800">{log.by}</span> updated status
+                            <div className="text-xs text-slate-600 mt-1">
+                              <span className="font-bold text-slate-800">{log.by}</span> updated status
                             </div>
                             {log.remark && (
                               <div className={`p-2 rounded text-[10px] font-mono border ${remarkClasses}`}>
@@ -7514,7 +7403,7 @@ export default function ProjectDetailPage() {
                     })}
                     {loadingMoreLogs && (
                       <div className="flex justify-center p-4">
-                        <div className="w-5 h-5 rounded-full border-2 border-blue-500 border-t-transparent animate-spin"></div>
+                        <div className="w-5 h-5 rounded-full border-2 border-amber-500 border-t-transparent animate-spin"></div>
                       </div>
                     )}
                     <div ref={observerTarget} className="h-4 w-full" />
@@ -7528,49 +7417,49 @@ export default function ProjectDetailPage() {
 
       {/* ADD SUB ITEM MODAL */}
       {isAddSubItemModalOpen && selectedTaskIndexForAddSubPoint !== null && (
-        <div className="fixed inset-0 bg-[#07090e]/85 backdrop-blur-md z-[200] flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden">
-            <div className="flex items-center justify-between p-5 border-b border-gray-100 bg-[#f8fafc]">
-              <h2 className="text-sm font-bold text-[#0f172a] tracking-wider uppercase">Add Sub Item</h2>
+        <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md shadow-2xl flex flex-col overflow-hidden">
+            <div className="flex items-center justify-between p-5 border-b border-slate-200 bg-slate-50">
+              <h2 className="text-sm font-bold text-slate-900 tracking-wider uppercase">Add Sub Item</h2>
               <button
                 onClick={() => {
                   setIsAddSubItemModalOpen(false);
                   setSelectedTaskIndexForAddSubPoint(null);
                 }}
-                className="w-8 h-8 rounded-full hover:bg-gray-200 flex items-center justify-center text-gray-500 transition-colors"
+                className="w-8 h-8 rounded-full hover:bg-slate-200 flex items-center justify-center text-slate-500 transition-colors"
               >
                 ✕
               </button>
             </div>
             <div className="p-6 flex flex-col gap-4">
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wide mb-2">Sub Item Name</label>
+                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">Sub Item Name</label>
                 <input
                   type="text"
                   value={newSubItemData.name}
                   onChange={(e) => setNewSubItemData({ ...newSubItemData, name: e.target.value })}
                   placeholder="Enter name..."
-                  className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#2563eb] transition-all shadow-sm"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 transition-all shadow-sm"
                   autoFocus
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-[#64748b] uppercase tracking-wide mb-2">Target Date (Optional)</label>
+                <label className="block text-xs font-bold text-slate-600 uppercase tracking-wide mb-2">Target Date (Optional)</label>
                 <input
                   type="date"
                   value={newSubItemData.targetDate}
                   onChange={(e) => setNewSubItemData({ ...newSubItemData, targetDate: e.target.value })}
-                  className="w-full bg-white border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-[#0f172a] outline-none focus:border-[#2563eb] font-mono shadow-sm"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-2.5 text-sm text-slate-900 outline-none focus:bg-white focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 font-mono shadow-sm transition-all"
                 />
               </div>
             </div>
-            <div className="p-5 border-t border-gray-100 bg-gray-50 flex justify-end gap-3">
+            <div className="p-5 border-t border-slate-200 bg-slate-50 flex justify-end gap-3">
               <button
                 onClick={() => {
                   setIsAddSubItemModalOpen(false);
                   setSelectedTaskIndexForAddSubPoint(null);
                 }}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-gray-600 hover:bg-gray-200 transition-colors"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider text-slate-600 hover:bg-slate-200 transition-colors"
               >
                 Cancel
               </button>
@@ -7606,7 +7495,7 @@ export default function ProjectDetailPage() {
                   setSelectedTaskIndexForAddSubPoint(null);
                 }}
                 disabled={!newSubItemData.name.trim()}
-                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-[#2563eb] text-white hover:bg-[#1d4ed8] disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-md"
+                className="px-5 py-2.5 rounded-xl font-bold text-xs uppercase tracking-wider bg-amber-500 text-slate-950 hover:bg-amber-400 disabled:opacity-50 disabled:cursor-not-allowed transition-colors shadow-sm"
               >
                 Add
               </button>
@@ -7619,11 +7508,11 @@ export default function ProjectDetailPage() {
 
       {/* PUNCH POINT MODAL */}
       {isPunchPointModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4 overflow-y-auto">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4 overflow-y-auto">
           <div className="bg-white rounded-2xl w-full max-w-xl shadow-2xl overflow-hidden border border-slate-200">
             <div className="bg-slate-50 px-6 py-4 border-b border-slate-200 flex justify-between items-center">
-              <h2 className="text-xl font-bold text-[#0f172a] font-heading flex items-center gap-2">
-                <CheckCircle className="w-5 h-5 text-blue-600" />
+              <h2 className="text-xl font-bold text-slate-900 font-heading flex items-center gap-2">
+                <CheckCircle className="w-5 h-5 text-amber-600" />
                 {punchPointFormData.id ? 'Edit Punch Point' : 'Add Punch Point'}
               </h2>
               <button 
@@ -7642,7 +7531,7 @@ export default function ProjectDetailPage() {
                     required
                     value={punchPointFormData.line || ''}
                     onChange={e => setPunchPointFormData({ ...punchPointFormData, line: e.target.value })}
-                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a]"
+                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                   >
                     <option value="" disabled>Select Line</option>
                     <option value="Common">Common</option>
@@ -7659,7 +7548,7 @@ export default function ProjectDetailPage() {
                     required
                     value={punchPointFormData.station_no || ''}
                     onChange={e => setPunchPointFormData({ ...punchPointFormData, station_no: e.target.value })}
-                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a]"
+                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                   />
                 </div>
               </div>
@@ -7671,7 +7560,7 @@ export default function ProjectDetailPage() {
                   rows={2}
                   value={punchPointFormData.concern || ''}
                   onChange={e => setPunchPointFormData({ ...punchPointFormData, concern: e.target.value })}
-                  className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a] resize-none"
+                  className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900 resize-none"
                 />
               </div>
 
@@ -7682,7 +7571,7 @@ export default function ProjectDetailPage() {
                     type="date"
                     value={punchPointFormData.issue_raised_date || ''}
                     onChange={e => setPunchPointFormData({ ...punchPointFormData, issue_raised_date: e.target.value })}
-                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a]"
+                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                   />
                 </div>
 
@@ -7692,7 +7581,7 @@ export default function ProjectDetailPage() {
                     type="date"
                     value={punchPointFormData.target_date || ''}
                     onChange={e => setPunchPointFormData({ ...punchPointFormData, target_date: e.target.value })}
-                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a]"
+                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                   />
                 </div>
               </div>
@@ -7704,7 +7593,7 @@ export default function ProjectDetailPage() {
                     required
                     value={punchPointFormData.status || 'Open'}
                     onChange={e => setPunchPointFormData({ ...punchPointFormData, status: e.target.value as any })}
-                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a]"
+                    className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900"
                   >
                     <option value="Open">Open</option>
                     <option value="WIP">WIP</option>
@@ -7729,11 +7618,11 @@ export default function ProjectDetailPage() {
                   rows={2}
                   value={punchPointFormData.remark || ''}
                   onChange={e => setPunchPointFormData({ ...punchPointFormData, remark: e.target.value })}
-                  className="w-full text-sm p-2.5 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:border-blue-500 focus:bg-white transition-all font-medium text-[#0f172a] resize-none"
+                  className="w-full text-sm p-2.5 bg-slate-50 border border-slate-300 rounded-lg outline-none focus:border-amber-500 focus:ring-2 focus:ring-amber-500/20 focus:bg-white transition-all font-medium text-slate-900 resize-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-slate-100 mt-6">
+              <div className="flex justify-end gap-3 pt-4 border-t border-slate-200 mt-6">
                 <button
                   type="button"
                   onClick={() => setIsPunchPointModalOpen(false)}
@@ -7743,7 +7632,7 @@ export default function ProjectDetailPage() {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 text-xs font-bold font-mono tracking-widest uppercase text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-all shadow-[0_0_15px_rgba(37,99,235,0.3)] hover:shadow-[0_0_20px_rgba(37,99,235,0.5)]"
+                  className="px-5 py-2.5 text-xs font-bold font-mono tracking-widest uppercase text-slate-950 bg-amber-500 hover:bg-amber-400 rounded-lg transition-all shadow-sm"
                 >
                   Save Punch Point
                 </button>

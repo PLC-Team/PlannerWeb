@@ -34,7 +34,7 @@ export default function HomeDashboard() {
   if (!user || loading) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
-        <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+        <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
       </div>
     );
   }
@@ -54,38 +54,38 @@ export default function HomeDashboard() {
 
   return (
     <div className="flex flex-col items-center justify-center min-h-[calc(100vh-120px)] animated-fade relative w-full max-w-4xl mx-auto px-4">
-      {/* Soft background glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-blue-500/5 blur-[150px] pointer-events-none z-0" />
-
-      <div className="z-10 w-full text-center mb-16 animate-fade-in-up">
-        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-[#F8FAFC] font-heading mb-4">
-          Welcome, <span className="text-[#3B82F6]">{firstName}</span>
+      <div className="z-10 w-full text-center mb-12 animate-fade-in-up">
+        <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-amber-50 text-amber-700 border border-amber-200 uppercase tracking-wider mb-4">
+          {user.role?.replace('_', ' ')} Workspace
+        </span>
+        <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-heading mb-4">
+          Welcome, <span className="text-amber-600">{firstName}</span>
         </h1>
-        <p className="text-sm text-[#94A3B8] font-bold tracking-[0.2em] uppercase">
-          {formattedDate} <span className="mx-2 text-[#475569]">|</span> {formattedTime}
+        <p className="text-sm text-slate-500 font-semibold tracking-[0.15em] uppercase">
+          {formattedDate} <span className="mx-2 text-slate-300">|</span> {formattedTime}
         </p>
       </div>
 
       {/* Minimal Quote of the Day */}
-      <div className="z-10 w-full max-w-3xl relative text-center px-8 md:px-12 py-10 glass-panel animate-fade-in-up" style={{ animationDelay: '150ms' }}>
-        <p className="text-2xl md:text-3xl font-medium text-[#F8FAFC] leading-relaxed mb-6 text-balance font-serif drop-shadow-sm">
-          "{quote.text}"
+      <div className="z-10 w-full max-w-3xl relative text-center px-8 md:px-12 py-10 bg-white rounded-2xl border border-slate-200 shadow-sm animate-fade-in-up" style={{ animationDelay: '150ms' }}>
+        <p className="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed mb-6 text-balance font-serif">
+          &ldquo;{quote.text}&rdquo;
         </p>
         
         {quote.author && (
-          <p className="text-sm md:text-base font-semibold text-[#94A3B8] tracking-widest uppercase">
+          <p className="text-sm md:text-base font-semibold text-amber-700 tracking-widest uppercase">
             – {quote.author}
           </p>
         )}
       </div>
 
-      <div className="z-10 mt-12 mb-8 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
+      <div className="z-10 mt-10 mb-8 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
         <Link 
           href="/dashboard/brain-break" 
-          className="flex items-center gap-3 bg-[#2563EB] hover:bg-[#1D4ED8] text-white px-8 py-3.5 rounded-full transition-all duration-300 group shadow-[0_4px_20px_rgba(37,99,235,0.4)] hover:shadow-[0_6px_25px_rgba(37,99,235,0.6)]"
+          className="flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-3.5 rounded-xl transition-all duration-200 group shadow-sm"
         >
           <Gamepad2 className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-          <span className="font-heading tracking-widest text-sm font-bold uppercase">Let's Play</span>
+          <span className="font-heading tracking-widest text-sm font-bold uppercase">Let&apos;s Play</span>
         </Link>
       </div>
 

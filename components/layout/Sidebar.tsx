@@ -137,12 +137,11 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
 
   const getRoleColorClass = (roleStr: string) => {
     switch (roleStr) {
-      case 'admin': return 'bg-red-500/10 text-red-400 border border-red-500/20';
-
-      case 'manager': return 'bg-blue-500/10 text-blue-400 border border-blue-500/20';
-      case 'team_leader': return 'bg-purple-500/10 text-purple-400 border border-purple-500/20';
-      case 'team_member': return 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20';
-      default: return 'bg-gray-500/10 text-gray-400';
+      case 'admin': return 'bg-purple-50 text-purple-700 border border-purple-200';
+      case 'manager': return 'bg-blue-50 text-blue-700 border border-blue-200';
+      case 'team_leader': return 'bg-amber-50 text-amber-800 border border-amber-200';
+      case 'team_member': return 'bg-emerald-50 text-emerald-700 border border-emerald-200';
+      default: return 'bg-white text-slate-700 border border-slate-200';
     }
   };
 
@@ -155,117 +154,117 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
       {/* Mobile Backdrop Overlay */}
       {isMobileMenuOpen && (
         <div 
-          className="lg:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[45]"
+          className="lg:hidden fixed inset-0 bg-black/40 backdrop-blur-sm z-[45]"
           onClick={() => setIsMobileMenuOpen && setIsMobileMenuOpen(false)}
         />
       )}
 
       {/* Sidebar Container */}
-      <aside className={`sidebar flex flex-col justify-between h-screen fixed left-0 top-0 z-50 p-6 transition-transform duration-300 ${isCollapsed ? 'w-[80px]' : 'w-[280px]'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
+      <aside className={`sidebar flex flex-col justify-between h-screen fixed left-0 top-0 z-50 p-6 bg-white text-slate-800 border-r border-slate-200 transition-transform duration-300 ${isCollapsed ? 'w-[80px]' : 'w-[280px]'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div>
           {/* Brand Logo & Collapse Toggle */}
           <div className={`flex items-center gap-3 mb-8 ${isCollapsed ? 'flex-col justify-center' : 'justify-between'}`}>
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center shadow-lg shadow-blue-500/20 glow-logo flex-shrink-0">
-                <Sparkles className="w-5 h-5 text-white" />
+              <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shadow-sm shadow-amber-500/20 flex-shrink-0">
+                <Sparkles className="w-5 h-5 text-slate-950" />
               </div>
               {!isCollapsed && (
                 <div>
-                  <h1 className="font-extrabold text-lg tracking-tight text-white font-heading leading-tight">
+                  <h1 className="font-extrabold text-lg tracking-tight text-slate-900 font-heading leading-tight">
                     WorkSync
-                </h1>
-              </div>
-            )}
+                  </h1>
+                </div>
+              )}
+            </div>
+            <button
+              onClick={toggleCollapse}
+              className="text-slate-500 hover:text-slate-900 p-1.5 hover:bg-slate-100 rounded-lg transition flex-shrink-0"
+              title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
+            >
+              {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
+            </button>
           </div>
-          <button
-            onClick={toggleCollapse}
-            className="text-gray-400 hover:text-white p-1.5 hover:bg-white/5 rounded-lg transition flex-shrink-0"
-            title={isCollapsed ? 'Expand Sidebar' : 'Collapse Sidebar'}
-          >
-            {isCollapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
-          </button>
+
+          {/* User profile details */}
+          {!isCollapsed && (
+            <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-2.5 mb-5 relative overflow-hidden">
+              {/* Online indicator dot */}
+              <div className="absolute top-2.5 right-2.5 w-2 h-2 rounded-full bg-emerald-500" title="System Online" />
+              <div className="w-9 h-9 rounded-lg bg-slate-200 border border-slate-300/60 flex items-center justify-center font-bold text-slate-700 uppercase text-xs shrink-0">
+                {formatDisplayName(user.name).split(' ').map(n => n[0]).join('')}
+              </div>
+              <div className="min-w-0 flex-1">
+                <h4 className="text-sm font-semibold text-slate-900 truncate leading-tight">
+                  {formatDisplayName(user.name)}
+                </h4>
+                <span className={`inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full mt-1 ${getRoleColorClass(user.role)}`}>
+                  {formatRole(user.role)}
+                </span>
+              </div>
+            </div>
+          )}
+
+          {/* Menu Navigation */}
+          <nav className="flex flex-col gap-1">
+            {!isCollapsed && (
+              <span className="text-[10px] text-slate-400 font-semibold tracking-wider uppercase mb-2 px-3">
+                Navigation Menu
+              </span>
+            )}
+            <ul className="space-y-1">
+              {links.map((link) => {
+                const Icon = link.icon;
+                const isActive = pathname === link.href || pathname.startsWith(link.href.split('?')[0]);
+                return (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className={`nav-item flex items-center gap-2.5 px-3 py-2 rounded-lg text-[13px] transition-colors duration-100 group ${
+                        isActive
+                          ? 'active bg-amber-500 text-slate-950 font-semibold shadow-sm shadow-amber-500/20'
+                          : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                      } ${isCollapsed ? 'justify-center' : ''}`}
+                      title={isCollapsed ? link.name : ''}
+                    >
+                      <Icon className={`w-4 h-4 transition-transform duration-200 flex-shrink-0 ${isActive ? 'text-slate-950' : 'text-slate-400 group-hover:text-slate-700'}`} />
+                      {!isCollapsed && (
+                        <span className="flex-1 flex items-center justify-between">
+                          {link.name}
+                          {link.name === 'Training' && trainingBadgeCount > 0 && (
+                            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-2 ${isActive ? 'bg-slate-950 text-amber-400' : 'bg-amber-500 text-slate-950'}`}>
+                              {trainingBadgeCount}
+                            </span>
+                          )}
+                        </span>
+                      )}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </nav>
         </div>
 
-        {/* User profile details */}
-        {!isCollapsed && (
-          <div className="glass-inner p-3 rounded-xl flex items-center gap-2 mb-4 relative overflow-hidden">
-            {/* Online indicator dot */}
-            <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-emerald-500" title="System Online" />
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-slate-700 to-slate-900 border border-white/10 flex items-center justify-center font-bold text-white uppercase text-xs">
-              {formatDisplayName(user.name).split(' ').map(n => n[0]).join('')}
-            </div>
-            <div className="min-w-0 flex-1">
-              <h4 className="text-sm font-semibold text-white truncate leading-tight">
-                {formatDisplayName(user.name)}
-              </h4>
-              <span className={`inline-block text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded-md mt-1.5 ${getRoleColorClass(user.role)}`}>
-                {formatRole(user.role)}
-              </span>
-            </div>
-          </div>
-        )}
-
-        {/* Menu Navigation */}
-        <nav className="flex flex-col gap-1.5">
-          {!isCollapsed && (
-            <span className="text-[10px] text-gray-500 font-bold tracking-wider uppercase mb-2 px-3">
-              Navigation Menu
-            </span>
-          )}
-          <ul>
-            {links.map((link) => {
-              const Icon = link.icon;
-              const isActive = pathname === link.href || pathname.startsWith(link.href.split('?')[0]);
-              return (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className={`nav-item flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition group ${
-                      isActive
-                        ? 'font-semibold text-blue-400 bg-white/5'
-                        : 'text-gray-400 hover:bg-white/5 hover:text-white'
-                    } ${isCollapsed ? 'justify-center' : ''}`}
-                    title={isCollapsed ? link.name : ''}
-                  >
-                    <Icon className={`w-4 h-4 transition-transform duration-200 flex-shrink-0 ${isActive ? 'text-blue-400' : 'text-gray-400'}`} />
-                    {!isCollapsed && (
-                      <span className="flex-1 flex items-center justify-between">
-                        {link.name}
-                        {link.name === 'Training' && trainingBadgeCount > 0 && (
-                          <span className="bg-blue-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full ml-2">
-                            {trainingBadgeCount}
-                          </span>
-                        )}
-                      </span>
-                    )}
-                  </Link>
-                </li>
-              );
-            })}
-          </ul>
-        </nav>
-      </div>
-
-      {/* Sidebar Footer / Logout */}
-      <div className="border-t border-white/5 pt-4 flex flex-col gap-2">
-        <Link
-          href="/update-password"
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:bg-blue-500/10 hover:text-blue-400 transition w-full text-left ${isCollapsed ? 'justify-center' : ''}`}
-          title={isCollapsed ? 'Change Password' : ''}
-        >
-          <Key className="w-4 h-4 flex-shrink-0" />
-          {!isCollapsed && <span>Change Password</span>}
-        </Link>
-        <button
-          onClick={signOut}
-          className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium text-gray-400 hover:bg-red-500/10 hover:text-red-400 transition w-full text-left ${isCollapsed ? 'justify-center' : ''}`}
-          title={isCollapsed ? 'Sign Out' : ''}
-        >
-          <LogOut className="w-4 h-4 flex-shrink-0" />
-          {!isCollapsed && <span>Sign Out</span>}
-        </button>
-      </div>
-    </aside>
+        {/* Sidebar Footer / Logout */}
+        <div className="border-t border-slate-200 pt-4 flex flex-col gap-2 bg-white">
+          <Link
+            href="/update-password"
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-amber-50 hover:text-amber-800 border border-slate-200 hover:border-amber-200 transition w-full text-left ${isCollapsed ? 'justify-center px-2' : ''}`}
+            title={isCollapsed ? 'Change Password' : ''}
+          >
+            <Key className="w-4 h-4 flex-shrink-0" />
+            {!isCollapsed && <span>Change Password</span>}
+          </Link>
+          <button
+            onClick={signOut}
+            className={`flex items-center gap-3 px-4 py-2.5 rounded-lg text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-red-50 hover:text-red-700 border border-slate-200 hover:border-red-200 transition w-full text-left ${isCollapsed ? 'justify-center px-2' : ''}`}
+            title={isCollapsed ? 'Sign Out' : ''}
+          >
+            <LogOut className="w-4 h-4 flex-shrink-0" />
+            {!isCollapsed && <span>Sign Out</span>}
+          </button>
+        </div>
+      </aside>
     </>
   );
 }

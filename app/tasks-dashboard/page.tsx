@@ -323,22 +323,22 @@ export default function TasksDashboard() {
 
   const getPriorityColorClass = (priority: string) => {
     switch(priority) {
-      case 'critical': return 'bg-red-500/20 text-red-400 border-red-500/50';
-      case 'high': return 'bg-orange-500/20 text-orange-400 border-orange-500/50';
-      case 'medium': return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/50';
-      case 'low': return 'bg-blue-500/20 text-blue-400 border-blue-500/50';
-      default: return 'bg-gray-500/20 text-gray-400 border-gray-500/50';
+      case 'critical': return 'bg-red-50 text-red-700 border-red-200';
+      case 'high': return 'bg-orange-50 text-orange-700 border-orange-200';
+      case 'medium': return 'bg-amber-50 text-amber-800 border-amber-200';
+      case 'low': return 'bg-sky-50 text-sky-700 border-sky-200';
+      default: return 'bg-slate-50 text-slate-700 border-slate-200';
     }
   };
 
   const getStatusColorClass = (status: string) => {
     switch(status) {
-      case 'completed_by_member': return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/50';
-      case 'approved_by_tl': return 'bg-teal-500/20 text-teal-400 border-teal-500/50';
-      case 'closed': return 'bg-gray-500/20 text-gray-400 border-gray-500/50';
-      case 'rework_required': return 'bg-rose-500/20 text-rose-400 border-rose-500/50';
-      case 'in_progress': return 'bg-amber-500/20 text-amber-400 border-amber-500/50';
-      default: return 'bg-blue-500/20 text-blue-400 border-blue-500/50';
+      case 'completed_by_member': return 'bg-emerald-50 text-emerald-700 border-emerald-200';
+      case 'approved_by_tl': return 'bg-teal-50 text-teal-700 border-teal-200';
+      case 'closed': return 'bg-slate-100 text-slate-700 border-slate-200';
+      case 'rework_required': return 'bg-rose-50 text-rose-700 border-rose-200';
+      case 'in_progress': return 'bg-amber-50 text-amber-800 border-amber-200';
+      default: return 'bg-sky-50 text-sky-700 border-sky-200';
     }
   };
 
@@ -382,38 +382,32 @@ export default function TasksDashboard() {
   if (!user || loading) {
     return (
       <div className="flex items-center justify-center min-h-[calc(100vh-120px)]">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
       </div>
     );
   }
 
   return (
-    <div className="relative min-h-screen bg-[#dbeafe] text-[#0f172a] p-1 md:p-2 -mt-4 md:-mt-8 -mx-4 md:-mx-8">
+    <div className="relative min-h-screen bg-slate-50/50 text-slate-900 p-1 md:p-2 -mt-4 md:-mt-8 -mx-4 md:-mx-8">
       <div className="relative z-10 flex flex-col gap-3 animated-fade">
       
         {/* HEADER MATCHING PROJECT DETAIL PAGE */}
-        <div className="relative bg-[#090f1d]/90 border border-white/10 p-4 md:p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs shadow-lg overflow-hidden">
-          <div className="absolute top-0 left-0 w-2 h-2 border-t border-l border-[#00f0ff]/40 rounded-tl" />
-          <div className="absolute top-0 right-0 w-2 h-2 border-t border-r border-[#00f0ff]/40 rounded-tr" />
-          <div className="absolute bottom-0 left-0 w-2 h-2 border-b border-l border-[#00f0ff]/40 rounded-bl" />
-          <div className="absolute bottom-0 right-0 w-2 h-2 border-b border-r border-[#00f0ff]/40 rounded-br" />
-          <div className="absolute inset-0 bg-[radial-gradient(#1e293b_1px,transparent_1px)] [background-size:16px_16px] opacity-10 pointer-events-none" />
-          
+        <div className="relative bg-white border border-slate-200 p-4 md:p-6 rounded-xl flex flex-col md:flex-row justify-between items-start md:items-center gap-4 text-xs shadow-sm overflow-hidden">
           <div className="flex items-center gap-4 relative z-10 w-full md:w-auto">
             <button 
               onClick={() => router.push(`/dashboard/${user?.role?.replace('_', '-')}`)}
-              className="p-2 rounded-lg bg-[#0d1527] border border-[#00f0ff]/20 text-[#00f0ff] hover:bg-[#1e293b] hover:border-[#00f0ff]/50 transition-all shadow-sm"
+              className="p-2 rounded-lg bg-slate-50 border border-slate-200 text-slate-700 hover:bg-slate-100 hover:text-slate-900 transition-all shadow-sm"
               title="Return to Dashboard"
             >
               <ArrowLeft className="w-5 h-5" />
             </button>
             <div className="flex-1">
-              <h1 className="text-xl md:text-2xl font-bold text-white tracking-wide uppercase font-heading leading-tight flex items-center gap-2">
-                <CheckSquare className="w-5 h-5 text-[#00f0ff]" />
+              <h1 className="text-xl md:text-2xl font-bold text-slate-900 tracking-tight uppercase font-heading leading-tight flex items-center gap-2">
+                <CheckSquare className="w-5 h-5 text-amber-500" />
                 TASKS DASHBOARD
               </h1>
-              <p className="text-sm text-gray-400 mt-1 font-mono tracking-wider">
-                OVERVIEW OF PENDING TASKS & DELAYED ACTIVITIES
+              <p className="text-xs md:text-sm text-slate-500 mt-1 font-medium tracking-wide">
+                Overview of Pending Tasks & Delayed Activities
               </p>
             </div>
           </div>
@@ -422,40 +416,40 @@ export default function TasksDashboard() {
         {/* KPI Cards */}
         <div className="w-full mx-auto px-1 md:px-2 pt-2 pb-4">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-            <div className="bg-white rounded-xl p-4 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100 flex items-center gap-4 hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-all cursor-default">
-              <div className="w-12 h-12 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition-all cursor-default">
+              <div className="w-12 h-12 rounded-lg bg-amber-50 text-amber-600 border border-amber-200 flex items-center justify-center shrink-0">
                 <CheckSquare className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Pending Tasks</p>
-                <p className="text-2xl font-bold text-slate-800">{tasks.length}</p>
+                <p className="text-2xl font-bold text-slate-900">{tasks.length}</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100 flex items-center gap-4 hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-all cursor-default">
-              <div className="w-12 h-12 rounded-lg bg-red-50 text-red-600 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition-all cursor-default">
+              <div className="w-12 h-12 rounded-lg bg-red-50 text-red-600 border border-red-200 flex items-center justify-center shrink-0">
                 <AlertCircle className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Delayed Activities</p>
-                <p className="text-2xl font-bold text-slate-800">{activeActivities.reduce((acc, curr) => acc + curr.activities.filter((a: any) => a.statusCategory === 'delayed').length, 0)}</p>
+                <p className="text-2xl font-bold text-slate-900">{activeActivities.reduce((acc, curr) => acc + curr.activities.filter((a: any) => a.statusCategory === 'delayed').length, 0)}</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100 flex items-center gap-4 hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-all cursor-default">
-              <div className="w-12 h-12 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition-all cursor-default">
+              <div className="w-12 h-12 rounded-lg bg-purple-50 text-purple-600 border border-purple-200 flex items-center justify-center shrink-0">
                 <TrendingUp className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Active Projects</p>
-                <p className="text-2xl font-bold text-slate-800">{activeProjectsCount}</p>
+                <p className="text-2xl font-bold text-slate-900">{activeProjectsCount}</p>
               </div>
             </div>
-            <div className="bg-white rounded-xl p-4 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100 flex items-center gap-4 hover:shadow-[0_4px_15px_-4px_rgba(0,0,0,0.1)] transition-all cursor-default">
-              <div className="w-12 h-12 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+            <div className="bg-white rounded-xl p-4 shadow-sm border border-slate-200 flex items-center gap-4 hover:shadow-md transition-all cursor-default">
+              <div className="w-12 h-12 rounded-lg bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center shrink-0">
                 <CheckCircle className="w-6 h-6" />
               </div>
               <div>
                 <p className="text-xs text-slate-500 font-semibold uppercase tracking-wider">Completed This Week</p>
-                <p className="text-2xl font-bold text-slate-800">{completedThisWeekCount}</p>
+                <p className="text-2xl font-bold text-slate-900">{completedThisWeekCount}</p>
               </div>
             </div>
           </div>
@@ -464,13 +458,13 @@ export default function TasksDashboard() {
         <div className="w-full mx-auto px-1 md:px-2 py-2 space-y-6">
 
       {/* Pending Assigned Tasks */}
-      <div className="bg-white p-6 rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100">
-        <h2 className="text-lg font-bold text-[#0f172a] mb-6 flex items-center gap-2">
-          <span className="bg-blue-100 text-blue-600 p-1.5 rounded-lg">
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span className="bg-amber-50 text-amber-600 border border-amber-200 p-1.5 rounded-lg">
             <CheckSquare className="w-5 h-5" />
           </span>
           Pending Tasks
-          <span className="ml-2 text-xs font-semibold bg-slate-100 text-slate-600 py-0.5 px-2 rounded-full">{tasks.length} Pending</span>
+          <span className="ml-2 text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 py-0.5 px-2 rounded-full">{tasks.length} Pending</span>
         </h2>
         
         {tasks.length === 0 ? (
@@ -480,8 +474,8 @@ export default function TasksDashboard() {
           </div>
         ) : (
           <div className="overflow-x-auto rounded-xl border border-slate-200">
-            <table className="w-full border-collapse text-left text-sm text-[#0f172a]">
-              <thead className="bg-[#f8fafc] text-slate-500 font-semibold border-b border-slate-200 text-xs uppercase tracking-wider">
+            <table className="w-full border-collapse text-left text-sm text-slate-900">
+              <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 text-xs uppercase tracking-wider">
                 <tr>
                   <th className="px-4 py-4 font-semibold">Task</th>
                   <th className="px-4 py-4 font-semibold">Project</th>
@@ -492,32 +486,32 @@ export default function TasksDashboard() {
               </thead>
               <tbody className="divide-y divide-slate-100 bg-white">
                 {tasks.map(task => (
-                  <tr key={task.id} className="hover:bg-slate-50/80 transition-colors group cursor-pointer" onClick={() => openTaskDetails(task)}>
+                  <tr key={task.id} className="hover:bg-slate-50 transition-colors group cursor-pointer" onClick={() => openTaskDetails(task)}>
                     <td className="px-4 py-4">
-                      <div className="font-semibold text-slate-800 group-hover:text-blue-600 transition-colors flex items-center">
+                      <div className="font-semibold text-slate-900 group-hover:text-amber-700 transition-colors flex items-center">
                         {task.title}
-                        {task.priority === 'critical' && <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-red-100 text-red-700 border border-red-200">Critical</span>}
+                        {task.priority === 'critical' && <span className="ml-2 px-1.5 py-0.5 rounded text-[10px] bg-red-50 text-red-700 border border-red-200">Critical</span>}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-slate-500 font-medium">
+                    <td className="px-4 py-4 text-slate-600 font-medium">
                       {task.projects?.project_code ? `${task.projects.project_code} - ` : ''}{task.projects?.project_name || 'N/A'}
                     </td>
                     <td className="px-4 py-4 font-medium">{getUserName(task.assigned_to)}</td>
                     <td className="px-4 py-4 font-medium text-slate-600">{formatDateMMM(task.target_date)}</td>
                     <td className="px-4 py-4">
-                      <span className={`px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider flex w-max items-center gap-1.5
-                        ${task.status === 'in_progress' ? 'bg-orange-100 text-orange-700' : 
-                          task.status === 'assigned' ? 'bg-blue-100 text-blue-700' :
-                          task.status === 'delayed' ? 'bg-red-100 text-red-700' :
-                          task.status === 'hold' || task.status === 'rework_required' ? 'bg-slate-100 text-slate-700' :
-                          'bg-green-100 text-green-700'}
+                      <span className={`px-2.5 py-1 rounded-md text-xs font-bold uppercase tracking-wider flex w-max items-center gap-1.5 border
+                        ${task.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200' : 
+                          task.status === 'assigned' ? 'bg-sky-50 text-sky-700 border-sky-200' :
+                          task.status === 'delayed' ? 'bg-red-50 text-red-700 border-red-200' :
+                          task.status === 'hold' || task.status === 'rework_required' ? 'bg-slate-100 text-slate-700 border-slate-200' :
+                          'bg-emerald-50 text-emerald-700 border-emerald-200'}
                       `}>
                         <span className={`w-1.5 h-1.5 rounded-full ${
-                          task.status === 'in_progress' ? 'bg-orange-500' : 
-                          task.status === 'assigned' ? 'bg-blue-500' :
+                          task.status === 'in_progress' ? 'bg-amber-500' : 
+                          task.status === 'assigned' ? 'bg-sky-500' :
                           task.status === 'delayed' ? 'bg-red-500' :
                           task.status === 'hold' || task.status === 'rework_required' ? 'bg-slate-500' :
-                          'bg-green-500'
+                          'bg-emerald-500'
                         }`}></span>
                         {task.status.replace(/_/g, ' ')}
                       </span>
@@ -531,9 +525,9 @@ export default function TasksDashboard() {
       </div>
 
       {/* Active Project Activities Accordion */}
-      <div className="bg-white p-6 rounded-xl shadow-[0_2px_10px_-4px_rgba(0,0,0,0.1)] border border-slate-100">
-        <h2 className="text-lg font-bold text-[#0f172a] mb-6 flex items-center gap-2">
-          <span className="bg-slate-100 text-slate-600 p-1.5 rounded-lg">
+      <div className="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+        <h2 className="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+          <span className="bg-slate-100 text-slate-700 border border-slate-200 p-1.5 rounded-lg">
             <CheckSquare className="w-5 h-5" />
           </span>
           Active Project Flow Activities
@@ -567,8 +561,8 @@ export default function TasksDashboard() {
               // Determine border color based on worst status (delayed > running > upcoming > no_target)
               const borderColorClass = 
                 delayedCount > 0 ? (isExpanded ? 'border-red-300 shadow-md' : 'border-slate-200') :
-                runningCount > 0 ? (isExpanded ? 'border-green-300 shadow-md' : 'border-slate-200') :
-                upcomingCount > 0 ? (isExpanded ? 'border-blue-300 shadow-md' : 'border-slate-200') :
+                runningCount > 0 ? (isExpanded ? 'border-emerald-300 shadow-md' : 'border-slate-200') :
+                upcomingCount > 0 ? (isExpanded ? 'border-amber-300 shadow-md' : 'border-slate-200') :
                 (isExpanded ? 'border-slate-300 shadow-md' : 'border-slate-200');
 
               return (
@@ -586,7 +580,7 @@ export default function TasksDashboard() {
                         ) : (
                           <Clock className="w-5 h-5 text-slate-500" />
                         )}
-                        <h3 className="font-bold text-slate-800 text-base">
+                        <h3 className="font-bold text-slate-900 text-base">
                           {group.projectCode ? `${group.projectCode} - ` : ''}{group.projectName}
                         </h3>
                       </div>
@@ -596,7 +590,7 @@ export default function TasksDashboard() {
                           <div 
                             className={`h-full rounded-full transition-all duration-500 ${
                               group.progressPct > 80 ? 'bg-emerald-500' : 
-                              group.progressPct > 40 ? 'bg-blue-500' : 'bg-amber-500'
+                              group.progressPct > 40 ? 'bg-amber-500' : 'bg-amber-400'
                             }`} 
                             style={{ width: `${group.progressPct}%` }} 
                           />
@@ -608,20 +602,20 @@ export default function TasksDashboard() {
                       <div className="flex flex-col items-start md:items-end gap-1.5">
                         <div className="flex gap-2 items-center flex-wrap justify-end">
                           {delayedCount > 0 && (
-                            <span className="text-xs bg-red-50 border border-red-100 text-red-600 px-2 py-0.5 rounded font-bold">{delayedCount} Delayed</span>
+                            <span className="text-xs bg-red-50 border border-red-200 text-red-700 px-2 py-0.5 rounded font-bold">{delayedCount} Delayed</span>
                           )}
                           {runningCount > 0 && (
-                            <span className="text-xs bg-green-50 border border-green-100 text-green-600 px-2 py-0.5 rounded font-bold">{runningCount} Running</span>
+                            <span className="text-xs bg-emerald-50 border border-emerald-200 text-emerald-700 px-2 py-0.5 rounded font-bold">{runningCount} Running</span>
                           )}
                           {upcomingCount > 0 && (
-                            <span className="text-xs bg-blue-50 border border-blue-100 text-blue-600 px-2 py-0.5 rounded font-bold">{upcomingCount} Upcoming</span>
+                            <span className="text-xs bg-sky-50 border border-sky-200 text-sky-700 px-2 py-0.5 rounded font-bold">{upcomingCount} Upcoming</span>
                           )}
                           {noTargetCount > 0 && (
-                            <span className="text-xs bg-slate-100 border border-slate-200 text-slate-600 px-2 py-0.5 rounded font-bold">{noTargetCount} No Date</span>
+                            <span className="text-xs bg-slate-100 border border-slate-200 text-slate-700 px-2 py-0.5 rounded font-bold">{noTargetCount} No Date</span>
                           )}
                         </div>
                       </div>
-                      <div className="text-slate-400 bg-white border border-slate-200 p-1.5 rounded-lg shrink-0">
+                      <div className="text-slate-500 bg-white border border-slate-200 p-1.5 rounded-lg shrink-0">
                         {isExpanded ? <ChevronUp className="w-5 h-5" /> : <ChevronDown className="w-5 h-5" />}
                       </div>
                     </div>
@@ -629,10 +623,10 @@ export default function TasksDashboard() {
 
                   {/* Accordion Body */}
                   {isExpanded && (
-                    <div className="border-t border-slate-100 bg-white p-0">
+                    <div className="border-t border-slate-200 bg-white p-0">
                       <div className="overflow-x-auto">
-                        <table className="w-full border-collapse text-left text-sm text-[#0f172a]">
-                          <thead className="bg-[#f8fafc] text-slate-500 font-semibold border-b border-slate-100 text-xs uppercase tracking-wider">
+                        <table className="w-full border-collapse text-left text-sm text-slate-900">
+                          <thead className="bg-slate-50 text-slate-600 font-semibold border-b border-slate-200 text-xs uppercase tracking-wider">
                             <tr>
                               <th className="px-5 py-3 font-semibold">Activity</th>
                               <th className="px-5 py-3 font-semibold">Status</th>
@@ -641,7 +635,7 @@ export default function TasksDashboard() {
                               <th className="px-5 py-3 font-semibold text-right">Actions</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-slate-50">
+                          <tbody className="divide-y divide-slate-100">
                             {group.activities.map((act: any, actIdx: number) => {
                               const isDelayed = act.statusCategory === 'delayed';
                               const isRunning = act.statusCategory === 'running';
@@ -651,15 +645,15 @@ export default function TasksDashboard() {
                               return (
                                 <tr key={actIdx} className="hover:bg-slate-50 transition-colors group">
                                   <td className="px-5 py-4">
-                                    <div className="font-semibold text-slate-800">{act.activityName}</div>
+                                    <div className="font-semibold text-slate-900">{act.activityName}</div>
                                     <div className="text-xs text-slate-500 mt-1 uppercase tracking-wider font-semibold">{act.stageName}</div>
                                   </td>
                                   <td className="px-5 py-4">
-                                    <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider ${
-                                      isDelayed ? 'bg-red-100 text-red-700' :
-                                      isRunning ? 'bg-green-100 text-green-700' :
-                                      isUpcoming ? 'bg-blue-100 text-blue-700' :
-                                      'bg-slate-100 text-slate-700'
+                                    <span className={`px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider border ${
+                                      isDelayed ? 'bg-red-50 text-red-700 border-red-200' :
+                                      isRunning ? 'bg-emerald-50 text-emerald-700 border-emerald-200' :
+                                      isUpcoming ? 'bg-sky-50 text-sky-700 border-sky-200' :
+                                      'bg-slate-100 text-slate-700 border-slate-200'
                                     }`}>
                                       {isDelayed ? 'Delayed' :
                                        isRunning ? 'Running / WIP' :
@@ -675,7 +669,7 @@ export default function TasksDashboard() {
                                       {formatDateMMM(act.targetDate)}
                                     </span>
                                     {isDelayed && (
-                                      <div className="text-[10px] text-red-500 uppercase tracking-wider font-bold mt-0.5">
+                                      <div className="text-[10px] text-red-600 uppercase tracking-wider font-bold mt-0.5">
                                         Overdue: {getDaysOverdue(act.targetDate)} Days
                                       </div>
                                     )}
@@ -683,7 +677,7 @@ export default function TasksDashboard() {
                                   <td className="px-5 py-4 text-right">
                                     <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                                       <button 
-                                        className="text-xs bg-white border border-slate-200 hover:border-blue-300 hover:text-blue-600 font-semibold px-3 py-1.5 rounded transition-all"
+                                        className="text-xs bg-white border border-slate-200 hover:border-amber-300 hover:text-amber-700 font-semibold px-3 py-1.5 rounded transition-all"
                                         onClick={(e) => { e.stopPropagation(); openDelayedActivityDetails(act); }}
                                       >
                                         Update Date
@@ -702,9 +696,9 @@ export default function TasksDashboard() {
                           </tbody>
                         </table>
                       </div>
-                      <div className="p-4 bg-slate-50 border-t border-slate-100 text-center">
+                      <div className="p-4 bg-slate-50 border-t border-slate-200 text-center">
                         <button 
-                          className="text-blue-600 hover:text-blue-700 text-sm font-semibold flex items-center justify-center gap-1 mx-auto transition-colors"
+                          className="text-amber-700 hover:text-amber-800 text-sm font-semibold flex items-center justify-center gap-1 mx-auto transition-colors"
                           onClick={() => router.push(`/projects/${group.projectId}`)}
                         >
                           View Full Project Flow
@@ -724,9 +718,9 @@ export default function TasksDashboard() {
       {/* Task Details Modal */}
       {isTaskDetailsOpen && selectedTask && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-[200] flex items-center justify-center p-4 animate-fadeIn">
-          <div className="relative bg-white border border-slate-200 w-full max-w-2xl p-6 rounded-xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="relative bg-white border border-slate-200 w-full max-w-2xl p-6 rounded-2xl flex flex-col gap-5 max-h-[90vh] overflow-y-auto shadow-2xl">
             {/* Header */}
-            <div className="flex justify-between items-start border-b border-slate-100 pb-4">
+            <div className="flex justify-between items-start border-b border-slate-200 pb-4">
               <div>
                 <div className="flex items-center gap-2 flex-wrap text-xs font-semibold">
                   <span className={`px-2.5 py-0.5 rounded-full uppercase border ${
@@ -737,17 +731,17 @@ export default function TasksDashboard() {
                     {selectedTask.priority} Priority
                   </span>
                   <span className={`px-2.5 py-0.5 rounded-full uppercase border ${
-                    selectedTask.status === 'in_progress' ? 'bg-orange-50 text-orange-700 border-orange-200' : 
-                    selectedTask.status === 'assigned' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                    selectedTask.status === 'in_progress' ? 'bg-amber-50 text-amber-800 border-amber-200' : 
+                    selectedTask.status === 'assigned' ? 'bg-sky-50 text-sky-700 border-sky-200' :
                     selectedTask.status === 'delayed' ? 'bg-red-50 text-red-700 border-red-200' :
-                    selectedTask.status === 'hold' || selectedTask.status === 'rework_required' ? 'bg-slate-50 text-slate-700 border-slate-200' :
-                    'bg-green-50 text-green-700 border-green-200'
+                    selectedTask.status === 'hold' || selectedTask.status === 'rework_required' ? 'bg-slate-100 text-slate-700 border-slate-200' :
+                    'bg-emerald-50 text-emerald-700 border-emerald-200'
                   }`}>
                     Status: {selectedTask.status === 'closed' ? 'Approved' : selectedTask.status?.replace(/_/g, ' ')}
                   </span>
                 </div>
-                <h3 className="font-bold text-lg text-slate-800 mt-3 flex items-center gap-2">
-                  <span className="w-2 h-4 bg-blue-500 inline-block rounded-full" />
+                <h3 className="font-bold text-lg text-slate-900 mt-3 flex items-center gap-2">
+                  <span className="w-2 h-4 bg-amber-500 inline-block rounded-full" />
                   {selectedTask.title || selectedTask.activityName}
                 </h3>
               </div>
@@ -756,44 +750,44 @@ export default function TasksDashboard() {
                   setIsTaskDetailsOpen(false);
                   setSelectedTask(null);
                 }}
-                className="text-slate-400 hover:text-slate-700 transition font-semibold text-xs bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1"
+                className="text-slate-500 hover:text-slate-900 transition font-semibold text-xs bg-slate-50 hover:bg-slate-100 px-3 py-1.5 rounded-lg border border-slate-200 flex items-center gap-1"
               >
                 ✕ CLOSE
               </button>
             </div>
 
             {/* Details Fields Grid */}
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm bg-slate-50 p-4 rounded-xl border border-slate-100">
+            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 text-sm bg-slate-50 p-4 rounded-xl border border-slate-200">
               {selectedType === 'task' ? (
                 <>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">ASSIGNED TO</span>
-                    <span className="text-blue-600 font-bold block">{getUserName(selectedTask.assigned_to)}</span>
+                    <span className="text-amber-700 font-bold block">{getUserName(selectedTask.assigned_to)}</span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">ASSIGNED BY</span>
-                    <span className="text-slate-800 font-bold block">
+                    <span className="text-slate-900 font-bold block">
                       {getUserName(selectedTask.assigned_by)}
                     </span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">START DATE</span>
-                    <span className="text-slate-800 font-bold block">{selectedTask.start_date ? selectedTask.start_date.split('T')[0] : '-'}</span>
+                    <span className="text-slate-900 font-bold block">{selectedTask.start_date ? selectedTask.start_date.split('T')[0] : '-'}</span>
                   </div>
                 </>
               ) : (
                 <>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">PROJECT</span>
-                    <span className="text-blue-600 font-bold block">{selectedTask.projectName}</span>
+                    <span className="text-amber-700 font-bold block">{selectedTask.projectName}</span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">STAGE</span>
-                    <span className="text-slate-800 font-bold block">{selectedTask.stageName}</span>
+                    <span className="text-slate-900 font-bold block">{selectedTask.stageName}</span>
                   </div>
                   <div>
                     <span className="block text-[10px] text-slate-500 font-bold uppercase tracking-wider mb-1">TYPE</span>
-                    <span className="text-slate-800 font-bold block">{selectedTask.type}</span>
+                    <span className="text-slate-900 font-bold block">{selectedTask.type}</span>
                   </div>
                 </>
               )}
@@ -806,7 +800,7 @@ export default function TasksDashboard() {
                 <div className="relative">
                   <div
                     onClick={() => setIsStatusDropdownOpen(!isStatusDropdownOpen)}
-                    className="bg-white border border-slate-300 text-slate-800 text-sm rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-500 w-full p-2.5 flex justify-between items-center cursor-pointer transition-shadow"
+                    className="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 w-full p-2.5 flex justify-between items-center cursor-pointer transition-shadow"
                   >
                     <span>
                       {editStatus === 'pending' ? 'Pending' :
@@ -833,7 +827,7 @@ export default function TasksDashboard() {
                             setEditStatus(opt.value);
                             setIsStatusDropdownOpen(false);
                           }}
-                          className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 transition-colors ${editStatus === opt.value ? 'bg-blue-50 text-blue-700 font-semibold' : 'text-slate-700'}`}
+                          className={`px-4 py-2.5 text-sm cursor-pointer hover:bg-slate-50 transition-colors ${editStatus === opt.value ? 'bg-amber-50 text-amber-900 font-semibold' : 'text-slate-700'}`}
                         >
                           {opt.label}
                         </div>
@@ -849,7 +843,7 @@ export default function TasksDashboard() {
                   type="date"
                   value={editTargetDate}
                   onChange={(e) => setEditTargetDate(e.target.value)}
-                  className="bg-white border border-slate-300 text-slate-800 text-sm rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-500 block w-full p-2.5 transition-shadow"
+                  className="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 block w-full p-2.5 transition-shadow"
                 />
               </div>
 
@@ -861,7 +855,7 @@ export default function TasksDashboard() {
                     value={editReason}
                     onChange={(e) => setEditReason(e.target.value)}
                     placeholder="Mandatory reason for changing date"
-                    className="bg-red-50/50 border border-red-200 text-slate-800 text-sm rounded-lg focus:ring-2 focus:ring-red-100 focus:border-red-500 block w-full p-2.5 transition-shadow"
+                    className="bg-red-50 border border-red-200 text-slate-900 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-red-200 focus:border-red-500 block w-full p-2.5 transition-shadow"
                   />
                 </div>
               ) : null}
@@ -871,29 +865,29 @@ export default function TasksDashboard() {
                 <textarea
                   value={editRemarks}
                   onChange={(e) => setEditRemarks(e.target.value)}
-                  className="bg-white border border-slate-300 text-slate-800 text-sm rounded-lg focus:ring-2 focus:ring-blue-100 focus:border-blue-500 block w-full p-3 min-h-[100px] transition-shadow resize-y"
+                  className="bg-slate-50 border border-slate-300 text-slate-900 text-sm rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500 block w-full p-3 min-h-[100px] transition-shadow resize-y"
                   placeholder="Enter remarks or guidelines..."
                 />
               </div>
             </div>
 
             {/* Description */}
-            <div className="border-t border-slate-100 pt-5">
+            <div className="border-t border-slate-200 pt-5">
               <h4 className="font-bold text-slate-500 uppercase tracking-wider text-[11px] mb-2 flex items-center gap-2">
                 <Folder className="w-3.5 h-3.5" />
                 TASK DESCRIPTION
               </h4>
-              <div className="text-slate-600 text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-100 whitespace-pre-wrap">
+              <div className="text-slate-700 text-sm leading-relaxed bg-slate-50 p-4 rounded-xl border border-slate-200 whitespace-pre-wrap">
                 {selectedTask.description || 'No description provided.'}
               </div>
             </div>
 
             {/* Actions Section */}
-            <div className="border-t border-slate-100 pt-5 flex justify-end">
+            <div className="border-t border-slate-200 pt-5 flex justify-end">
               <button
                 onClick={handleSaveTaskDetails}
                 disabled={saving}
-                className="bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm py-2.5 px-6 rounded-lg tracking-wide shadow-sm hover:shadow-md transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm py-2.5 px-6 rounded-lg tracking-wide shadow-sm transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                 {saving ? 'SAVING...' : 'SAVE CHANGES'}

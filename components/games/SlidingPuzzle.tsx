@@ -90,24 +90,24 @@ const SlidingPuzzle = React.memo(({ onComplete }: { onComplete: (score: number, 
   if (board.length === 0) return null;
 
   return (
-    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 backdrop-blur-md bg-slate-900/50 rounded-xl border border-white/10 select-none">
-      <h3 className="text-xl font-bold text-white font-heading tracking-widest text-center">15 PUZZLE</h3>
-      <p className="text-xs text-slate-400 text-center -mt-4">Slide the tiles into numerical order (1-8).</p>
+    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm select-none">
+      <h3 className="text-xl font-bold text-slate-900 font-heading tracking-widest text-center">15 PUZZLE</h3>
+      <p className="text-xs text-slate-600 text-center -mt-4">Slide the tiles into numerical order (1-8).</p>
       
-      <div className="flex justify-between w-full text-cyan-400 font-mono text-xs font-bold px-2 -mb-2">
+      <div className="flex justify-between w-full text-amber-700 font-mono text-xs font-bold px-2 -mb-2">
         <span>TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
         <span>MOVES: {moves}</span>
       </div>
 
-      <div className="bg-slate-800 p-2 rounded-xl grid grid-cols-3 gap-2">
+      <div className="bg-slate-100 border border-slate-200 p-2.5 rounded-xl grid grid-cols-3 gap-2">
         {board.map((tile, idx) => (
           <div 
             key={idx}
             onClick={() => handleTileClick(idx)}
-            className={`w-16 h-16 rounded-lg flex items-center justify-center text-2xl font-bold transition-all duration-300 ${
+            className={`w-16 h-16 rounded-lg flex items-center justify-center text-2xl font-bold transition-all duration-200 ${
               tile === 0 
-                ? 'bg-slate-900 border border-slate-900 text-transparent' 
-                : 'bg-slate-700 border-t border-l border-slate-600 border-b-2 border-r-2 border-slate-900 text-white cursor-pointer hover:bg-slate-600 active:translate-y-0.5 active:translate-x-0.5 active:border-b active:border-r'
+                ? 'bg-slate-200/70 border border-slate-200 text-transparent' 
+                : 'bg-white border border-slate-300 border-b-2 text-slate-900 cursor-pointer hover:bg-amber-50 hover:border-amber-300 active:translate-y-0.5 shadow-xs'
             }`}
           >
             {tile !== 0 && tile}
@@ -116,9 +116,9 @@ const SlidingPuzzle = React.memo(({ onComplete }: { onComplete: (score: number, 
       </div>
 
       {status === 'won' && (
-        <div className="text-center animate-fade-in text-emerald-400 font-bold flex flex-col items-center">
+        <div className="text-center animate-fade-in text-emerald-700 font-bold flex flex-col items-center">
           <span>Puzzle Solved!</span>
-          <span className="text-sm mt-1 text-emerald-200 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+          <span className="text-sm mt-1 text-emerald-600 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
         </div>
       )}
     </div>

@@ -102,14 +102,14 @@ export default function PatternConnect({ onComplete }: { onComplete: (score: num
     // Is in path?
     const path = paths.find(p => p.path.some(pt => pt.r === r && pt.c === c));
 
-    let classes = "w-12 h-12 border border-slate-700 flex items-center justify-center transition-colors cursor-pointer ";
+    let classes = "w-12 h-12 border border-slate-200 flex items-center justify-center transition-colors cursor-pointer ";
     
     if (endpoint) {
-      classes += "bg-slate-800 ";
+      classes += "bg-slate-100 ";
     } else if (path) {
       classes += `${path.color} opacity-80 `;
     } else {
-      classes += "bg-slate-900 hover:bg-slate-800 ";
+      classes += "bg-white hover:bg-slate-50 ";
     }
 
     return (
@@ -121,10 +121,10 @@ export default function PatternConnect({ onComplete }: { onComplete: (score: num
         style={{ touchAction: 'none' }}
       >
         {endpoint && (
-          <div className={`w-6 h-6 rounded-full shadow-lg ${endpoint.color} ${path?.completed ? 'scale-110 shadow-[0_0_15px_currentColor]' : ''}`} />
+          <div className={`w-6 h-6 rounded-full shadow-sm ${endpoint.color} ${path?.completed ? 'scale-110' : ''}`} />
         )}
         {!endpoint && path && (
-          <div className="w-4 h-4 rounded-full bg-white/20" />
+          <div className="w-4 h-4 rounded-full bg-white/40" />
         )}
       </div>
     );
@@ -132,21 +132,21 @@ export default function PatternConnect({ onComplete }: { onComplete: (score: num
 
   return (
     <div 
-      className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 backdrop-blur-md bg-slate-900/50 rounded-xl border border-white/10 select-none"
+      className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm select-none"
       onPointerUp={handlePointerUp}
       onPointerLeave={handlePointerUp}
     >
-      <h3 className="text-xl font-bold text-white font-heading tracking-widest text-center">PATTERN CONNECT</h3>
-      <p className="text-xs text-slate-400 text-center">Connect matching colors to fill the entire board.</p>
+      <h3 className="text-xl font-bold text-slate-900 font-heading tracking-widest text-center">PATTERN CONNECT</h3>
+      <p className="text-xs text-slate-600 text-center">Connect matching colors to fill the entire board.</p>
       
-      <div className="bg-slate-950 p-2 rounded-xl grid grid-cols-5 gap-0 touch-none">
+      <div className="bg-slate-100 border border-slate-200 p-2 rounded-xl grid grid-cols-5 gap-0 touch-none">
         {Array.from({ length: BOARD_SIZE }).map((_, r) => 
           Array.from({ length: BOARD_SIZE }).map((_, c) => getCellClasses(r, c))
         )}
       </div>
 
       {status === 'won' && (
-        <p className="font-bold text-emerald-400 animate-fade-in text-lg mt-2">Patterns Connected!</p>
+        <p className="font-bold text-emerald-700 animate-fade-in text-lg mt-2">Patterns Connected!</p>
       )}
     </div>
   );

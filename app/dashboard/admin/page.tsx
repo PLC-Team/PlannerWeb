@@ -409,11 +409,10 @@ export default function AdminDashboard() {
 
   const getRoleBadge = (roleStr: UserRole) => {
     switch (roleStr) {
-      case 'admin': return <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-red-500/10 text-red-400 border border-red-500/20">Admin</span>;
-
-      case 'manager': return <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-blue-500/10 text-blue-400 border border-blue-500/20">Manager</span>;
-      case 'team_leader': return <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-purple-500/10 text-purple-400 border border-purple-500/20">Team Leader</span>;
-      case 'team_member': return <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">Team Member</span>;
+      case 'admin': return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-purple-50 text-purple-700 border border-purple-200">Admin</span>;
+      case 'manager': return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-blue-50 text-blue-700 border border-blue-200">Manager</span>;
+      case 'team_leader': return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-amber-50 text-amber-800 border border-amber-200">Team Leader</span>;
+      case 'team_member': return <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-50 text-emerald-700 border border-emerald-200">Team Member</span>;
     }
   };
 
@@ -434,12 +433,12 @@ export default function AdminDashboard() {
   return (
     <div className="flex flex-col gap-6 animated-fade">
       {/* Intro header */}
-      <div className="flex justify-between items-center border-b border-white/5 pb-4">
+      <div className="flex justify-between items-center border-b border-slate-200 pb-4">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-white font-heading">
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-heading">
             System Administration Portal
           </h1>
-          <p className="text-xs text-gray-400 mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Configure platform profiles, establish report mappings, and review audit logs.
           </p>
         </div>
@@ -449,28 +448,28 @@ export default function AdminDashboard() {
       {currentTab === 'users' && (
         <div className="flex flex-col gap-6 animated-fade">
           {/* User management table (full width) */}
-          <div className="glass p-6 rounded-xl flex flex-col gap-4 w-full">
-            <div className="flex justify-between items-center border-b border-white/5 pb-4 mb-2">
-              <h2 className="text-lg font-bold font-heading text-white flex items-center gap-2">
-                <Users className="w-5 h-5 text-blue-500" />
+          <div className="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl flex flex-col gap-4 w-full">
+            <div className="flex flex-wrap justify-between items-center gap-3 border-b border-slate-200 pb-4 mb-2">
+              <h2 className="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+                <Users className="w-5 h-5 text-amber-600" />
                 Active Profiles
               </h2>
-              <div className="flex items-center gap-4">
+              <div className="flex items-center gap-3">
                 {/* Search */}
                 <div className="relative w-64">
-                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                  <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                   <input
                     type="text"
                     placeholder="Filter users..."
                     value={searchUserQuery}
                     onChange={(e) => setSearchUserQuery(e.target.value)}
-                    className="w-full bg-white/5 border border-white/5 rounded-lg pl-9 pr-3 py-1.5 text-xs text-white placeholder-gray-500 focus:outline-none focus:border-blue-500 transition"
+                    className="w-full bg-slate-50 border border-slate-300 rounded-lg pl-9 pr-3 py-2 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent transition"
                   />
                 </div>
                 {/* Register Button */}
                 <button
                   onClick={() => setShowRegisterModal(true)}
-                  className="btn-primary text-xs font-semibold flex items-center gap-1.5 px-3.5 py-2"
+                  className="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 px-4 py-2 transition"
                 >
                   <Plus className="w-4 h-4" />
                   Register Profile
@@ -479,50 +478,56 @@ export default function AdminDashboard() {
             </div>
 
             {loadingUsers ? (
-              <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-blue-500 animate-spin" /></div>
+              <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
             ) : (
-              <div className="overflow-x-auto">
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
                 <table className="w-full border-collapse text-left text-xs">
                   <thead>
-                    <tr className="border-b border-white/5 text-gray-400 font-semibold">
-                      <th className="py-3 px-4">EMP ID</th>
-                      <th className="py-3 px-4">NAME</th>
-                      <th className="py-3 px-4">EMAIL</th>
-                      <th className="py-3 px-4">ROLE</th>
-                      <th className="py-3 px-4">DESIGNATION</th>
-                      <th className="py-3 px-4 text-right">ACTIONS</th>
+                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                      <th className="py-3.5 px-4">EMP ID</th>
+                      <th className="py-3.5 px-4">NAME</th>
+                      <th className="py-3.5 px-4">EMAIL</th>
+                      <th className="py-3.5 px-4">ROLE</th>
+                      <th className="py-3.5 px-4">DESIGNATION</th>
+                      <th className="py-3.5 px-4 text-right">ACTIONS</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5 text-gray-300">
+                  <tbody className="divide-y divide-slate-100 text-slate-700">
                     {filteredUsers.map(u => (
-                      <tr key={u.id} className="hover:bg-white/5 transition">
-                        <td className="py-3.5 px-4 font-mono text-xs text-gray-400">{u.employee_id || '-'}</td>
-                        <td className="py-3.5 px-4 font-semibold text-white">{u.name}</td>
-                        <td className="py-3.5 px-4 text-gray-400">{u.email}</td>
+                      <tr key={u.id} className="hover:bg-slate-50/80 transition">
+                        <td className="py-3.5 px-4 font-mono text-xs text-slate-600">
+                          {u.employee_id ? (
+                            <span className="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-800 font-bold">
+                              {u.employee_id}
+                            </span>
+                          ) : '-'}
+                        </td>
+                        <td className="py-3.5 px-4 font-bold text-slate-900">{u.name}</td>
+                        <td className="py-3.5 px-4 text-slate-600">{u.email}</td>
                         <td className="py-3.5 px-4">{getRoleBadge(u.role)}</td>
-                        <td className="py-3.5 px-4 font-medium">{u.designation || '-'}</td>
-                        <td className="py-3.5 px-4 text-right flex justify-end gap-2">
+                        <td className="py-3.5 px-4 font-medium text-slate-700">{u.designation || '-'}</td>
+                        <td className="py-3.5 px-4 text-right flex justify-end gap-1.5">
                           <button
                             onClick={() => startEditUser(u)}
-                            className="p-1 rounded text-gray-400 hover:text-white hover:bg-white/10 transition"
+                            className="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
                             title="Edit Profile"
                           >
-                            <Edit2 className="w-3.5 h-3.5" />
+                            <Edit2 className="w-4 h-4" />
                           </button>
                           <button
                             onClick={() => { setResetPasswordUser(u); setNewPassword(''); setResetPasswordError(''); setResetPasswordSuccess(''); }}
-                            className="p-1 rounded text-gray-400 hover:text-blue-400 hover:bg-blue-500/10 transition"
+                            className="p-1.5 rounded-lg text-amber-600 hover:text-amber-800 hover:bg-amber-50 transition"
                             title="Reset Password"
                           >
-                            <Key className="w-3.5 h-3.5" />
+                            <Key className="w-4 h-4" />
                           </button>
                           {currentAdmin?.id !== u.id && (
                             <button
                               onClick={() => { setDeleteConfirmUser(u); setDeleteError(''); }}
-                              className="p-1 rounded text-gray-400 hover:text-red-400 hover:bg-red-500/10 transition"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50 transition"
                               title="Delete User"
                             >
-                              <Trash2 className="w-3.5 h-3.5" />
+                              <Trash2 className="w-4 h-4" />
                             </button>
                           )}
                         </td>
@@ -530,7 +535,7 @@ export default function AdminDashboard() {
                     ))}
                     {filteredUsers.length === 0 && (
                       <tr>
-                        <td colSpan={5} className="py-8 text-center text-gray-500">No users found.</td>
+                        <td colSpan={6} className="py-8 text-center text-slate-500">No users found.</td>
                       </tr>
                     )}
                   </tbody>
@@ -541,12 +546,12 @@ export default function AdminDashboard() {
 
           {/* Add User Modal */}
           {mounted && showRegisterModal && createPortal(
-            <div className="fixed inset-0 bg-[#07090e]/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-              <div className="bg-[#11182b] border border-white/10 shadow-2xl rounded-xl flex flex-col w-full md:w-[60vw] max-w-3xl max-h-[90vh] overflow-hidden">
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+              <div className="bg-white border border-slate-200 shadow-2xl rounded-2xl flex flex-col w-full md:w-[60vw] max-w-3xl max-h-[90vh] overflow-hidden">
                 {/* Header (Fixed) */}
-                <div className="flex-shrink-0 p-5 border-b border-white/10 relative flex justify-between items-center">
-                  <h2 className="text-lg font-bold font-heading text-white flex items-center gap-2">
-                    <Plus className="w-5 h-5 text-blue-500" />
+                <div className="flex-shrink-0 p-5 border-b border-slate-200 bg-slate-50 relative flex justify-between items-center">
+                  <h2 className="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+                    <Plus className="w-5 h-5 text-amber-600" />
                     Register Profile
                   </h2>
                   <button
@@ -555,7 +560,7 @@ export default function AdminDashboard() {
                       setUserFormError('');
                       setUserFormSuccess('');
                     }}
-                    className="text-gray-400 hover:text-white transition-colors"
+                    className="text-slate-400 hover:text-slate-700 transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
@@ -564,13 +569,13 @@ export default function AdminDashboard() {
                 {/* Body (Scrollable) */}
                 <div className="p-5 overflow-y-auto flex-1 custom-scrollbar">
                   {userFormError && (
-                    <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3 py-2 rounded-lg flex items-center gap-2 mb-4">
+                    <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-3 py-2 rounded-lg flex items-center gap-2 mb-4">
                       <AlertCircle className="w-4 h-4 flex-shrink-0" />
                       <span>{userFormError}</span>
                     </div>
                   )}
                   {userFormSuccess && (
-                    <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-3 py-2 rounded-lg flex items-center gap-2 mb-4">
+                    <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-2 rounded-lg flex items-center gap-2 mb-4">
                       <CheckCircle className="w-4 h-4 flex-shrink-0" />
                       <span>{userFormSuccess}</span>
                     </div>
@@ -603,7 +608,7 @@ export default function AdminDashboard() {
                     <div className="form-group">
                       <label>EMAIL ADDRESS</label>
                       <div className="relative">
-                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                        <Mail className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <input
                           type="email"
                           placeholder="email@company.com"
@@ -622,7 +627,6 @@ export default function AdminDashboard() {
                         required
                       >
                         <option value="admin">Admin</option>
-
                         <option value="manager">Manager</option>
                         <option value="team_leader">Team Leader</option>
                         <option value="team_member">Team Member</option>
@@ -633,7 +637,7 @@ export default function AdminDashboard() {
                     <div className="form-group">
                       <label>PASSWORD</label>
                       <div className="relative">
-                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-500" />
+                        <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                         <input
                           type="password"
                           placeholder="••••••••"
@@ -657,7 +661,7 @@ export default function AdminDashboard() {
                 </div>
 
                 {/* Footer (Fixed) */}
-                <div className="flex-shrink-0 p-5 border-t border-white/10 flex justify-end gap-3 bg-[#0d1323]">
+                <div className="flex-shrink-0 p-5 border-t border-slate-200 flex justify-end gap-3 bg-slate-50">
                   <button
                     type="button"
                     onClick={() => {
@@ -665,14 +669,14 @@ export default function AdminDashboard() {
                       setUserFormError('');
                       setUserFormSuccess('');
                     }}
-                    className="btn-secondary px-6"
+                    className="btn-secondary px-6 text-xs font-semibold"
                   >
                     Cancel
                   </button>
                   <button
                     form="registerUserForm"
                     type="submit"
-                    className="btn-primary px-6 font-semibold"
+                    className="btn-primary px-6 text-xs font-bold"
                     disabled={creatingUser}
                   >
                     {creatingUser ? (
@@ -692,23 +696,23 @@ export default function AdminDashboard() {
 
           {/* Edit User Modal */}
           {mounted && editingUser && createPortal(
-            <div className="fixed inset-0 bg-[#07090e]/80 backdrop-blur-sm z-[100] md:pl-[280px] flex items-center justify-center p-4">
-              <div className="bg-[#11182b] border border-blue-500/30 shadow-2xl p-5 rounded-xl flex flex-col gap-3 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] md:pl-[280px] flex items-center justify-center p-4">
+              <div className="bg-white border border-slate-200 shadow-2xl p-6 rounded-2xl flex flex-col gap-4 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
                 {/* Close Button */}
                 <button
                   onClick={() => setEditingUser(null)}
-                  className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <h2 className="text-base font-bold font-heading text-white flex items-center gap-2">
-                  <Edit2 className="w-5 h-5 text-blue-500" />
+                <h2 className="text-base font-bold font-heading text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                  <Edit2 className="w-5 h-5 text-amber-600" />
                   Edit Profile
                 </h2>
 
                 <form onSubmit={handleUpdateUser} className="flex flex-col gap-4 text-xs">
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>NAME</label>
                     <input
                       type="text"
@@ -717,7 +721,7 @@ export default function AdminDashboard() {
                       required
                     />
                   </div>
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>ROLE</label>
                     <select
                       value={editForm.role}
@@ -725,13 +729,12 @@ export default function AdminDashboard() {
                       required
                     >
                       <option value="admin">Admin</option>
-
                       <option value="manager">Manager</option>
                       <option value="team_leader">Team Leader</option>
                       <option value="team_member">Team Member</option>
                     </select>
                   </div>
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>DESIGNATION</label>
                     <input
                       type="text"
@@ -743,14 +746,14 @@ export default function AdminDashboard() {
                     <button
                       type="submit"
                       disabled={updatingUser}
-                      className="btn-primary flex-1 font-semibold"
+                      className="btn-primary flex-1 font-bold text-xs"
                     >
                       {updatingUser ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Save Changes'}
                     </button>
                     <button
                       type="button"
                       onClick={() => setEditingUser(null)}
-                      className="btn-secondary flex-1"
+                      className="btn-secondary flex-1 text-xs font-semibold"
                     >
                       Cancel
                     </button>
@@ -766,15 +769,15 @@ export default function AdminDashboard() {
       {currentTab === 'hierarchy' && (
         <div className="flex flex-col gap-6 animated-fade">
           {/* Hierarchy listings tree */}
-          <div className="glass p-6 rounded-xl flex flex-col gap-4 w-full">
-            <div className="flex justify-between items-center border-b border-white/5 pb-4 mb-2">
-              <h2 className="text-lg font-bold font-heading text-white flex items-center gap-2">
-                <GitMerge className="w-5 h-5 text-blue-500" />
+          <div className="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl flex flex-col gap-4 w-full">
+            <div className="flex justify-between items-center border-b border-slate-200 pb-4 mb-2">
+              <h2 className="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+                <GitMerge className="w-5 h-5 text-amber-600" />
                 Organizational Tree Flow
               </h2>
               <button
                 onClick={() => setShowConfigModal(true)}
-                className="btn-primary text-xs font-semibold flex items-center gap-1.5 px-3.5 py-2"
+                className="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold rounded-lg shadow-sm flex items-center gap-1.5 px-4 py-2 transition"
               >
                 <Plus className="w-4 h-4" />
                 Configure Link
@@ -782,17 +785,17 @@ export default function AdminDashboard() {
             </div>
 
             {loadingHierarchy ? (
-              <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-blue-500 animate-spin" /></div>
+              <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
             ) : (
               <div className="flex flex-col gap-6 max-h-[700px] overflow-y-auto scroll-container p-2">
                 {getHierarchyTree().map(mgr => (
-                  <div key={mgr.id} className="glass-inner w-full flex flex-col gap-4 p-6 rounded-xl relative border border-white/5 bg-white/2 overflow-x-auto scroll-container">
+                  <div key={mgr.id} className="w-full flex flex-col gap-4 p-6 rounded-xl relative border border-slate-200 bg-slate-50/60 overflow-x-auto scroll-container">
                     
                     {/* Header for this manager block */}
-                    <div className="flex items-center justify-between border-b border-white/5 pb-2 mb-2">
+                    <div className="flex items-center justify-between border-b border-slate-200 pb-2 mb-2">
                       <div className="flex items-center gap-2">
-                        <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
-                        <span className="text-[10px] font-bold text-gray-400 uppercase tracking-wider">
+                        <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse" />
+                        <span className="text-[10px] font-bold text-slate-600 uppercase tracking-wider">
                           Reporting Structure under {mgr.name}
                         </span>
                       </div>
@@ -803,25 +806,23 @@ export default function AdminDashboard() {
                       
                       {/* Level 1: Manager Node */}
                       <div className="relative flex flex-col items-center z-10">
-                        <div className="flex flex-col items-center bg-[#1a2333] border border-blue-500/30 w-56 shadow-lg shadow-blue-900/20 group relative overflow-hidden transition-all duration-300 hover:border-blue-400/60 hover:shadow-blue-500/20">
-                          <div className="w-full h-28 bg-[#111827] flex items-center justify-center border-b border-blue-500/20 relative">
-                             {/* Decorative glow */}
-                             <div className="absolute inset-0 bg-blue-500/5" />
-                             <div className="w-16 h-16 rounded-full bg-gradient-to-br from-blue-600 to-indigo-800 border-2 border-blue-400/50 flex items-center justify-center text-white text-xl font-bold shadow-md relative z-10">
+                        <div className="flex flex-col items-center bg-white border border-blue-200 rounded-xl w-56 shadow-sm group relative overflow-hidden transition-all duration-200 hover:border-blue-300">
+                          <div className="w-full h-24 bg-blue-50/50 flex items-center justify-center border-b border-blue-100 relative">
+                             <div className="w-14 h-14 rounded-full bg-blue-600 border-2 border-blue-200 flex items-center justify-center text-white text-lg font-bold shadow-sm relative z-10">
                                 {getInitials(mgr.name)}
                              </div>
                           </div>
-                          <div className="p-3 text-center flex flex-col items-center bg-[#1a2333] w-full relative z-10">
-                            <span className="text-[11px] font-bold text-[#F8FAFC] uppercase tracking-wider leading-tight">{mgr.name}</span>
-                            <span className="text-[9px] text-blue-300/80 font-semibold block mt-1 tracking-widest uppercase">{mgr.designation}</span>
-                            <span className="text-[10px] text-slate-400 block mt-1.5 font-medium">
+                          <div className="p-3 text-center flex flex-col items-center bg-white w-full relative z-10">
+                            <span className="text-[11px] font-bold text-slate-900 uppercase tracking-wider leading-tight">{mgr.name}</span>
+                            <span className="text-[9px] text-blue-700 font-semibold block mt-1 tracking-widest uppercase">{mgr.designation}</span>
+                            <span className="text-[10px] text-slate-500 block mt-1.5 font-medium">
                               Reportees: {mgr.teamLeaders.reduce((acc, tl) => acc + 1 + tl.members.length, 0)}
                             </span>
                           </div>
                         </div>
 
                         {mgr.teamLeaders.length > 0 && (
-                          <div className="w-px h-8 bg-blue-500/40" />
+                          <div className="w-px h-8 bg-slate-300" />
                         )}
                       </div>
 
@@ -831,28 +832,27 @@ export default function AdminDashboard() {
                           {mgr.teamLeaders.map((tl, tlIdx, tlArr) => (
                             <div key={tl.id} className="relative flex flex-col items-center px-4">
                               
-                              <div className={`absolute top-0 right-1/2 w-1/2 h-px bg-blue-500/40 ${tlIdx === 0 ? 'hidden' : ''}`} />
-                              <div className={`absolute top-0 left-1/2 w-1/2 h-px bg-blue-500/40 ${tlIdx === tlArr.length - 1 ? 'hidden' : ''}`} />
+                              <div className={`absolute top-0 right-1/2 w-1/2 h-px bg-slate-300 ${tlIdx === 0 ? 'hidden' : ''}`} />
+                              <div className={`absolute top-0 left-1/2 w-1/2 h-px bg-slate-300 ${tlIdx === tlArr.length - 1 ? 'hidden' : ''}`} />
                               
-                              <div className="w-px h-8 bg-blue-500/40" />
+                              <div className="w-px h-8 bg-slate-300" />
                               
-                              <div className="relative flex flex-col items-center bg-[#1a2333] border border-purple-500/30 w-48 shadow-lg shadow-purple-900/10 group transition-all duration-300 hover:border-purple-400/60 hover:shadow-purple-500/20">
-                                <div className="w-full h-24 bg-[#111827] flex items-center justify-center border-b border-purple-500/20 relative">
-                                   <div className="absolute inset-0 bg-purple-500/5" />
-                                   <div className="w-14 h-14 rounded-full bg-gradient-to-br from-purple-600 to-pink-700 border-2 border-purple-400/50 flex items-center justify-center text-white text-lg font-bold shadow-md relative z-10">
+                              <div className="relative flex flex-col items-center bg-white border border-amber-200 rounded-xl w-48 shadow-sm group transition-all duration-200 hover:border-amber-300">
+                                <div className="w-full h-20 bg-amber-50/60 flex items-center justify-center border-b border-amber-100 relative">
+                                   <div className="w-12 h-12 rounded-full bg-amber-500 border-2 border-amber-200 flex items-center justify-center text-slate-950 text-base font-bold shadow-sm relative z-10">
                                       {getInitials(tl.name)}
                                    </div>
                                 </div>
-                                <div className="p-2.5 text-center flex flex-col items-center bg-[#1a2333] w-full relative z-10">
-                                  <span className="text-[10px] font-bold text-[#F8FAFC] uppercase tracking-wider leading-tight">{tl.name}</span>
-                                  <span className="text-[8px] text-purple-300/80 font-semibold block mt-1 tracking-widest uppercase">{tl.designation}</span>
-                                  <span className="text-[9px] text-slate-400 block mt-1.5 font-medium">
+                                <div className="p-2.5 text-center flex flex-col items-center bg-white w-full relative z-10">
+                                  <span className="text-[10px] font-bold text-slate-900 uppercase tracking-wider leading-tight">{tl.name}</span>
+                                  <span className="text-[8px] text-amber-800 font-semibold block mt-1 tracking-widest uppercase">{tl.designation}</span>
+                                  <span className="text-[9px] text-slate-500 block mt-1.5 font-medium">
                                     Reportees: {tl.members.length}
                                   </span>
                                   {tl.linkId && (
                                     <button
                                       onClick={() => handleDeleteHierarchy(tl.linkId!)}
-                                      className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 text-slate-500 hover:text-red-400 bg-red-500/10 p-1 rounded transition-all z-20"
+                                      className="absolute top-1.5 right-1.5 opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-600 bg-red-50 border border-red-200 p-1 rounded transition-all z-20"
                                       title="Remove Team Leader Link"
                                     >
                                       <Trash2 className="w-3 h-3" />
@@ -862,36 +862,35 @@ export default function AdminDashboard() {
                               </div>
 
                               {tl.members.length > 0 && (
-                                <div className="w-px h-8 bg-purple-500/40" />
+                                <div className="w-px h-8 bg-slate-300" />
                               )}
 
                               {/* Level 3: Team Members List-Style Box */}
                               {tl.members.length > 0 && (
                                 <div className="flex flex-col items-center relative w-full mt-0">
-                                  <div className="w-px h-6 bg-purple-500/40" />
-                                  <div className="w-full max-w-[220px] bg-[#111827] border border-emerald-500/30 shadow-lg shadow-emerald-900/10 overflow-hidden group transition-all hover:border-emerald-500/50">
-                                    <div className="bg-[#1a2333] border-b border-emerald-500/20 p-2.5 flex items-center justify-center gap-2 relative">
-                                      <div className="absolute inset-0 bg-emerald-500/5" />
-                                      <Users className="w-3.5 h-3.5 text-emerald-400 relative z-10" />
-                                      <span className="text-[10px] font-bold text-emerald-100 uppercase tracking-wider relative z-10">Team Members</span>
-                                      <span className="bg-emerald-500/20 text-emerald-400 text-[9px] px-1.5 py-0.5 rounded font-bold relative z-10">{tl.members.length}</span>
+                                  <div className="w-px h-6 bg-slate-300" />
+                                  <div className="w-full max-w-[220px] bg-white border border-emerald-200 rounded-xl shadow-sm overflow-hidden group transition-all hover:border-emerald-300">
+                                    <div className="bg-emerald-50 border-b border-emerald-200 p-2.5 flex items-center justify-center gap-2 relative">
+                                      <Users className="w-3.5 h-3.5 text-emerald-700 relative z-10" />
+                                      <span className="text-[10px] font-bold text-emerald-900 uppercase tracking-wider relative z-10">Team Members</span>
+                                      <span className="bg-emerald-100 text-emerald-800 border border-emerald-200 text-[9px] px-1.5 py-0.5 rounded font-bold relative z-10">{tl.members.length}</span>
                                     </div>
-                                    <div className="flex flex-col divide-y divide-emerald-500/10 max-h-[250px] overflow-y-auto">
+                                    <div className="flex flex-col divide-y divide-slate-100 max-h-[250px] overflow-y-auto">
                                       {tl.members.map((tm) => (
-                                        <div key={tm.id} className="p-2.5 flex items-center justify-between hover:bg-emerald-500/5 transition-colors relative group/item">
+                                        <div key={tm.id} className="p-2.5 flex items-center justify-between hover:bg-slate-50 transition-colors relative group/item">
                                           <div className="flex items-center gap-2.5 min-w-0 pr-4">
-                                            <div className="w-6 h-6 rounded-full bg-gradient-to-br from-emerald-500 to-teal-700 flex items-center justify-center text-white text-[9px] font-bold flex-shrink-0 shadow-sm border border-emerald-400/20">
+                                            <div className="w-6 h-6 rounded-full bg-emerald-100 border border-emerald-200 flex items-center justify-center text-emerald-800 text-[9px] font-bold flex-shrink-0">
                                               {getInitials(tm.name)}
                                             </div>
                                             <div className="flex flex-col min-w-0">
-                                              <span className="text-[10px] font-bold text-gray-200 truncate leading-tight block">{tm.name}</span>
-                                              <span className="text-[8px] text-emerald-400/80 uppercase truncate block mt-0.5 tracking-wide">{tm.designation || 'Member'}</span>
+                                              <span className="text-[10px] font-bold text-slate-900 truncate leading-tight block">{tm.name}</span>
+                                              <span className="text-[8px] text-emerald-700 uppercase truncate block mt-0.5 tracking-wide font-semibold">{tm.designation || 'Member'}</span>
                                             </div>
                                           </div>
                                           {tm.linkId && (
                                             <button
                                               onClick={() => handleDeleteHierarchy(tm.linkId!)}
-                                              className="opacity-0 group-hover/item:opacity-100 text-slate-500 hover:text-red-400 p-1 rounded transition-all absolute right-2 bg-red-500/10"
+                                              className="opacity-0 group-hover/item:opacity-100 text-slate-400 hover:text-red-600 p-1 rounded transition-all absolute right-2 bg-red-50 border border-red-200"
                                               title="Remove Member Link"
                                             >
                                               <Trash2 className="w-3 h-3" />
@@ -911,7 +910,7 @@ export default function AdminDashboard() {
                   </div>
                 ))}
                 {hierarchy.length === 0 && (
-                  <p className="py-8 text-center text-gray-500 text-xs italic">No organizational mappings defined yet.</p>
+                  <p className="py-8 text-center text-slate-500 text-xs italic">No organizational mappings defined yet.</p>
                 )}
               </div>
             )}
@@ -919,8 +918,8 @@ export default function AdminDashboard() {
 
           {/* Add Hierarchy mapping Modal */}
           {showConfigModal && (
-            <div className="fixed inset-0 bg-[#07090e]/80 backdrop-blur-sm z-[100] md:pl-[280px] flex items-center justify-center p-4">
-              <div className="bg-[#11182b] border border-white/10 shadow-2xl p-5 rounded-xl flex flex-col gap-3 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
+            <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] md:pl-[280px] flex items-center justify-center p-4">
+              <div className="bg-white border border-slate-200 shadow-2xl p-6 rounded-2xl flex flex-col gap-4 max-w-md w-full relative max-h-[90vh] overflow-y-auto">
                 {/* Close Button */}
                 <button
                   onClick={() => {
@@ -928,31 +927,31 @@ export default function AdminDashboard() {
                     setHierarchyError('');
                     setHierarchySuccess('');
                   }}
-                  className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+                  className="absolute top-4 right-4 text-slate-400 hover:text-slate-700 transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
 
-                <h2 className="text-base font-bold font-heading text-white flex items-center gap-2">
-                  <Plus className="w-5 h-5 text-blue-500" />
+                <h2 className="text-base font-bold font-heading text-slate-900 flex items-center gap-2 border-b border-slate-100 pb-3">
+                  <Plus className="w-5 h-5 text-amber-600" />
                   Configure Link
                 </h2>
 
                 {hierarchyError && (
-                  <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
+                  <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
                     <AlertCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{hierarchyError}</span>
                   </div>
                 )}
                 {hierarchySuccess && (
-                  <div className="bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
+                  <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
                     <CheckCircle className="w-4 h-4 flex-shrink-0" />
                     <span>{hierarchySuccess}</span>
                   </div>
                 )}
 
                 <form onSubmit={handleCreateHierarchy} className="flex flex-col gap-3.5 text-xs">
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>MANAGER</label>
                     <select
                       value={newHierarchyForm.manager_id}
@@ -966,7 +965,7 @@ export default function AdminDashboard() {
                     </select>
                   </div>
 
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>TEAM LEADER</label>
                     <select
                       value={newHierarchyForm.team_leader_id}
@@ -980,7 +979,7 @@ export default function AdminDashboard() {
                     </select>
                   </div>
 
-                  <div className="form-group">
+                  <div className="form-group mb-0">
                     <label>TEAM MEMBER (OPTIONAL)</label>
                     <select
                       value={newHierarchyForm.team_member_id}
@@ -993,14 +992,14 @@ export default function AdminDashboard() {
                           <option key={u.id} value={u.id}>{u.name} ({u.designation || 'Member'})</option>
                         ))}
                     </select>
-                    <p className="text-[10px] text-gray-500 leading-tight mt-1.5">
+                    <p className="text-[10px] text-slate-500 leading-tight mt-1.5">
                       Select a team member to link them under the Team Leader. Leave blank to register the Team Leader under the Manager only.
                     </p>
                   </div>
 
                   <button
                     type="submit"
-                    className="btn-primary w-full mt-2 font-semibold"
+                    className="btn-primary w-full mt-2 font-bold text-xs"
                     disabled={creatingHierarchy}
                   >
                     {creatingHierarchy ? (
@@ -1020,15 +1019,15 @@ export default function AdminDashboard() {
       )}
 
       {currentTab === 'logs' && (
-        <div className="glass p-6 rounded-xl flex flex-col gap-4">
-          <div className="flex items-center justify-between border-b border-white/5 pb-3">
-            <h2 className="text-lg font-bold font-heading text-white flex items-center gap-2">
-              <Database className="w-5 h-5 text-blue-500" />
+        <div className="bg-white border border-slate-200 shadow-sm p-6 rounded-2xl flex flex-col gap-4">
+          <div className="flex items-center justify-between border-b border-slate-200 pb-3">
+            <h2 className="text-lg font-bold font-heading text-slate-900 flex items-center gap-2">
+              <Database className="w-5 h-5 text-amber-600" />
               Platform Activity Log
             </h2>
             <button
               onClick={() => reloadLogs()}
-              className="btn-secondary-sm text-xs font-semibold flex items-center gap-1.5"
+              className="bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 rounded-lg px-3 py-1.5 text-xs font-semibold flex items-center gap-1.5 shadow-xs transition"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Refresh Logs
@@ -1036,40 +1035,40 @@ export default function AdminDashboard() {
           </div>
 
           {loadingLogs ? (
-            <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-blue-500 animate-spin" /></div>
+            <div className="flex py-12 justify-center"><Loader2 className="w-8 h-8 text-amber-500 animate-spin" /></div>
           ) : (
-            <div className="overflow-x-auto max-h-[500px] scroll-container">
+            <div className="overflow-x-auto max-h-[500px] scroll-container rounded-xl border border-slate-200">
               <table className="w-full border-collapse text-left text-xs">
                 <thead>
-                  <tr className="border-b border-white/5 text-gray-400 font-semibold sticky top-0 bg-[#0d111c] z-10">
+                  <tr className="border-b border-slate-200 text-slate-700 font-semibold sticky top-0 bg-slate-50 z-10">
                     <th className="py-3 px-4">TIMESTAMP</th>
                     <th className="py-3 px-4">ACTOR</th>
                     <th className="py-3 px-4">ACTION</th>
                     <th className="py-3 px-4">AUDIT DETAILS</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/5 text-gray-300">
+                <tbody className="divide-y divide-slate-100 text-slate-700">
                   {logs.map(l => (
-                    <tr key={l.id} className="hover:bg-white/5 transition align-top">
-                      <td className="py-3 px-4 text-gray-500 font-mono text-[10px] whitespace-nowrap">
+                    <tr key={l.id} className="hover:bg-slate-50/80 transition align-top">
+                      <td className="py-3 px-4 text-slate-500 font-mono text-[10px] whitespace-nowrap">
                         {new Date(l.created_at).toLocaleString()}
                       </td>
-                      <td className="py-3 px-4 font-semibold text-white whitespace-nowrap">
+                      <td className="py-3 px-4 font-bold text-slate-900 whitespace-nowrap">
                         {getUserName(l.user_id)}
                       </td>
                       <td className="py-3 px-4 whitespace-nowrap">
-                        <span className="px-2 py-0.5 rounded text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20 uppercase">
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 text-amber-800 border border-amber-200 uppercase">
                           {l.action}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-gray-400 leading-normal max-w-sm overflow-hidden text-ellipsis">
+                      <td className="py-3 px-4 text-slate-600 leading-normal max-w-sm overflow-hidden text-ellipsis">
                         {typeof l.details === 'object' ? JSON.stringify(l.details) : l.details}
                       </td>
                     </tr>
                   ))}
                   {logs.length === 0 && (
                     <tr>
-                      <td colSpan={4} className="py-8 text-center text-gray-500">No activity logs recorded.</td>
+                      <td colSpan={4} className="py-8 text-center text-slate-500">No activity logs recorded.</td>
                     </tr>
                   )}
                 </tbody>
@@ -1080,51 +1079,51 @@ export default function AdminDashboard() {
       )}
       {/* ── DELETE CONFIRMATION MODAL ── */}
       {mounted && deleteConfirmUser && createPortal(
-        <div className="fixed inset-0 bg-[#07090e]/80 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn md:pl-[280px]">
-          <div className="bg-[#11182b] border border-red-500/20 shadow-2xl w-full max-w-sm p-6 rounded-xl flex flex-col gap-5">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[300] flex items-center justify-center p-4 animate-fadeIn md:pl-[280px]">
+          <div className="bg-white border border-slate-200 shadow-2xl w-full max-w-sm p-6 rounded-2xl flex flex-col gap-5">
             
             {/* Icon + Title */}
             <div className="flex flex-col items-center text-center gap-3">
-              <div className="w-14 h-14 rounded-full bg-red-500/10 border border-red-500/20 flex items-center justify-center">
-                <Trash2 className="w-6 h-6 text-red-400" />
+              <div className="w-14 h-14 rounded-full bg-red-50 border border-red-200 flex items-center justify-center">
+                <Trash2 className="w-6 h-6 text-red-600" />
               </div>
               <div>
-                <h3 className="text-lg font-bold text-white font-heading">Delete User Account</h3>
-                <p className="text-xs text-gray-400 mt-1">This action is permanent and cannot be undone.</p>
+                <h3 className="text-lg font-bold text-slate-900 font-heading">Delete User Account</h3>
+                <p className="text-xs text-slate-500 mt-1">This action is permanent and cannot be undone.</p>
               </div>
             </div>
 
             {/* User Details */}
-            <div className="bg-white/5 border border-white/5 rounded-xl p-4 flex flex-col gap-2 text-xs">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col gap-2 text-xs">
               <div className="flex justify-between">
-                <span className="text-gray-400">Name</span>
-                <span className="text-white font-semibold">{deleteConfirmUser.name}</span>
+                <span className="text-slate-500">Name</span>
+                <span className="text-slate-900 font-semibold">{deleteConfirmUser.name}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Email</span>
-                <span className="text-gray-300">{deleteConfirmUser.email}</span>
+                <span className="text-slate-500">Email</span>
+                <span className="text-slate-700">{deleteConfirmUser.email}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-gray-400">Role</span>
-                <span className="text-white font-semibold capitalize">{deleteConfirmUser.role.replace('_', ' ')}</span>
+                <span className="text-slate-500">Role</span>
+                <span className="text-slate-900 font-semibold capitalize">{deleteConfirmUser.role.replace('_', ' ')}</span>
               </div>
               {deleteConfirmUser.designation && (
                 <div className="flex justify-between">
-                  <span className="text-gray-400">Designation</span>
-                  <span className="text-gray-300">{deleteConfirmUser.designation}</span>
+                  <span className="text-slate-500">Designation</span>
+                  <span className="text-slate-700">{deleteConfirmUser.designation}</span>
                 </div>
               )}
             </div>
 
             {/* Warning */}
-            <div className="bg-red-500/10 border border-red-500/20 rounded-lg px-3 py-2.5 text-xs text-red-400 flex items-start gap-2">
+            <div className="bg-red-50 border border-red-200 rounded-lg px-3 py-2.5 text-xs text-red-700 flex items-start gap-2">
               <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 mt-0.5" />
               <span>Deleting this user will remove their login access, profile, and all hierarchy mappings associated with them.</span>
             </div>
 
             {/* Error */}
             {deleteError && (
-              <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3 py-2 rounded-lg">
+              <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-3 py-2 rounded-lg">
                 {deleteError}
               </div>
             )}
@@ -1134,7 +1133,7 @@ export default function AdminDashboard() {
               <button
                 onClick={handleDeleteUser}
                 disabled={deleting}
-                className="flex-1 flex items-center justify-center gap-2 bg-red-500 hover:bg-red-600 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition disabled:opacity-50"
+                className="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition disabled:opacity-50"
               >
                 {deleting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 {deleting ? 'Deleting...' : 'Yes, Delete'}
@@ -1155,42 +1154,42 @@ export default function AdminDashboard() {
 
       {/* Reset Password Modal */}
       {mounted && resetPasswordUser && createPortal(
-        <div className="fixed inset-0 bg-[#07090e]/80 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
-          <div className="bg-[#11182b] border border-white/10 shadow-2xl rounded-xl w-full max-w-sm p-5 flex flex-col gap-4 animate-fadeIn">
+        <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[200] flex items-center justify-center p-4">
+          <div className="bg-white border border-slate-200 shadow-2xl rounded-2xl w-full max-w-sm p-6 flex flex-col gap-4 animate-fadeIn">
             
-            <div className="flex items-center gap-3 border-b border-white/10 pb-3">
-              <div className="w-8 h-8 rounded-full bg-blue-500/10 flex items-center justify-center text-blue-400">
+            <div className="flex items-center gap-3 border-b border-slate-100 pb-3">
+              <div className="w-8 h-8 rounded-full bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
                 <Key className="w-4 h-4" />
               </div>
-              <h2 className="text-sm font-bold text-white tracking-wide">Reset Password</h2>
+              <h2 className="text-sm font-bold text-slate-900 tracking-wide">Reset Password</h2>
             </div>
 
-            <div className="text-xs text-gray-400">
-              Set a new password for <span className="font-semibold text-white">{resetPasswordUser.name}</span>.
+            <div className="text-xs text-slate-600">
+              Set a new password for <span className="font-semibold text-slate-900">{resetPasswordUser.name}</span>.
             </div>
 
             <form onSubmit={handleResetPassword} className="flex flex-col gap-4">
               <div className="flex flex-col gap-1.5">
-                <label className="text-[10px] text-gray-500 font-bold uppercase tracking-wider">New Password</label>
+                <label className="text-[10px] text-slate-600 font-bold uppercase tracking-wider">New Password</label>
                 <input 
                   type="text" 
                   required
                   minLength={6}
                   value={newPassword}
                   onChange={(e) => setNewPassword(e.target.value)}
-                  className="bg-white/5 border border-white/10 text-white text-xs rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5 outline-none transition-shadow"
+                  className="bg-slate-50 border border-slate-300 text-slate-900 text-xs rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent block w-full p-2.5 outline-none transition-shadow"
                   placeholder="Enter new password"
                 />
               </div>
 
               {resetPasswordError && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3 py-2 rounded-lg">
+                <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-3 py-2 rounded-lg">
                   {resetPasswordError}
                 </div>
               )}
 
               {resetPasswordSuccess && (
-                <div className="bg-green-500/10 border border-green-500/20 text-green-400 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
+                <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs px-3 py-2 rounded-lg flex items-center gap-2">
                   <CheckCircle className="w-3.5 h-3.5" />
                   {resetPasswordSuccess}
                 </div>
@@ -1200,7 +1199,7 @@ export default function AdminDashboard() {
                 <button
                   type="submit"
                   disabled={resettingPassword}
-                  className="flex-1 flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs py-2.5 px-4 rounded-lg transition disabled:opacity-50"
+                  className="flex-1 flex items-center justify-center gap-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs py-2.5 px-4 rounded-lg shadow-sm transition disabled:opacity-50"
                 >
                   {resettingPassword ? <Loader2 className="w-4 h-4 animate-spin" /> : <Key className="w-4 h-4" />}
                   {resettingPassword ? 'Saving...' : 'Reset Password'}

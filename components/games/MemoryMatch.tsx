@@ -69,9 +69,9 @@ const MemoryMatch = React.memo(({ onComplete }: { onComplete: (score: number, ti
   };
 
   return (
-    <div className="flex flex-col items-center gap-4 max-w-sm mx-auto p-6 backdrop-blur-md bg-slate-900/50 rounded-xl border border-white/10">
-      <h3 className="text-xl font-bold text-white font-heading tracking-widest">MEMORY MATCH</h3>
-      <div className="flex justify-between w-full text-xs text-cyan-400 font-mono px-2">
+    <div className="flex flex-col items-center gap-4 max-w-sm mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <h3 className="text-xl font-bold text-slate-900 font-heading tracking-widest">MEMORY MATCH</h3>
+      <div className="flex justify-between w-full text-xs text-amber-700 font-bold font-mono px-2">
         <span>MOVES: {moves}</span>
         <span>TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
         <span>MATCHES: {matches}/{EMOJIS.length}</span>
@@ -83,7 +83,7 @@ const MemoryMatch = React.memo(({ onComplete }: { onComplete: (score: number, ti
             key={card.id} 
             onClick={() => handleFlip(card.id)}
             className={`aspect-square flex items-center justify-center text-3xl rounded-xl cursor-pointer transition-all duration-300 transform preserve-3d ${
-              card.isFlipped || card.isMatched ? 'rotate-y-180 bg-blue-500/20 border border-blue-400/50' : 'bg-slate-800 border border-white/5 hover:border-cyan-500/50 hover:bg-slate-700'
+              card.isFlipped || card.isMatched ? 'rotate-y-180 bg-amber-50 border-2 border-amber-300' : 'bg-slate-100 border border-slate-200 hover:border-amber-400 hover:bg-amber-50/50'
             }`}
           >
             <span className={card.isFlipped || card.isMatched ? 'opacity-100' : 'opacity-0'}>
@@ -94,9 +94,9 @@ const MemoryMatch = React.memo(({ onComplete }: { onComplete: (score: number, ti
       </div>
 
       {status === 'won' && (
-        <div className="mt-2 text-center animate-fade-in text-emerald-400 font-bold flex flex-col items-center">
+        <div className="mt-2 text-center animate-fade-in text-emerald-700 font-bold flex flex-col items-center">
           <span>Awesome Memory!</span>
-          <span className="text-sm mt-1 text-emerald-200 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+          <span className="text-sm mt-1 text-emerald-600 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
         </div>
       )}
     </div>

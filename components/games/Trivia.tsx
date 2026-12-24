@@ -29,18 +29,18 @@ export default function TriviaGame({ onComplete }: { onComplete: (score: number,
   };
 
   return (
-    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 backdrop-blur-md bg-slate-900/50 rounded-xl border border-white/10">
-      <h3 className="text-xl font-bold text-white font-heading tracking-widest text-center">DAILY TRIVIA</h3>
-      <p className="text-[#F8FAFC] text-center font-medium leading-relaxed">
+    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
+      <h3 className="text-xl font-bold text-slate-900 font-heading tracking-widest text-center">DAILY TRIVIA</h3>
+      <p className="text-slate-800 text-center font-medium leading-relaxed">
         {question.q}
       </p>
       <div className="flex flex-col gap-3 w-full">
         {question.opts.map((opt, idx) => {
-          let btnClass = 'bg-[#1A2333] border border-white/5 hover:border-blue-500/50 text-[#CBD5E1]';
+          let btnClass = 'bg-slate-50 border border-slate-200 hover:border-amber-400 hover:bg-amber-50/60 text-slate-800';
           if (status === 'answered') {
-            if (idx === question.a) btnClass = 'bg-emerald-500/20 border-emerald-500 text-emerald-400';
-            else if (idx === selected) btnClass = 'bg-red-500/20 border-red-500 text-red-400';
-            else btnClass = 'bg-[#1A2333] border-white/5 opacity-50 text-slate-500';
+            if (idx === question.a) btnClass = 'bg-emerald-50 border border-emerald-300 text-emerald-800';
+            else if (idx === selected) btnClass = 'bg-red-50 border border-red-300 text-red-700';
+            else btnClass = 'bg-slate-50 border border-slate-200 opacity-50 text-slate-400';
           }
 
           return (
@@ -48,7 +48,7 @@ export default function TriviaGame({ onComplete }: { onComplete: (score: number,
               key={idx}
               onClick={() => handleSelect(idx)}
               disabled={status !== 'playing'}
-              className={`p-4 rounded-xl text-sm font-semibold transition-all duration-300 ${btnClass} text-left`}
+              className={`p-4 rounded-xl text-sm font-semibold transition-all duration-200 ${btnClass} text-left`}
             >
               {opt}
             </button>
@@ -56,7 +56,7 @@ export default function TriviaGame({ onComplete }: { onComplete: (score: number,
         })}
       </div>
       {status === 'answered' && (
-        <p className={`font-bold ${selected === question.a ? 'text-emerald-400' : 'text-red-400'}`}>
+        <p className={`font-bold ${selected === question.a ? 'text-emerald-700' : 'text-red-700'}`}>
           {selected === question.a ? '+100 Points!' : 'Incorrect!'}
         </p>
       )}

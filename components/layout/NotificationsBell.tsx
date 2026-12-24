@@ -129,13 +129,15 @@ export default function NotificationsBell() {
       {/* Bell Trigger */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className={`btn-icon rounded-full flex items-center justify-center relative w-10 h-10 border border-white/5 bg-white/5 text-gray-400 hover:text-white transition ${
-          unreadCount > 0 ? 'text-amber-400 hover:text-amber-300' : ''
+        className={`btn-icon rounded-full flex items-center justify-center relative w-10 h-10 border transition ${
+          unreadCount > 0
+            ? 'bg-amber-50 border-amber-200 text-amber-800 hover:bg-amber-500 hover:text-slate-950'
+            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
         }`}
       >
         <Bell className={`w-5 h-5 ${unreadCount > 0 ? 'animate-bounce' : ''}`} />
         {unreadCount > 0 && (
-          <span className="absolute -top-1 -right-1 bg-red-500 text-white font-extrabold text-[9px] rounded-full w-5 h-5 flex items-center justify-center border-2 border-[#07090e]">
+          <span className="absolute -top-1 -right-1 bg-red-500 text-white font-extrabold text-[9px] rounded-full w-5 h-5 flex items-center justify-center border-2 border-white">
             {unreadCount}
           </span>
         )}
@@ -143,17 +145,17 @@ export default function NotificationsBell() {
 
       {/* Notifications Dropdown Drawer */}
       {isOpen && (
-        <div className="absolute right-0 top-12 w-80 glass rounded-xl overflow-hidden shadow-2xl z-50 border border-white/5 animated-fade flex flex-col max-h-[480px]">
+        <div className="absolute right-0 top-12 w-80 bg-white rounded-xl overflow-hidden shadow-2xl z-50 border border-slate-200 animated-fade flex flex-col max-h-[480px]">
           {/* Header */}
-          <div className="px-4 py-3 bg-white/5 border-bottom border-white/5 flex items-center justify-between">
+          <div className="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
             <div>
-              <h3 className="font-semibold text-sm text-white font-heading">Notifications</h3>
-              <span className="text-[10px] text-gray-400">{unreadCount} unread messages</span>
+              <h3 className="font-semibold text-sm text-slate-900 font-heading">Notifications</h3>
+              <span className="text-[10px] text-slate-500">{unreadCount} unread messages</span>
             </div>
             {unreadCount > 0 && (
               <button
                 onClick={handleMarkAllAsRead}
-                className="text-[10px] font-bold text-blue-400 hover:text-blue-300 flex items-center gap-1"
+                className="text-[10px] font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1"
               >
                 <Check className="w-3 h-3" /> Mark all read
               </button>
@@ -164,30 +166,30 @@ export default function NotificationsBell() {
           <div className="overflow-y-auto scroll-container flex-1">
             {notifications.length === 0 ? (
               <div className="py-8 px-4 flex flex-col items-center justify-center gap-2 text-center">
-                <MailOpen className="w-8 h-8 text-gray-400" />
-                <p className="text-xs text-gray-400">All caught up! No notifications yet.</p>
+                <MailOpen className="w-8 h-8 text-slate-400" />
+                <p className="text-xs text-slate-500">All caught up! No notifications yet.</p>
               </div>
             ) : (
-              <div className="divide-y divide-white/5">
+              <div className="divide-y divide-slate-100">
                 {notifications.map((notif) => (
                   <div
                     key={notif.id}
                     onClick={() => handleNotificationClick(notif)}
-                    className={`p-4 cursor-pointer hover:bg-white/5 transition flex items-start gap-3 text-left ${
-                      !notif.is_read ? 'bg-blue-600/5' : ''
+                    className={`p-4 cursor-pointer hover:bg-slate-50 transition flex items-start gap-3 text-left ${
+                      !notif.is_read ? 'bg-amber-50/50' : ''
                     }`}
                   >
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
-                        <span className={`font-semibold text-xs truncate ${!notif.is_read ? 'text-white' : 'text-gray-300'}`}>
+                        <span className={`font-semibold text-xs truncate ${!notif.is_read ? 'text-slate-900' : 'text-slate-700'}`}>
                           {notif.title}
                         </span>
-                        <span className="text-[9px] text-gray-500 flex items-center gap-1 whitespace-nowrap">
+                        <span className="text-[9px] text-slate-400 flex items-center gap-1 whitespace-nowrap">
                           <Clock className="w-2.5 h-2.5" />
                           {formatDateLabel(notif.created_at)}
                         </span>
                       </div>
-                      <p className="text-xs text-gray-400 mt-1 line-clamp-2 leading-relaxed">
+                      <p className="text-xs text-slate-600 mt-1 line-clamp-2 leading-relaxed">
                         {notif.message}
                       </p>
                     </div>

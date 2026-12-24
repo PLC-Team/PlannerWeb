@@ -185,19 +185,19 @@ const Patches = React.memo(({ onComplete }: { onComplete: (score: number, timeSe
 
   return (
     <div className="flex flex-col items-center justify-center p-4 min-h-[500px]">
-      <div className="bg-slate-900/50 backdrop-blur-md rounded-2xl border border-white/10 p-8 shadow-xl max-w-lg w-full">
+      <div className="bg-white rounded-2xl border border-slate-200 p-8 shadow-sm max-w-lg w-full">
         <div className="flex justify-between items-center mb-6">
-          <h2 className="text-2xl font-black text-white tracking-widest font-heading">PATCHES</h2>
+          <h2 className="text-2xl font-black text-slate-900 tracking-widest font-heading">PATCHES</h2>
           <div className="flex items-center gap-4">
-            <span className="text-xs text-cyan-400 font-mono">TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
-            <button onClick={() => setShapes([])} className="text-slate-400 hover:text-white transition-colors">
+            <span className="text-xs text-amber-700 font-bold font-mono">TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+            <button onClick={() => setShapes([])} className="text-slate-500 hover:text-slate-900 p-1 rounded-lg hover:bg-slate-100 transition-colors">
               <RefreshCcw className="w-5 h-5" />
             </button>
           </div>
         </div>
 
-        <div className="mb-6 p-4 bg-slate-800/50 rounded-lg text-sm text-slate-300 flex gap-3 border border-slate-700/50">
-          <Info className="w-5 h-5 text-purple-400 shrink-0" />
+        <div className="mb-6 p-4 bg-slate-50 rounded-xl text-sm text-slate-700 flex gap-3 border border-slate-200">
+          <Info className="w-5 h-5 text-amber-600 shrink-0" />
           <p>
             Drag to draw rectangles or squares. Fill the grid so that each shape contains exactly one number, and the area of the shape equals that number. Click a shape to remove it.
           </p>
@@ -256,16 +256,16 @@ const Patches = React.memo(({ onComplete }: { onComplete: (score: number, timeSe
 
           {/* Current Drag Preview */}
           <div
-            className="absolute bg-purple-500/30 border-2 border-purple-500/80 rounded-md pointer-events-none"
+            className="absolute bg-amber-500/30 border-2 border-amber-500/80 rounded-md pointer-events-none"
             style={getDragStyle()}
           />
         </div>
 
         {/* Win Message */}
         {isWon && (
-          <div className="mt-6 text-center animate-fade-in text-emerald-400 font-bold flex flex-col items-center">
+          <div className="mt-6 text-center animate-fade-in text-emerald-700 font-bold flex flex-col items-center">
             <span>Perfect Match!</span>
-            <span className="text-sm mt-1 text-emerald-200 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+            <span className="text-sm mt-1 text-emerald-600 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
           </div>
         )}
       </div>

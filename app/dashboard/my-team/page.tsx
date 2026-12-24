@@ -208,21 +208,19 @@ export default function MyTeamPage() {
 
   return (
     <div className="flex flex-col gap-8 animated-fade relative">
-      <div className="absolute top-[-100px] right-[-100px] w-[350px] h-[350px] rounded-full bg-blue-500/5 blur-[120px] pointer-events-none z-0" />
-      
-      <div className="flex justify-between items-start border-b border-white/5 pb-5 z-10 relative">
+      <div className="flex justify-between items-start border-b border-slate-200 pb-5 z-10 relative">
         <div>
-          <h1 className="text-2xl font-extrabold tracking-tight text-[#F8FAFC] font-heading flex items-center gap-3">
-            <Users className="w-7 h-7 text-blue-500" />
+          <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-heading flex items-center gap-3">
+            <Users className="w-7 h-7 text-amber-600" />
             My Team Management
           </h1>
-          <p className="text-xs text-[#64748B] mt-1">
+          <p className="text-xs text-slate-500 mt-1">
             Manage your permanent team members and temporary transfers.
           </p>
         </div>
         <button
           onClick={() => setIsTransferModalOpen(true)}
-          className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors shadow-lg shadow-blue-500/20"
+          className="bg-amber-500 hover:bg-amber-400 text-slate-950 px-4 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center gap-2 transition-colors shadow-sm"
         >
           <ArrowRightLeft className="w-4 h-4" />
           Transfer Member Out
@@ -233,23 +231,23 @@ export default function MyTeamPage() {
         
         {/* Left Column: Permanent Members */}
         <div className="flex flex-col gap-4">
-          <h2 className="text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
-            <CheckCircle className="w-4 h-4 text-emerald-500" />
+          <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+            <CheckCircle className="w-4 h-4 text-emerald-600" />
             Permanent Team Members ({permanentMembers.length})
           </h2>
           
           <div className="flex flex-col gap-3">
             {permanentMembers.length === 0 ? (
-              <div className="glass p-6 rounded-xl text-center text-sm text-gray-500">No permanent team members assigned.</div>
+              <div className="bg-slate-50 border border-slate-200 p-6 rounded-xl text-center text-sm text-slate-500">No permanent team members assigned.</div>
             ) : (
               permanentMembers.map(perm => (
-                <div key={perm.team_member_id} className={`glass p-4 rounded-xl flex justify-between items-center border-l-4 ${perm.isTransferredOut ? 'border-l-orange-500 opacity-70' : 'border-l-blue-500'}`}>
+                <div key={perm.team_member_id} className={`bg-white border border-slate-200 shadow-sm p-4 rounded-xl flex justify-between items-center border-l-4 ${perm.isTransferredOut ? 'border-l-amber-500 opacity-80' : 'border-l-emerald-500'}`}>
                   <div>
-                    <h3 className="text-sm font-bold text-white">{perm.member?.name || 'Unknown'}</h3>
+                    <h3 className="text-sm font-bold text-slate-900">{perm.member?.name || 'Unknown'}</h3>
                     <div className="flex items-center gap-3 mt-1">
-                      <span className="text-[10px] text-gray-400 font-mono">{perm.member?.employee_id || 'No ID'}</span>
+                      <span className="text-[11px] text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded border border-slate-200 font-mono">{perm.member?.employee_id || 'No ID'}</span>
                       {perm.isTransferredOut && (
-                        <span className="text-[10px] font-bold text-orange-400 bg-orange-500/10 px-2 py-0.5 rounded flex items-center gap-1">
+                        <span className="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded flex items-center gap-1">
                           <UserMinus className="w-3 h-3" /> Transferred to {perm.transferDetails?.dest?.name}
                         </span>
                       )}
@@ -258,7 +256,7 @@ export default function MyTeamPage() {
                   <div>
                     {/* Status Badge */}
                     {!perm.isTransferredOut && (
-                      <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">
                         Active
                       </span>
                     )}
@@ -274,31 +272,31 @@ export default function MyTeamPage() {
           
           {/* Transferred In */}
           <div className="flex flex-col gap-4">
-            <h2 className="text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-purple-400" />
+            <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+              <UserPlus className="w-4 h-4 text-purple-600" />
               Transferred In (Temporary) ({transferredIn.length})
             </h2>
             <div className="flex flex-col gap-3">
               {transferredIn.length === 0 ? (
-                <div className="glass p-6 rounded-xl text-center text-sm text-gray-500">No temporary members currently transferred to you.</div>
+                <div className="bg-slate-50 border border-slate-200 p-6 rounded-xl text-center text-sm text-slate-500">No temporary members currently transferred to you.</div>
               ) : (
                 transferredIn.map(tIn => (
-                  <div key={tIn.id} className="glass p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-purple-500 relative overflow-hidden group">
-                    <div className="absolute top-0 right-0 p-2 opacity-10"><UserPlus className="w-16 h-16" /></div>
+                  <div key={tIn.id} className="bg-white border border-slate-200 shadow-sm p-4 rounded-xl flex flex-col gap-3 border-l-4 border-l-amber-500 relative overflow-hidden group">
+                    <div className="absolute top-0 right-0 p-2 opacity-5 text-slate-400"><UserPlus className="w-16 h-16" /></div>
                     <div className="flex justify-between items-start relative z-10">
                       <div>
-                        <h3 className="text-sm font-bold text-purple-300">{tIn.member?.name || 'Unknown'}</h3>
-                        <p className="text-[10px] text-gray-400 mt-1">
-                          From: <strong className="text-gray-300">{tIn.original?.name}</strong> • Date: {new Date(tIn.transfer_date).toLocaleDateString('en-GB').replace(/\//g, ':')}
+                        <h3 className="text-sm font-bold text-slate-900">{tIn.member?.name || 'Unknown'}</h3>
+                        <p className="text-[11px] text-slate-500 mt-1">
+                          From: <strong className="text-slate-800">{tIn.original?.name}</strong> • Date: {new Date(tIn.transfer_date).toLocaleDateString('en-GB').replace(/\//g, ':')}
                         </p>
                         {tIn.remarks && (
-                          <p className="text-[11px] text-gray-300 mt-2 bg-white/5 p-2 rounded italic">"{tIn.remarks}"</p>
+                          <p className="text-[11px] text-slate-700 mt-2 bg-slate-50 border border-slate-200 p-2 rounded-lg italic">&ldquo;{tIn.remarks}&rdquo;</p>
                         )}
                       </div>
                       <button
                         onClick={() => handleReturnMember(tIn)}
                         disabled={actionLoading}
-                        className="bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/30 px-3 py-1.5 rounded text-xs font-bold transition flex items-center gap-1"
+                        className="bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 px-3 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1"
                         title="Return to original Team Leader"
                       >
                         <ArrowLeftRight className="w-3 h-3" />
@@ -316,14 +314,14 @@ export default function MyTeamPage() {
 
       {/* Transfer History */}
       <div className="flex flex-col gap-4 mt-4 z-10 relative">
-        <h2 className="text-sm font-bold text-white uppercase tracking-widest flex items-center gap-2">
-          <Clock className="w-4 h-4 text-blue-400" />
+        <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
+          <Clock className="w-4 h-4 text-amber-600" />
           Transfer History
         </h2>
-        <div className="glass rounded-xl overflow-hidden">
+        <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm text-gray-300">
-              <thead className="text-[10px] uppercase text-gray-500 bg-white/5 border-b border-white/5">
+            <table className="w-full text-left text-xs text-slate-700">
+              <thead className="text-[10px] uppercase text-slate-700 bg-slate-50 border-b border-slate-200 font-semibold">
                 <tr>
                   <th className="px-4 py-3">Employee</th>
                   <th className="px-4 py-3">From TL</th>
@@ -333,24 +331,24 @@ export default function MyTeamPage() {
                   <th className="px-4 py-3">Status</th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody className="divide-y divide-slate-100">
                 {transferHistory.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-6 text-center text-gray-500">No transfer history found.</td>
+                    <td colSpan={6} className="px-4 py-8 text-center text-slate-500">No transfer history found.</td>
                   </tr>
                 ) : (
                   transferHistory.map(hist => (
-                    <tr key={hist.id} className="border-b border-white/5 hover:bg-white/5">
-                      <td className="px-4 py-3 font-semibold text-white">{hist.member?.name}</td>
-                      <td className="px-4 py-3">{hist.original?.name}</td>
-                      <td className="px-4 py-3">{hist.dest?.name}</td>
-                      <td className="px-4 py-3">{new Date(hist.transfer_date).toLocaleDateString('en-GB').replace(/\//g, ':')}</td>
-                      <td className="px-4 py-3">{hist.return_date ? new Date(hist.return_date).toLocaleDateString('en-GB').replace(/\//g, ':') : '-'}</td>
+                    <tr key={hist.id} className="hover:bg-slate-50/80 transition">
+                      <td className="px-4 py-3 font-semibold text-slate-900">{hist.member?.name}</td>
+                      <td className="px-4 py-3 text-slate-700">{hist.original?.name}</td>
+                      <td className="px-4 py-3 text-slate-700">{hist.dest?.name}</td>
+                      <td className="px-4 py-3 text-slate-600">{new Date(hist.transfer_date).toLocaleDateString('en-GB').replace(/\//g, ':')}</td>
+                      <td className="px-4 py-3 text-slate-600">{hist.return_date ? new Date(hist.return_date).toLocaleDateString('en-GB').replace(/\//g, ':') : '-'}</td>
                       <td className="px-4 py-3">
                         {hist.status === 'active' ? (
-                          <span className="text-[10px] font-bold text-orange-400 bg-orange-500/10 px-2 py-1 rounded">Active</span>
+                          <span className="text-[10px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2.5 py-0.5 rounded-full">Active</span>
                         ) : (
-                          <span className="text-[10px] font-bold text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded">Returned</span>
+                          <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full">Returned</span>
                         )}
                       </td>
                     </tr>
@@ -365,25 +363,25 @@ export default function MyTeamPage() {
       {/* Transfer Modal */}
       {isTransferModalOpen && (
         <div className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
-          <div className="bg-[#0f172a] border border-white/10 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-            <div className="p-5 border-b border-white/5 flex justify-between items-center bg-white/5">
-              <h2 className="text-lg font-bold text-white font-heading">Transfer Team Member</h2>
-              <button onClick={() => setIsTransferModalOpen(false)} className="text-gray-400 hover:text-white">&times;</button>
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
+            <div className="p-5 border-b border-slate-200 flex justify-between items-center bg-slate-50">
+              <h2 className="text-base font-bold text-slate-900 font-heading">Transfer Team Member</h2>
+              <button onClick={() => setIsTransferModalOpen(false)} className="text-slate-400 hover:text-slate-700 text-lg leading-none">&times;</button>
             </div>
             <form onSubmit={handleTransferOut} className="p-5 flex flex-col gap-4">
               
-              <div className="bg-blue-500/10 border border-blue-500/20 p-3 rounded-lg flex gap-3 text-sm text-blue-200">
-                <AlertTriangle className="w-5 h-5 flex-shrink-0 text-blue-400" />
+              <div className="bg-amber-50 border border-amber-200 p-3 rounded-lg flex gap-3 text-xs text-amber-900">
+                <AlertTriangle className="w-5 h-5 flex-shrink-0 text-amber-600" />
                 <p>Transferring a member gives the destination TL temporary assignment rights. You will retain primary ownership.</p>
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Select Member</label>
+                <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Select Member</label>
                 <select 
                   required
                   value={selectedMember}
                   onChange={e => setSelectedMember(e.target.value)}
-                  className="w-full bg-[#1e293b] border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="">-- Choose Member --</option>
                   {permanentMembers.filter(p => !p.isTransferredOut).map(perm => {
@@ -397,17 +395,17 @@ export default function MyTeamPage() {
                   })}
                 </select>
                 {permanentMembers.filter(p => !p.isTransferredOut).length === 0 && (
-                  <p className="text-xs text-red-400 mt-1">No available permanent members to transfer.</p>
+                  <p className="text-xs text-red-600 mt-1">No available permanent members to transfer.</p>
                 )}
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Destination Team Leader</label>
+                <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Destination Team Leader</label>
                 <select 
                   required
                   value={destinationTL}
                   onChange={e => setDestinationTL(e.target.value)}
-                  className="w-full bg-[#1e293b] border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="">-- Choose TL --</option>
                   {teamLeaders.map((tl: any) => (
@@ -417,28 +415,28 @@ export default function MyTeamPage() {
               </div>
 
               <div className="flex flex-col gap-1.5">
-                <label className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Remarks (Optional)</label>
+                <label className="text-[11px] font-bold text-slate-700 uppercase tracking-wider">Remarks (Optional)</label>
                 <textarea 
                   value={transferRemarks}
                   onChange={e => setTransferRemarks(e.target.value)}
                   rows={3}
                   placeholder="Reason for transfer, e.g., Workload balancing for Project X"
-                  className="w-full bg-[#1e293b] border border-white/10 rounded-lg px-4 py-2.5 text-sm text-white focus:outline-none focus:border-blue-500 resize-none"
+                  className="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-sm text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500 resize-none"
                 />
               </div>
 
-              <div className="flex justify-end gap-3 mt-4">
+              <div className="flex justify-end gap-3 mt-2 pt-3 border-t border-slate-100">
                 <button
                   type="button"
                   onClick={() => setIsTransferModalOpen(false)}
-                  className="px-4 py-2 rounded-lg text-sm font-semibold text-gray-400 hover:text-white transition"
+                  className="px-4 py-2 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={actionLoading || !selectedMember || !destinationTL}
-                  className="bg-blue-600 hover:bg-blue-500 disabled:opacity-50 text-white px-5 py-2 rounded-lg text-sm font-bold transition shadow-lg shadow-blue-500/20 flex items-center gap-2"
+                  className="bg-amber-500 hover:bg-amber-400 disabled:opacity-50 text-slate-950 px-5 py-2 rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-2"
                 >
                   {actionLoading && <Loader2 className="w-4 h-4 animate-spin" />}
                   Confirm Transfer

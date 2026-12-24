@@ -57,10 +57,8 @@ export default function BrainBreakPage() {
   if (gameIndex === null) {
     return (
       <div className="flex flex-col min-h-[calc(100vh-120px)] p-6 animated-fade relative max-w-4xl mx-auto items-center justify-center">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-purple-500/5 blur-[150px] pointer-events-none z-0" />
-        
         <div className="z-10 w-full mb-8 flex items-center justify-start">
-          <Link href="/dashboard/home" className="text-slate-400 hover:text-white flex items-center gap-2 transition-colors">
+          <Link href="/dashboard/home" className="text-slate-600 hover:text-slate-900 font-medium text-sm flex items-center gap-2 transition-colors">
             <ArrowLeft className="w-4 h-4" /> Back to Dashboard
           </Link>
         </div>
@@ -95,66 +93,64 @@ export default function BrainBreakPage() {
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-120px)] p-6 animated-fade relative max-w-4xl mx-auto">
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full bg-purple-500/5 blur-[150px] pointer-events-none z-0" />
-
       <div className="z-10 w-full mb-8 flex items-center justify-between">
-        <Link href="/dashboard/brain-break" className="text-slate-400 hover:text-white flex items-center gap-2 transition-colors">
+        <Link href="/dashboard/brain-break" className="text-slate-600 hover:text-slate-900 font-medium text-sm flex items-center gap-2 transition-colors">
           <ArrowLeft className="w-4 h-4" /> Back to Challenges
         </Link>
-        <div className="flex items-center gap-2 text-purple-400 font-heading tracking-widest bg-purple-500/10 px-4 py-2 rounded-full border border-purple-500/20">
-          <Gamepad2 className="w-4 h-4" /> DAILY BRAIN BREAK
+        <div className="flex items-center gap-2 text-amber-800 font-bold text-xs font-heading tracking-widest bg-amber-50 px-4 py-2 rounded-full border border-amber-200">
+          <Gamepad2 className="w-4 h-4 text-amber-600" /> DAILY BRAIN BREAK
         </div>
       </div>
 
       <div className="z-10 w-full flex-grow flex flex-col items-center justify-center">
         {currentGame.status === 'locked' ? (
-          <div className="flex flex-col items-center justify-center p-8 backdrop-blur-md bg-slate-900/50 rounded-2xl border border-white/10 max-w-sm text-center mx-auto">
-            <Lock className="w-16 h-16 text-slate-500 mb-4" />
-            <h2 className="text-2xl font-bold text-white font-heading tracking-wider mb-2">GAME LOCKED</h2>
-            <p className="text-slate-400 mb-6">
+          <div className="flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 shadow-sm max-w-sm text-center mx-auto">
+            <Lock className="w-16 h-16 text-slate-400 mb-4" />
+            <h2 className="text-2xl font-bold text-slate-900 font-heading tracking-wider mb-2">GAME LOCKED</h2>
+            <p className="text-slate-600 text-sm mb-6">
               You must wait 1.5 hours after completing the previous game to unlock this challenge.
             </p>
-            <div className="bg-slate-800 border border-white/5 rounded-xl p-4 w-full">
-              <span className="text-sm font-bold text-slate-500 uppercase tracking-widest block mb-1">Time Remaining</span>
-              <span className="text-4xl font-extrabold text-cyan-400 font-mono">
+            <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 w-full">
+              <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Time Remaining</span>
+              <span className="text-3xl font-extrabold text-amber-700 font-mono">
                 {currentGame.timeRemainingMs !== null ? formatTime(currentGame.timeRemainingMs) : '--:--:--'}
               </span>
             </div>
-            <Link href="/dashboard/brain-break" className="mt-6 text-sm text-purple-400 hover:underline uppercase tracking-widest font-bold">
+            <Link href="/dashboard/brain-break" className="mt-6 text-sm text-amber-700 hover:underline uppercase tracking-widest font-bold">
               Return to Challenges
             </Link>
           </div>
         ) : currentGame.status === 'completed' ? (
-          <div className="flex flex-col items-center justify-center p-8 backdrop-blur-md bg-slate-900/50 rounded-2xl border border-white/10 max-w-sm text-center mx-auto">
-            <Award className="w-16 h-16 text-emerald-400 mb-4" />
-            <h2 className="text-2xl font-bold text-white font-heading tracking-wider mb-2">CHALLENGE COMPLETE</h2>
-            <p className="text-slate-400 mb-6">
-              You've successfully completed this game for today!
+          <div className="flex flex-col items-center justify-center p-8 bg-white rounded-2xl border border-slate-200 shadow-sm max-w-sm text-center mx-auto">
+            <Award className="w-16 h-16 text-emerald-600 mb-4" />
+            <h2 className="text-2xl font-bold text-slate-900 font-heading tracking-wider mb-2">CHALLENGE COMPLETE</h2>
+            <p className="text-slate-600 text-sm mb-6">
+              You&apos;ve successfully completed this game for today!
             </p>
             <div className="flex gap-4 w-full">
               {gameScore !== null && (
-                <div className="bg-slate-800 border border-white/5 rounded-xl p-4 flex-1">
+                <div className="bg-slate-50 border border-slate-200 rounded-xl p-4 flex-1">
                   <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Game Score</span>
-                  <span className="text-3xl font-extrabold text-cyan-400">{gameScore}</span>
+                  <span className="text-3xl font-extrabold text-slate-900">{gameScore}</span>
                 </div>
               )}
               {pointsEarned !== null && (
-                <div className="bg-slate-800 border border-white/5 rounded-xl p-4 flex-1">
-                  <span className="text-xs font-bold text-slate-500 uppercase tracking-widest block mb-1">Points Earned</span>
-                  <span className="text-3xl font-extrabold text-yellow-400 flex items-center justify-center gap-1">
+                <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 flex-1">
+                  <span className="text-xs font-bold text-amber-800 uppercase tracking-widest block mb-1">Points Earned</span>
+                  <span className="text-3xl font-extrabold text-amber-700 flex items-center justify-center gap-1">
                     +{pointsEarned} <Trophy className="w-5 h-5" />
                   </span>
                 </div>
               )}
             </div>
-            <Link href="/dashboard/brain-break" className="mt-8 bg-purple-500 text-white px-6 py-2 rounded font-bold uppercase tracking-widest hover:bg-purple-400 transition-colors w-full text-center">
+            <Link href="/dashboard/brain-break" className="mt-8 bg-amber-500 hover:bg-amber-400 text-slate-950 px-6 py-2.5 rounded-lg font-bold uppercase tracking-widest transition-colors w-full text-center text-sm shadow-sm">
               Back to Challenges
             </Link>
           </div>
         ) : (
           <div className="w-full">
-            <p className="text-center text-slate-400 mb-8 max-w-lg mx-auto uppercase tracking-widest font-bold text-sm">
-              Playing: <span className="text-white">{currentGame.name}</span>
+            <p className="text-center text-slate-500 mb-8 max-w-lg mx-auto uppercase tracking-widest font-bold text-sm">
+              Playing: <span className="text-slate-900">{currentGame.name}</span>
             </p>
             {renderGame()}
           </div>

@@ -498,14 +498,14 @@ export default function DailyWorkReportPage() {
   if (userLoading) {
     return (
       <div className="flex h-64 items-center justify-center">
-        <Loader2 className="w-8 h-8 animate-spin text-blue-500" />
+        <Loader2 className="w-8 h-8 animate-spin text-amber-500" />
       </div>
     );
   }
 
   if (user?.role !== 'team_leader' && user?.role !== 'team_member' && user?.role !== 'manager') {
     return (
-      <div className="p-8 text-center text-gray-400">
+      <div className="p-8 text-center text-slate-600 bg-slate-50 border border-slate-200 rounded-xl">
         You do not have permission to view this module.
       </div>
     );
@@ -515,7 +515,7 @@ export default function DailyWorkReportPage() {
   const calendarCells = [];
   // Empty slots for start of month
   for (let i = 0; i < firstDayOfMonth; i++) {
-    calendarCells.push(<div key={`empty-${i}`} className="min-h-0 border border-white/5 bg-[#0a0f1a]/50 rounded-lg opacity-50" />);
+    calendarCells.push(<div key={`empty-${i}`} className="min-h-0 border border-slate-200 bg-slate-50 rounded-lg opacity-60" />);
   }
   // Actual days
   for (let day = 1; day <= daysInMonth; day++) {
@@ -541,31 +541,31 @@ export default function DailyWorkReportPage() {
     
     if (hasReport && existingReport) {
       if (existingReport.project_code === 'Leave') {
-        cardStyle = 'border-l-4 border-l-blue-500 bg-blue-500/5 border-white/5';
+        cardStyle = 'border-l-4 border-l-blue-500 bg-blue-50/70 border border-blue-200';
       } else if (existingReport.project_code === 'Holiday') {
-        cardStyle = 'border-l-4 border-l-purple-500 bg-purple-500/5 border-white/5';
+        cardStyle = 'border-l-4 border-l-purple-500 bg-purple-50/70 border border-purple-200';
       } else if (existingReport.project_code === 'Week-Off') {
-        cardStyle = 'border-l-4 border-l-gray-600 bg-gray-500/5 border-white/5 opacity-60';
+        cardStyle = 'border-l-4 border-l-slate-400 bg-slate-100 border border-slate-200 opacity-75';
       } else if (existingReport.project_code === 'Idle') {
-        cardStyle = 'border-l-4 border-l-yellow-500 bg-yellow-500/5 border-white/5';
+        cardStyle = 'border-l-4 border-l-amber-500 bg-amber-50/70 border border-amber-200';
       } else {
         if (isDelayed) {
-          cardStyle = 'border-l-4 border-l-red-500 bg-red-500/5 border-white/5';
-          statusIcon = <span title="Delayed"><CheckCircle className="w-3.5 h-3.5 text-red-500" /></span>;
+          cardStyle = 'border-l-4 border-l-red-500 bg-red-50/70 border border-red-200';
+          statusIcon = <span title="Delayed"><CheckCircle className="w-3.5 h-3.5 text-red-600" /></span>;
         } else {
-          cardStyle = 'border-l-4 border-l-emerald-500 bg-emerald-500/5 border-white/5';
-          statusIcon = <span title="On Time"><CheckCircle className="w-3.5 h-3.5 text-emerald-500" /></span>;
+          cardStyle = 'border-l-4 border-l-emerald-500 bg-emerald-50/70 border border-emerald-200';
+          statusIcon = <span title="On Time"><CheckCircle className="w-3.5 h-3.5 text-emerald-600" /></span>;
         }
       }
     } else if (!isFuture && !isToday) {
       // Missing report
       if (isDelayed) {
-        cardStyle = 'border-l-4 border-l-red-500 bg-red-500/5 border-white/5';
+        cardStyle = 'border-l-4 border-l-red-500 bg-red-50/50 border border-red-200';
       } else {
-        cardStyle = 'border-l-4 border-l-orange-500 bg-orange-500/5 border-white/5';
+        cardStyle = 'border-l-4 border-l-amber-500 bg-amber-50/50 border border-amber-200';
       }
     } else {
-      cardStyle = isToday ? 'bg-blue-900/10 border border-blue-500/30' : 'bg-[#0f172a] border border-white/5';
+      cardStyle = isToday ? 'bg-amber-50 border-2 border-amber-400' : 'bg-white border border-slate-200';
     }
 
     calendarCells.push(
@@ -573,12 +573,12 @@ export default function DailyWorkReportPage() {
         key={`day-${day}`} 
         onClick={() => canInteract && handleDayClick(day)}
         className={`rounded flex flex-col md:rounded-lg p-0.5 sm:p-1 md:p-2.5 transition-all duration-200 relative group overflow-hidden h-full min-h-[50px] md:min-h-[80px]
-          ${!canInteract ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-white/5'}
+          ${!canInteract ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-50 hover:shadow-xs'}
           ${cardStyle}
         `}
       >
         <div className="flex flex-col md:flex-row justify-center md:justify-between items-center md:items-start mb-0.5 md:mb-1 w-full">
-          <span className={`text-[10px] sm:text-[11px] md:text-[13px] font-bold ${isToday ? 'text-blue-400' : 'text-gray-300'}`}>
+          <span className={`text-[10px] sm:text-[11px] md:text-[13px] font-bold ${isToday ? 'text-amber-700' : 'text-slate-800'}`}>
             {String(day).padStart(2, '0')}
           </span>
           <div className="hidden md:block">{statusIcon}</div>
@@ -586,17 +586,17 @@ export default function DailyWorkReportPage() {
         
         {hasReport && existingReport ? (
           <div className="flex flex-col gap-0 md:gap-1 mt-auto items-center md:items-start text-center md:text-left w-full h-full justify-end md:justify-start pb-0.5 md:pb-0">
-            <div className="text-[8px] md:text-[11px] font-bold text-gray-100 truncate w-full px-0.5" title={existingReport.project_code}>{existingReport.project_code}</div>
+            <div className="text-[8px] md:text-[11px] font-bold text-slate-900 truncate w-full px-0.5" title={existingReport.project_code}>{existingReport.project_code}</div>
             {!['Leave', 'Holiday', 'Week-Off', 'Idle'].includes(existingReport.project_code) && (
-              <div className="text-[7px] md:text-[10px] font-medium text-gray-400 truncate w-full leading-tight hidden sm:block px-0.5">
+              <div className="text-[7px] md:text-[10px] font-medium text-slate-600 truncate w-full leading-tight hidden sm:block px-0.5">
                 <span className="md:hidden block">{existingReport.time_in.substring(0, 5)}</span>
                 <span className="hidden md:inline">{existingReport.time_in.substring(0, 5)} - {existingReport.time_out.substring(0, 5)}</span>
               </div>
             )}
           </div>
         ) : !isFuture && !isReadOnly ? (
-          <div className="text-[10px] text-gray-500 font-medium mt-auto opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex items-center gap-1">
-            +
+          <div className="text-[10px] text-amber-700 font-bold mt-auto opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex items-center gap-1">
+            + Add
           </div>
         ) : null}
       </div>
@@ -606,16 +606,16 @@ export default function DailyWorkReportPage() {
   return (
     <div className="w-full max-w-none px-2 sm:px-4 mx-auto flex flex-col min-h-[calc(100vh-80px)] h-auto md:h-[calc(100vh-80px)] gap-2 md:gap-4 pb-4 overflow-x-hidden">
       {/* Enterprise Compact Header */}
-      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-4 bg-transparent p-1 md:p-2 border-b border-white/5 w-full">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-3 md:gap-4 bg-white p-3 md:p-4 rounded-xl border border-slate-200 shadow-sm w-full">
         <div className="flex flex-wrap items-center gap-2 md:gap-4 w-full md:w-auto flex-1">
-          <h1 className="text-lg md:text-xl font-bold text-white flex items-center gap-1.5 md:gap-2 tracking-tight whitespace-nowrap">
-            <CalendarIcon className="w-4 h-4 md:w-5 md:h-5 text-blue-400" />
+          <h1 className="text-lg md:text-xl font-bold text-slate-900 flex items-center gap-1.5 md:gap-2 tracking-tight whitespace-nowrap">
+            <CalendarIcon className="w-4 h-4 md:w-5 md:h-5 text-amber-600" />
             <span className="hidden sm:inline">Daily Work Report</span>
             <span className="sm:hidden">Work Report</span>
           </h1>
           {['team_leader', 'manager'].includes(user?.role || '') && (
-            <div className="flex items-center gap-1.5 border-l border-white/10 pl-2 md:pl-4 ml-1 md:ml-2">
-              <Users className="w-3.5 h-3.5 text-gray-400" />
+            <div className="flex items-center gap-1.5 border-l border-slate-200 pl-2 md:pl-4 ml-1 md:ml-2">
+              <Users className="w-3.5 h-3.5 text-slate-500" />
               <select
                 value={viewedUserId}
                 onChange={(e) => {
@@ -627,10 +627,10 @@ export default function DailyWorkReportPage() {
                     if (member) setViewedUserName(member.name);
                   }
                 }}
-                className="bg-transparent text-xs md:text-sm text-gray-300 font-medium focus:outline-none cursor-pointer max-w-[100px] sm:max-w-[150px] truncate"
+                className="bg-slate-50 border border-slate-300 rounded-lg px-2.5 py-1 text-xs md:text-sm text-slate-800 font-medium focus:outline-none focus:ring-2 focus:ring-amber-500 cursor-pointer max-w-[140px] sm:max-w-[180px] truncate"
               >
-                <option value={user.id} className="bg-[#0f172a]">Myself</option>
-                {teamMembers.length > 0 && <optgroup label="My Team" className="bg-[#0f172a]">
+                <option value={user.id} className="bg-white text-slate-900">Myself</option>
+                {teamMembers.length > 0 && <optgroup label="My Team" className="bg-white text-slate-900">
                   {teamMembers.map(member => (
                     <option key={member.id} value={member.id}>{member.name}</option>
                   ))}
@@ -640,23 +640,23 @@ export default function DailyWorkReportPage() {
           )}
         </div>
 
-        <div className="hidden lg:flex items-center gap-6 text-xs font-semibold border-x border-white/10 px-6 uppercase tracking-wider">
-          <div className="flex items-center gap-2" title="On Time"><div className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.4)]"></div><span className="text-gray-300">{stats.onTime}</span></div>
-          <div className="flex items-center gap-2" title="Delayed"><div className="w-2 h-2 rounded-full bg-red-500 shadow-[0_0_8px_rgba(239,68,68,0.4)]"></div><span className="text-gray-300">{stats.delayed}</span></div>
-          <div className="flex items-center gap-2" title="Pending"><div className="w-2 h-2 rounded-full bg-orange-500 shadow-[0_0_8px_rgba(245,158,11,0.4)]"></div><span className="text-gray-300">{stats.pending}</span></div>
-          <div className="flex items-center gap-2" title="Leave/Holiday"><div className="w-2 h-2 rounded-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.4)]"></div><span className="text-gray-300">{stats.leave + stats.holidays + stats.weekOffs}</span></div>
+        <div className="hidden lg:flex items-center gap-5 text-xs font-bold border-x border-slate-200 px-6 uppercase tracking-wider">
+          <div className="flex items-center gap-2" title="On Time"><div className="w-2.5 h-2.5 rounded-full bg-emerald-500"></div><span className="text-slate-700">{stats.onTime}</span></div>
+          <div className="flex items-center gap-2" title="Delayed"><div className="w-2.5 h-2.5 rounded-full bg-red-500"></div><span className="text-slate-700">{stats.delayed}</span></div>
+          <div className="flex items-center gap-2" title="Pending"><div className="w-2.5 h-2.5 rounded-full bg-amber-500"></div><span className="text-slate-700">{stats.pending}</span></div>
+          <div className="flex items-center gap-2" title="Leave/Holiday"><div className="w-2.5 h-2.5 rounded-full bg-blue-500"></div><span className="text-slate-700">{stats.leave + stats.holidays + stats.weekOffs}</span></div>
         </div>
         
         <div className="flex items-center justify-between md:justify-end gap-2 md:gap-4 w-full md:w-auto md:flex-1">
           <div className="flex items-center gap-1 md:gap-2">
-            <button onClick={prevMonth} className="p-2 md:p-1 hover:bg-white/5 rounded-full md:rounded text-gray-400 hover:text-white transition-colors flex-shrink-0">
-              <ChevronLeft className="w-4 h-4 md:w-4 md:h-4" />
+            <button onClick={prevMonth} className="p-2 md:p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-700 transition-colors flex-shrink-0">
+              <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="w-24 md:w-28 text-center font-semibold text-white text-xs md:text-sm whitespace-nowrap">
+            <span className="w-24 md:w-28 text-center font-bold text-slate-900 text-xs md:text-sm whitespace-nowrap">
               {monthNames[month]} {year}
             </span>
-            <button onClick={nextMonth} className="p-2 md:p-1 hover:bg-white/5 rounded-full md:rounded text-gray-400 hover:text-white transition-colors flex-shrink-0">
-              <ChevronRight className="w-4 h-4 md:w-4 md:h-4" />
+            <button onClick={nextMonth} className="p-2 md:p-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-lg text-slate-700 transition-colors flex-shrink-0">
+              <ChevronRight className="w-4 h-4" />
             </button>
           </div>
           <button 
@@ -668,25 +668,25 @@ export default function DailyWorkReportPage() {
               setCsvEnd(`${y}-${m}-${d}`);
               setIsCsvModalOpen(true);
             }}
-            className="flex items-center gap-1.5 bg-white/5 hover:bg-white/10 border border-white/10 px-2.5 py-1.5 md:px-3 md:py-1.5 rounded-lg text-[10px] md:text-xs font-semibold text-white transition-colors whitespace-nowrap"
+            className="flex items-center gap-1.5 bg-white hover:bg-slate-50 border border-slate-300 px-3 py-1.5 rounded-lg text-[10px] md:text-xs font-semibold text-slate-700 shadow-xs transition-colors whitespace-nowrap"
           >
-            <Download className="w-3 h-3" />
+            <Download className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Export</span>
           </button>
         </div>
       </div>
 
       {/* Calendar Grid */}
-      <div className="glass-panel rounded-lg md:rounded-2xl p-1 md:p-4 flex flex-col flex-1 min-h-[400px] md:min-h-0 overflow-y-auto overflow-x-hidden w-full max-w-full">
+      <div className="bg-white border border-slate-200 shadow-sm rounded-lg md:rounded-2xl p-2 md:p-4 flex flex-col flex-1 min-h-[400px] md:min-h-0 overflow-y-auto overflow-x-hidden w-full max-w-full">
         {loading ? (
           <div className="flex-1 flex items-center justify-center">
-            <Loader2 className="w-10 h-10 animate-spin text-blue-500" />
+            <Loader2 className="w-10 h-10 animate-spin text-amber-500" />
           </div>
         ) : (
           <>
             <div className="grid grid-cols-7 gap-0.5 sm:gap-1 md:gap-2 mb-1 md:mb-2 flex-shrink-0 w-full">
               {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map(day => (
-                <div key={day} className="text-center text-[9px] sm:text-[10px] md:text-xs font-bold text-gray-400 uppercase tracking-wider truncate">
+                <div key={day} className="text-center text-[9px] sm:text-[10px] md:text-xs font-bold text-slate-500 uppercase tracking-wider truncate">
                   <span className="hidden sm:inline">{day}</span>
                   <span className="sm:hidden">{day.substring(0, 1)}</span>
                 </div>
@@ -702,22 +702,22 @@ export default function DailyWorkReportPage() {
       {/* Daily Report Modal Form */}
       {isModalOpen && selectedDate && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#0f172a] border border-white/10 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200">
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 overflow-hidden">
             
             {/* Modal Header */}
-            <div className="flex justify-between items-center p-6 border-b border-white/10 bg-gradient-to-r from-blue-900/20 to-transparent">
+            <div className="flex justify-between items-center p-6 border-b border-slate-200 bg-slate-50">
               <div>
-                <h3 className="text-xl font-bold text-white flex items-center gap-2">
-                  <FileText className="w-5 h-5 text-blue-400" />
+                <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                  <FileText className="w-5 h-5 text-amber-600" />
                   {isReadOnly ? 'View Work Report' : formData.id ? 'Edit Work Report' : 'Submit Work Report'}
                 </h3>
-                <p className="text-sm text-gray-400 mt-1">
+                <p className="text-sm text-slate-500 mt-1">
                   For {selectedDate.toLocaleDateString('en-GB').replace(/\//g, ':')}
                 </p>
               </div>
               <button 
                 onClick={() => setIsModalOpen(false)}
-                className="text-gray-400 hover:text-white p-2 hover:bg-white/10 rounded-xl transition-colors"
+                className="text-slate-400 hover:text-slate-700 p-2 hover:bg-slate-200/70 rounded-xl transition-colors"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -727,7 +727,7 @@ export default function DailyWorkReportPage() {
             <div className="p-6 overflow-y-auto space-y-5 custom-scrollbar">
               
               {errorMsg && (
-                <div className="bg-red-500/10 border border-red-500/20 text-red-400 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
+                <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
                   <AlertCircleIcon className="w-4 h-4 flex-shrink-0" />
                   {errorMsg}
                 </div>
@@ -736,23 +736,23 @@ export default function DailyWorkReportPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {/* Name */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Employee Name</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Employee Name</label>
                   <input 
                     type="text" 
                     value={viewedUserName} 
                     disabled 
-                    className="w-full bg-[#0a0f1a] border border-white/5 text-gray-300 px-4 py-2.5 rounded-xl text-sm cursor-not-allowed"
+                    className="w-full bg-slate-100 border border-slate-200 text-slate-700 px-4 py-2.5 rounded-xl text-sm cursor-not-allowed"
                   />
                 </div>
 
                 {/* Project Code */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Project Code {(!isReadOnly) && <span className="text-red-400">*</span>}</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Project Code {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
                   <select 
                     value={formData.projectCode}
                     onChange={(e) => setFormData({...formData, projectCode: e.target.value})}
                     disabled={isReadOnly}
-                    className={`w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   >
                     <option value="" disabled>Select a Project</option>
                     <optgroup label="General Options">
@@ -774,29 +774,29 @@ export default function DailyWorkReportPage() {
                 <div className="grid grid-cols-2 gap-5">
                   {/* Time In */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" /> Time In {(!isReadOnly) && <span className="text-red-400">*</span>}
+                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time In {(!isReadOnly) && <span className="text-red-500">*</span>}
                     </label>
                     <input 
                       type="time" 
                       value={formData.timeIn}
                       onChange={(e) => setFormData({...formData, timeIn: e.target.value})}
                       disabled={isReadOnly}
-                      className={`w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none [color-scheme:dark] transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                     />
                   </div>
 
                   {/* Time Out */}
                   <div className="space-y-1.5">
-                    <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5" /> Time Out {(!isReadOnly) && <span className="text-red-400">*</span>}
+                    <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time Out {(!isReadOnly) && <span className="text-red-500">*</span>}
                     </label>
                     <input 
                       type="time" 
                       value={formData.timeOut}
                       onChange={(e) => setFormData({...formData, timeOut: e.target.value})}
                       disabled={isReadOnly}
-                      className={`w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none [color-scheme:dark] transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                     />
                   </div>
                 </div>
@@ -805,14 +805,14 @@ export default function DailyWorkReportPage() {
               {/* Work Details */}
               {!['Leave', 'Holiday', 'Week-Off'].includes(formData.projectCode) && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Work Details {(!isReadOnly) && <span className="text-red-400">*</span>}</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Work Details {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
                   <textarea 
                     value={formData.workDetails}
                     onChange={(e) => setFormData({...formData, workDetails: e.target.value})}
                     rows={5}
                     disabled={isReadOnly}
                     placeholder="Enter a detailed description of the work performed today..."
-                    className={`w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-3 rounded-xl text-sm outline-none resize-none custom-scrollbar transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:border-blue-500 focus:ring-1 focus:ring-blue-500'}`}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 px-4 py-3 rounded-xl text-sm outline-none resize-none custom-scrollbar transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   ></textarea>
                 </div>
               )}
@@ -820,11 +820,11 @@ export default function DailyWorkReportPage() {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-6 border-t border-white/10 bg-[#0f172a] rounded-b-2xl flex justify-end gap-3">
+            <div className="p-6 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-end gap-3">
               <button 
                 onClick={() => setIsModalOpen(false)}
                 disabled={isSaving}
-                className="px-5 py-2.5 rounded-xl text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors disabled:opacity-50"
+                className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors disabled:opacity-50"
               >
                 {isReadOnly ? 'Close' : 'Cancel'}
               </button>
@@ -832,7 +832,7 @@ export default function DailyWorkReportPage() {
                 <button 
                   onClick={handleSave}
                   disabled={isSaving}
-                  className="px-6 py-2.5 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-500/25 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
+                  className="px-6 py-2.5 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shadow-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed active:scale-95"
                 >
                   {isSaving ? (
                     <Loader2 className="w-4 h-4 animate-spin" />
@@ -851,10 +851,10 @@ export default function DailyWorkReportPage() {
       {/* Export Modal */}
       {isCsvModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
-          <div className="bg-[#0f172a] border border-white/10 rounded-2xl w-full max-w-sm shadow-2xl flex flex-col animate-in zoom-in-95 duration-200">
-            <div className="p-6 border-b border-white/10">
-              <h3 className="text-lg font-bold text-white flex items-center gap-2">
-                <Download className="w-5 h-5 text-blue-400" />
+          <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-sm shadow-2xl flex flex-col animate-in zoom-in-95 duration-200 overflow-hidden">
+            <div className="p-6 border-b border-slate-200 bg-slate-50">
+              <h3 className="text-lg font-bold text-slate-900 flex items-center gap-2">
+                <Download className="w-5 h-5 text-amber-600" />
                 Export Report
               </h3>
             </div>
@@ -862,11 +862,11 @@ export default function DailyWorkReportPage() {
             <div className="p-6 space-y-4">
               {['manager', 'team_leader'].includes(user?.role || '') && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Export Scope</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Export Scope</label>
                   <select
                     value={csvExportScope}
                     onChange={(e) => setCsvExportScope(e.target.value as 'selected' | 'all')}
-                    className="w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none focus:border-blue-500 [color-scheme:dark] appearance-none"
+                    className="w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-amber-500"
                   >
                     <option value="all">All Team Members</option>
                     <option value="selected">Currently Selected Member ({viewedUserName})</option>
@@ -874,29 +874,29 @@ export default function DailyWorkReportPage() {
                 </div>
               )}
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Start Date</label>
+                <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Start Date</label>
                 <input 
                   type="date" 
                   value={csvStart}
                   onChange={(e) => setCsvStart(e.target.value)}
-                  className="w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none focus:border-blue-500 [color-scheme:dark]"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">End Date</label>
+                <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">End Date</label>
                 <input 
                   type="date" 
                   value={csvEnd}
                   onChange={(e) => setCsvEnd(e.target.value)}
-                  className="w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none focus:border-blue-500 [color-scheme:dark]"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-amber-500"
                 />
               </div>
               <div className="space-y-1.5">
-                <label className="text-xs font-semibold text-gray-400 uppercase tracking-wider">Export Format</label>
+                <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Export Format</label>
                 <select
                   value={exportFormat}
                   onChange={(e) => setExportFormat(e.target.value as 'csv' | 'excel')}
-                  className="w-full bg-[#0a0f1a] border border-white/10 text-white px-4 py-2.5 rounded-xl text-sm outline-none focus:border-blue-500 [color-scheme:dark] appearance-none"
+                  className="w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none focus:ring-2 focus:ring-amber-500"
                 >
                   <option value="excel">Excel (.xlsx)</option>
                   <option value="csv">CSV (.csv)</option>
@@ -904,17 +904,17 @@ export default function DailyWorkReportPage() {
               </div>
             </div>
 
-            <div className="p-6 border-t border-white/10 bg-[#0a0f1a] rounded-b-2xl flex justify-end gap-3">
+            <div className="p-6 border-t border-slate-200 bg-slate-50 rounded-b-2xl flex justify-end gap-3">
               <button 
                 onClick={() => setIsCsvModalOpen(false)}
-                className="px-4 py-2 rounded-xl text-sm font-semibold text-gray-300 hover:text-white hover:bg-white/10 transition-colors"
+                className="px-4 py-2 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors"
               >
                 Cancel
               </button>
               <button 
                 onClick={handleExportReport}
                 disabled={isExporting || !csvStart || !csvEnd}
-                className="px-4 py-2 rounded-xl text-sm font-bold bg-blue-600 hover:bg-blue-500 text-white transition-all shadow-lg shadow-blue-500/25 flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 rounded-xl text-sm font-bold bg-amber-500 hover:bg-amber-400 text-slate-950 transition-all shadow-sm flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isExporting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Download className="w-4 h-4" />}
                 Download Report

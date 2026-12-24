@@ -87,14 +87,14 @@ const MiniSudoku = React.memo(({ onComplete }: { onComplete: (score: number, tim
   if (!board.length) return null;
 
   return (
-    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 backdrop-blur-md bg-slate-900/50 rounded-xl border border-white/10">
+    <div className="flex flex-col items-center gap-6 max-w-sm mx-auto p-6 bg-white rounded-2xl border border-slate-200 shadow-sm">
       <div className="flex flex-col w-full text-center">
-        <h3 className="text-xl font-bold text-white font-heading tracking-widest mb-1">MINI SUDOKU</h3>
-        <span className="text-xs text-cyan-400 font-mono">TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+        <h3 className="text-xl font-bold text-slate-900 font-heading tracking-widest mb-1">MINI SUDOKU</h3>
+        <span className="text-xs text-amber-700 font-bold font-mono">TIME: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
       </div>
-      <p className="text-xs text-slate-400 text-center">Fill the grid with 1-6. No duplicates in any row, column, or 2x3 box.</p>
+      <p className="text-xs text-slate-600 text-center">Fill the grid with 1-6. No duplicates in any row, column, or 2x3 box.</p>
       
-      <div className="grid grid-cols-6 gap-1 p-2 bg-slate-800 rounded-lg">
+      <div className="grid grid-cols-6 gap-1 p-2 bg-slate-100 border border-slate-200 rounded-xl">
         {board.map((row, r) => (
           row.map((cell, c) => {
             const isInitial = initialBoard[r][c] !== 0;
@@ -107,8 +107,8 @@ const MiniSudoku = React.memo(({ onComplete }: { onComplete: (score: number, tim
                 onChange={(e) => handleChange(r, c, e.target.value)}
                 className={`w-12 h-12 text-center text-xl font-bold rounded transition-colors ${
                   isInitial 
-                    ? 'bg-slate-700 text-slate-300' 
-                    : 'bg-slate-900 text-cyan-400 border border-slate-600 focus:border-cyan-500 focus:outline-none'
+                    ? 'bg-slate-200 text-slate-700 border border-slate-300' 
+                    : 'bg-white text-amber-700 border border-slate-300 focus:border-amber-500 focus:ring-2 focus:ring-amber-500/30 focus:outline-none'
                 } ${r === 1 || r === 3 ? 'mb-2' : ''} ${c === 2 ? 'mr-2' : ''}`}
                 maxLength={1}
               />
@@ -118,9 +118,9 @@ const MiniSudoku = React.memo(({ onComplete }: { onComplete: (score: number, tim
       </div>
 
       {status === 'won' && (
-        <div className="text-center animate-fade-in text-emerald-400 font-bold flex flex-col items-center">
+        <div className="text-center animate-fade-in text-emerald-700 font-bold flex flex-col items-center">
           <span>Puzzle Solved!</span>
-          <span className="text-sm mt-1 text-emerald-200 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
+          <span className="text-sm mt-1 text-emerald-600 font-mono">Time: {Math.floor(timeElapsed / 60).toString().padStart(2, '0')}:{(timeElapsed % 60).toString().padStart(2, '0')}</span>
         </div>
       )}
     </div>

@@ -133,7 +133,7 @@ export default function TeamMemberDashboard() {
   if (loading) {
     return (
       <div className="flex py-24 justify-center items-center">
-        <Loader2 className="w-10 h-10 text-blue-500 animate-spin" />
+        <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
       </div>
     );
   }
@@ -153,23 +153,20 @@ export default function TeamMemberDashboard() {
   return (
     <>
       <div className="flex flex-col gap-6 animated-fade relative">
-        
-        {/* Soft background glow */}
-        <div className="absolute top-[-100px] right-[-100px] w-[350px] h-[350px] rounded-full bg-blue-500/5 blur-[120px] pointer-events-none z-0" />
-
         {/* Intro Header Section */}
-        <div className="flex justify-between items-start border-b border-white/5 pb-5 z-10 relative">
+        <div className="flex justify-between items-start border-b border-slate-200 pb-5 z-10 relative">
           <div>
-            <h1 className="text-2xl font-extrabold tracking-tight text-[#F8FAFC] font-heading">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 font-heading">
               Projects Overview
             </h1>
-            <p className="text-xs text-[#64748B] mt-1">
+            <p className="text-xs text-slate-500 mt-1">
+              Track assigned projects, progress, and open issues
             </p>
           </div>
         </div>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/20 text-red-400 text-xs px-3.5 py-2.5 rounded-lg font-mono z-10 relative">
+          <div className="bg-red-50 border border-red-200 text-red-700 text-xs px-3.5 py-2.5 rounded-lg z-10 relative">
             <strong>Database Sync Error:</strong> {error}
           </div>
         )}
@@ -177,60 +174,57 @@ export default function TeamMemberDashboard() {
         {/* KPI Summary section */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-2 z-10 relative">
           {/* Card 1: Total */}
-          <div className="backdrop-blur-md bg-[#111827]/60 border border-white/5 rounded-2xl p-5 hover:border-blue-500/20 transition-all duration-300 relative overflow-hidden group shadow-lg shadow-blue-950/20">
-            <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#3B82F6] opacity-35 group-hover:opacity-100 transition-opacity" />
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all duration-200 relative overflow-hidden group shadow-sm">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[10px] font-extrabold text-[#64748B] uppercase tracking-wider block">Total Projects</span>
-                <span className="text-2xl font-black text-[#F8FAFC] font-heading mt-1.5 block">{projects.length}</span>
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Total Projects</span>
+                <span className="text-3xl font-bold text-slate-900 font-heading mt-1.5 block">{projects.length}</span>
               </div>
-              <div className="w-9 h-9 rounded-xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center text-blue-400">
+              <div className="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600">
                 <Folder className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[10px] text-[#64748B]">
-              <span className="flex items-center gap-1"><Sparkles className="w-3 h-3 text-[#06B6D4]" /> System Active</span>
-              <svg className="w-14 h-5 text-blue-500 overflow-visible" viewBox="0 0 50 20">
+            <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+              <span className="flex items-center gap-1"><Sparkles className="w-3 h-3 text-amber-600" /> System Active</span>
+              <svg className="w-14 h-5 text-amber-500 overflow-visible" viewBox="0 0 50 20">
                 <path d="M0,15 Q10,5 20,12 T40,4 T50,8" fill="none" stroke="currentColor" strokeWidth="2" />
               </svg>
             </div>
           </div>
 
           {/* Card 2: Active */}
-          <div className="backdrop-blur-md bg-[#111827]/60 border border-white/5 rounded-2xl p-5 hover:border-cyan-500/20 transition-all duration-300 relative overflow-hidden group shadow-lg shadow-blue-950/20">
-            <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#06B6D4] opacity-35 group-hover:opacity-100 transition-opacity" />
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all duration-200 relative overflow-hidden group shadow-sm">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[10px] font-extrabold text-[#64748B] uppercase tracking-wider block">Active Projects</span>
-                <span className="text-2xl font-black text-[#F8FAFC] font-heading mt-1.5 block">{runningCount}</span>
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Active Projects</span>
+                <span className="text-3xl font-bold text-slate-900 font-heading mt-1.5 block">{runningCount}</span>
               </div>
-              <div className="w-9 h-9 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400">
-                <Sparkles className="w-5 h-5 animate-pulse" />
+              <div className="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200 flex items-center justify-center text-sky-600">
+                <Sparkles className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[10px] text-[#64748B]">
-              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping" /> In Production</span>
-              <svg className="w-14 h-5 text-cyan-500 overflow-visible" viewBox="0 0 50 20">
+            <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
+              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-amber-500 animate-ping" /> In Production</span>
+              <svg className="w-14 h-5 text-sky-600 overflow-visible" viewBox="0 0 50 20">
                 <path d="M0,10 Q10,18 20,8 T40,16 T50,4" fill="none" stroke="currentColor" strokeWidth="2" />
               </svg>
             </div>
           </div>
 
           {/* Card 3: Completed */}
-          <div className="backdrop-blur-md bg-[#111827]/60 border border-white/5 rounded-2xl p-5 hover:border-emerald-500/20 transition-all duration-300 relative overflow-hidden group shadow-lg shadow-blue-950/20">
-            <div className="absolute top-0 left-0 w-full h-[1.5px] bg-[#10B981] opacity-35 group-hover:opacity-100 transition-opacity" />
+          <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 transition-all duration-200 relative overflow-hidden group shadow-sm">
             <div className="flex justify-between items-start">
               <div>
-                <span className="text-[10px] font-extrabold text-[#64748B] uppercase tracking-wider block">Completed Projects</span>
-                <span className="text-2xl font-black text-[#F8FAFC] font-heading mt-1.5 block">{completedCount}</span>
+                <span className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider block">Completed Projects</span>
+                <span className="text-3xl font-bold text-slate-900 font-heading mt-1.5 block">{completedCount}</span>
               </div>
-              <div className="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+              <div className="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200 flex items-center justify-center text-emerald-600">
                 <CheckCircle className="w-5 h-5" />
               </div>
             </div>
-            <div className="mt-3 flex items-center justify-between text-[10px] text-[#64748B]">
+            <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500">
               <span className="flex items-center gap-1">100% Finalized</span>
-              <svg className="w-14 h-5 text-emerald-500 overflow-visible" viewBox="0 0 50 20">
+              <svg className="w-14 h-5 text-emerald-600 overflow-visible" viewBox="0 0 50 20">
                 <path d="M0,18 Q15,10 30,15 T50,2" fill="none" stroke="currentColor" strokeWidth="2" />
               </svg>
             </div>
@@ -238,13 +232,13 @@ export default function TeamMemberDashboard() {
         </div>
 
         {/* Projects Filter Tabs */}
-        <div className="flex items-center gap-4 border-b border-white/5 pb-2 z-10 relative">
+        <div className="flex items-center gap-2 border-b border-slate-200 pb-3 z-10 relative">
           <button
             onClick={() => setProjectFilter('running')}
-            className={`flex items-center gap-2 pb-2 text-sm font-bold border-b-2 transition ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
               projectFilter === 'running'
-                ? 'border-[#06B6D4] text-[#06B6D4] font-semibold'
-                : 'border-transparent text-[#64748B] hover:text-[#CBD5E1]'
+                ? 'bg-amber-50 text-amber-900 border border-amber-300 font-bold'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
             <Layers className="w-4 h-4" />
@@ -252,10 +246,10 @@ export default function TeamMemberDashboard() {
           </button>
           <button
             onClick={() => setProjectFilter('completed')}
-            className={`flex items-center gap-2 pb-2 text-sm font-bold border-b-2 transition ${
+            className={`flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-semibold transition ${
               projectFilter === 'completed'
-                ? 'border-emerald-500 text-emerald-400 font-semibold'
-                : 'border-transparent text-[#64748B] hover:text-[#CBD5E1]'
+                ? 'bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold'
+                : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-50'
             }`}
           >
             <CheckCircle className="w-4 h-4" />
@@ -265,13 +259,13 @@ export default function TeamMemberDashboard() {
 
         {/* Visible projects rendering */}
         {visibleProjects.length === 0 ? (
-          <div className="backdrop-blur-md bg-[#111827]/40 border border-white/5 p-12 rounded-2xl flex flex-col items-center justify-center text-center gap-4 z-10 relative">
-            <Folder className="w-12 h-12 text-[#64748B]" />
+          <div className="bg-slate-50 border border-slate-200 p-12 rounded-2xl flex flex-col items-center justify-center text-center gap-4 z-10 relative">
+            <Folder className="w-12 h-12 text-slate-400" />
             <div>
-              <h3 className="text-[#F8FAFC] font-semibold">
+              <h3 className="text-slate-900 font-semibold">
                 {projectFilter === 'running' ? 'No active projects' : 'No completed projects'}
               </h3>
-              <p className="text-xs text-[#64748B] mt-1">
+              <p className="text-xs text-slate-500 mt-1">
                 {searchVal ? 'No projects match your search query.' : 'No projects found in this tab.'}
               </p>
             </div>
@@ -284,54 +278,54 @@ export default function TeamMemberDashboard() {
               const isCompleted = proj.status === 'completed';
               const isCritical = openIssues > 0;
               
-              let statusBorderClass = 'border-l-4 border-l-cyan-400 hover:shadow-[0_0_20px_rgba(6,182,212,0.15)]';
+              let statusBorderClass = 'border-l-4 border-l-amber-500 hover:border-slate-300';
               if (isCompleted) {
-                statusBorderClass = 'border-l-4 border-l-emerald-500 hover:shadow-[0_0_20px_rgba(16,185,129,0.15)]';
+                statusBorderClass = 'border-l-4 border-l-emerald-500 hover:border-slate-300';
               } else if (isCritical) {
-                statusBorderClass = 'border-l-4 border-l-red-500 hover:shadow-[0_0_20px_rgba(239,68,68,0.15)]';
+                statusBorderClass = 'border-l-4 border-l-red-500 hover:border-slate-300';
               }
 
               return (
                 <div 
                   key={proj.id}
-                  className={`relative backdrop-blur-md bg-[rgba(17,24,39,0.75)] border border-[rgba(255,255,255,0.08)] p-4 rounded-2xl flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-300 hover:-translate-y-1 hover:bg-[#111827]/90 group ${statusBorderClass}`}
+                  className={`relative bg-white border border-slate-200 p-4 rounded-2xl shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4 transition-all duration-200 hover:bg-slate-50/50 group ${statusBorderClass}`}
                 >
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-3 mb-1.5">
-                      <span className="font-mono text-[9px] font-extrabold tracking-wider text-[#06B6D4] uppercase bg-[#06B6D4]/5 border border-[#06B6D4]/20 px-2 py-0.5 rounded">
+                    <div className="flex items-center gap-2.5 mb-1.5">
+                      <span className="font-mono text-[11px] font-bold text-slate-800 uppercase bg-slate-100 border border-slate-200 px-2 py-0.5 rounded">
                         {proj.project_code}
                       </span>
-                      <span className={`text-[8px] font-extrabold uppercase px-2 py-0.5 rounded border ${
+                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full border ${
                         isCompleted 
-                          ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20'
+                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
                           : isCritical
-                          ? 'bg-red-500/10 text-red-400 border-red-500/20 animate-pulse'
-                          : 'bg-blue-500/10 text-blue-400 border-blue-500/20'
+                          ? 'bg-red-50 text-red-700 border-red-200 animate-pulse'
+                          : 'bg-sky-50 text-sky-800 border-sky-200'
                       }`}>
                         {proj.status}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-sm text-[#F8FAFC] truncate font-heading leading-snug group-hover:text-[#06B6D4] transition-colors duration-200" title={proj.project_name}>
+                    <h3 className="font-bold text-sm text-slate-900 truncate font-heading leading-snug group-hover:text-amber-700 transition-colors duration-200" title={proj.project_name}>
                       {proj.project_name}
                     </h3>
                     
                     <div className="flex items-center gap-4 mt-2">
-                      <span className="text-[10px] text-[#64748B]">
-                        Client: <strong className="text-[#CBD5E1] font-semibold">{proj.customer_name}</strong>
+                      <span className="text-[11px] text-slate-500">
+                        Client: <strong className="text-slate-800 font-semibold">{proj.customer_name}</strong>
                       </span>
                     </div>
                   </div>
 
-                  <div className="w-full md:w-64 flex flex-col gap-2 shrink-0 my-2 md:my-0 md:px-4 md:border-l md:border-white/5">
+                  <div className="w-full md:w-64 flex flex-col gap-2 shrink-0 my-2 md:my-0 md:px-4 md:border-l md:border-slate-200">
                     <div className="w-full flex flex-col gap-1.5">
-                      <div className="flex justify-between items-center text-[9px] text-[#64748B] font-extrabold uppercase tracking-wider">
+                      <div className="flex justify-between items-center text-[10px] text-slate-500 font-bold uppercase tracking-wider">
                         <span>My Progress</span>
-                        <span className="text-[#F8FAFC] font-mono">{progress}%</span>
+                        <span className="text-slate-900 font-mono">{progress}%</span>
                       </div>
-                      <div className="w-full h-1.5 bg-slate-950 rounded-full overflow-hidden border border-white/5">
+                      <div className="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
                         <div 
-                          className={`h-full bg-gradient-to-r ${isCompleted ? 'from-emerald-500 to-teal-400' : 'from-[#3B82F6] to-[#06B6D4]'} rounded-full transition-all duration-500`}
+                          className={`h-full ${isCompleted ? 'bg-emerald-500' : 'bg-amber-500'} rounded-full transition-all duration-500`}
                           style={{ width: `${progress}%` }}
                         />
                       </div>
@@ -339,18 +333,18 @@ export default function TeamMemberDashboard() {
                     
                     <div className="flex gap-4 mt-1">
                       <div className="flex items-center gap-1.5" title="Open Issues">
-                        <AlertTriangle className={`w-3.5 h-3.5 ${openIssues > 0 ? 'text-red-400 animate-pulse' : 'text-slate-500'}`} />
-                        <span className={`text-[10px] font-bold ${openIssues > 0 ? 'text-red-400' : 'text-[#64748B]'}`}>
+                        <AlertTriangle className={`w-3.5 h-3.5 ${openIssues > 0 ? 'text-red-600 animate-pulse' : 'text-slate-400'}`} />
+                        <span className={`text-[11px] font-bold ${openIssues > 0 ? 'text-red-700' : 'text-slate-500'}`}>
                           {openIssues}
                         </span>
                       </div>
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 md:pl-4 md:border-l md:border-white/5 border-t border-white/5 md:border-t-0 pt-3 md:pt-0">
+                  <div className="flex items-center gap-2 shrink-0 md:pl-4 md:border-l md:border-slate-200 border-t border-slate-200 md:border-t-0 pt-3 md:pt-0">
                     <button
                       onClick={(e) => handleProjectNavigation(e, proj.id)}
-                      className="text-[10px] font-extrabold uppercase tracking-widest px-4 py-2 rounded-xl border border-[#06B6D4]/30 text-[#06B6D4] bg-[#06B6D4]/5 hover:bg-[#06B6D4]/10 hover:border-[#06B6D4]/60 hover:shadow-[0_0_12px_rgba(6,182,212,0.25)] flex items-center gap-1.5 group transition-all duration-300 w-full md:w-auto justify-center"
+                      className="text-xs font-bold uppercase tracking-wider px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 shadow-sm flex items-center gap-1.5 group transition-all duration-200 w-full md:w-auto justify-center"
                     >
                       {navigatingToProject === proj.id ? (
                         <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -370,16 +364,13 @@ export default function TeamMemberDashboard() {
       </div>
       {/* --- FULL SCREEN NAVIGATION LOADER --- */}
       {navigatingToProject && (
-        <div className="fixed inset-0 bg-[#090f1d]/90 backdrop-blur-md z-[9999] flex flex-col items-center justify-center animate-fadeIn">
-          <div className="relative">
-            <div className="absolute inset-0 bg-[#06B6D4] blur-[30px] opacity-20 rounded-full animate-pulse"></div>
-            <Loader2 className="w-16 h-16 text-[#06B6D4] animate-spin relative z-10" />
-          </div>
-          <p className="text-[#06B6D4] mt-6 font-mono text-sm tracking-[0.3em] uppercase animate-pulse">
-            Establishing Secure Link...
+        <div className="fixed inset-0 bg-white/90 backdrop-blur-sm z-[9999] flex flex-col items-center justify-center animate-fadeIn">
+          <Loader2 className="w-12 h-12 text-amber-500 animate-spin relative z-10" />
+          <p className="text-slate-900 mt-4 font-bold text-sm tracking-widest uppercase">
+            Opening Project Workspace...
           </p>
-          <p className="text-slate-500 mt-2 font-mono text-[10px] tracking-widest uppercase">
-            Decrypting Workspace Data
+          <p className="text-slate-500 mt-1 text-xs">
+            Loading workspace data
           </p>
         </div>
       )}
