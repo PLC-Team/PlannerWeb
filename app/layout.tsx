@@ -5,8 +5,11 @@ import { Inter } from 'next/font/google';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'WorkSync',
-  description: 'WorkSync - Production-ready team task management system.',
+  title: 'Faith Automation | Operations Planner',
+  description: 'Faith Automation - Project Planning, Task Tracking & Daily Work Report Portal',
+  icons: {
+    icon: '/faith-logo.png',
+  },
 };
 
 export const dynamic = 'force-dynamic';

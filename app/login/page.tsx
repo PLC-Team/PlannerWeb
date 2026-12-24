@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
 import { getEmailFromEmployeeId } from '@/app/actions/auth';
-import { Lock, Mail, Loader2, Sparkles, Shield, User as UserIcon, Cpu, Layers, Terminal } from 'lucide-react';
+import { Lock, Loader2, Shield, User as UserIcon } from 'lucide-react';
 
 
 
@@ -77,22 +77,21 @@ export default function LoginPage() {
 
   return (
     <div className="flex min-h-screen bg-white text-slate-900">
-      {/* Left Column: WorkSync Brand Showcase */}
+      {/* Left Column: Faith Automation Brand Showcase */}
       <div className="hidden lg:flex lg:w-1/2 flex-col justify-between p-8 xl:p-12 bg-white border-r border-slate-200 relative overflow-hidden">
         <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center py-4 px-4">
-          <div className="w-20 h-20 rounded-2xl bg-amber-500 flex items-center justify-center shadow-sm shadow-amber-500/20 mb-6">
-            <Cpu className="w-10 h-10 text-slate-950" />
-          </div>
-          <h1 className="text-3xl xl:text-4xl font-extrabold tracking-tight text-slate-900 font-heading">
-            WorkSync
-          </h1>
-          <p className="mt-3 text-base xl:text-lg font-semibold tracking-wide text-slate-600 max-w-md">
-            Project Planning, Task Tracking &amp; Daily Work Report Portal
+          <img
+            src="/faith-logo.png"
+            alt="Faith Automation Logo"
+            className="w-full max-w-lg max-h-[44vh] h-auto object-contain"
+          />
+          <p className="mt-5 text-lg xl:text-xl font-bold tracking-wide text-slate-700">
+            Operations Planner Portal
           </p>
         </div>
 
         <div className="relative z-10 flex items-center justify-between text-xs text-slate-500 border-t border-slate-200 pt-6">
-          <span>WorkSync · Operations Planner</span>
+          <span>Faith Automation · Operations Planner</span>
           <span>PostgreSQL / Supabase Ready</span>
         </div>
       </div>
@@ -102,12 +101,14 @@ export default function LoginPage() {
         <div className="w-full max-w-md mx-auto space-y-8">
           <div>
             <div className="flex lg:hidden items-center justify-center gap-3 mb-6">
-              <div className="w-11 h-11 rounded-xl bg-amber-500 flex items-center justify-center shadow-sm shrink-0">
-                <Cpu className="w-6 h-6 text-slate-950" />
-              </div>
+              <img
+                src="/faith-logo.png"
+                alt="Faith Automation Logo"
+                className="h-12 w-auto object-contain shrink-0"
+              />
               <div>
                 <div className="text-lg font-extrabold text-slate-900 leading-tight">
-                  WorkSync
+                  Faith Automation
                 </div>
                 <div className="text-xs font-semibold text-slate-600">
                   Operations Planner

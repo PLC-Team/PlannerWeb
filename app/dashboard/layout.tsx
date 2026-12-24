@@ -4,7 +4,6 @@ import React from 'react';
 import Sidebar from '@/components/layout/Sidebar';
 import Topbar from '@/components/layout/Topbar';
 import useUser from '@/lib/hooks/useUser';
-import { Loader2 } from 'lucide-react';
 
 export default function DashboardLayout({
   children,
@@ -24,8 +23,13 @@ export default function DashboardLayout({
           </div>
         ) : (
           <>
-            <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
-            <p className="text-slate-600 font-medium text-sm">Loading your profile...</p>
+            <img
+              src="/faith-logo.png"
+              alt="Faith Automation Logo"
+              className="h-16 w-auto object-contain animate-pulse"
+            />
+            <p className="text-slate-900 font-extrabold text-base tracking-tight">Faith Automation</p>
+            <p className="text-slate-500 font-medium text-xs">Loading Operations Planner...</p>
           </>
         )}
       </div>

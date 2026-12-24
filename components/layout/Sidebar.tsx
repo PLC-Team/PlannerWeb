@@ -175,16 +175,21 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
       <aside className={`sidebar flex flex-col justify-between h-screen fixed left-0 top-0 z-50 p-6 bg-white text-slate-800 border-r border-slate-200 transition-transform duration-300 ${isCollapsed ? 'w-[80px]' : 'w-[280px]'} ${isMobileMenuOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}`}>
         <div>
           {/* Brand Logo & Collapse Toggle */}
-          <div className={`flex items-center gap-3 mb-8 ${isCollapsed ? 'flex-col justify-center' : 'justify-between'}`}>
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center shadow-sm shadow-amber-500/20 flex-shrink-0">
-                <Sparkles className="w-5 h-5 text-slate-950" />
-              </div>
+          <div className={`flex items-center gap-3 mb-6 pb-4 border-b border-slate-200 ${isCollapsed ? 'flex-col justify-center' : 'justify-between'}`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <img
+                src="/faith-logo.png"
+                alt="Faith Automation Logo"
+                className={`${isCollapsed ? 'h-9 w-auto' : 'h-10 w-auto'} object-contain shrink-0`}
+              />
               {!isCollapsed && (
-                <div>
-                  <h1 className="font-extrabold text-lg tracking-tight text-slate-900 font-heading leading-tight">
-                    WorkSync
+                <div className="overflow-hidden leading-tight">
+                  <h1 className="font-extrabold text-sm tracking-tight text-slate-900 font-heading truncate">
+                    Faith Automation
                   </h1>
+                  <p className="text-[11px] text-slate-600 font-semibold truncate">
+                    Operations Planner
+                  </p>
                 </div>
               )}
             </div>
