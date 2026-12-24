@@ -334,3 +334,46 @@ export async function getProjectManpowerCounts(projectCode: string): Promise<Pro
     supplierAvailable: supplier.available,
   };
 }
+
+const DEFAULT_PLC_ACTIVITY_TYPES = [
+  'Cycle Time Support',
+  'Inhouse Commissioning',
+  'Offline Logic Development',
+  'Onsite Commissioning',
+  'Production Support',
+  'Virtual Commissioning',
+];
+
+/** Fetches active PLC Activity Types from Supplier Attendance's ActivityType table, with safe fallback defaults. */
+export async function getPlcActivityTypes(): Promise<{
+  success: boolean;
+  activityTypes: string[];
+}> {
+  const pool = getSupplierDbPool();
+  if (!pool) {
+    return { success: true, activityTypes: DEFAULT_PLC_ACTIVITY_TYPES };
+  }
+
+  try {
+    const result = await pool.query<{ name: string }>(
+      `
+        SELECT name
+        FROM "ActivityType"
+        WHERE "isActive" = true
+        ORDER BY name ASC
+      `
+    );
+
+    const names = Array.from(
+      new Set(result.rows.map((r) => r.name?.trim()).filter(Boolean) as string[])
+    );
+
+    return {
+      success: true,
+      activityTypes: names.length > 0 ? names : DEFAULT_PLC_ACTIVITY_TYPES,
+    };
+  } catch (err) {
+    console.error('Error fetching PLC Activity Types from Supplier Attendance DB:', err);
+    return { success: false, activityTypes: DEFAULT_PLC_ACTIVITY_TYPES };
+  }
+}

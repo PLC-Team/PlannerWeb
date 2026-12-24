@@ -4,7 +4,7 @@ import React, { useState, useEffect, useMemo } from 'react';
 import useSWR from 'swr';
 import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
-import { getAllProjectCodes } from '@/app/actions/projects';
+import { getAllProjectCodes, getPlcActivityTypes } from '@/app/actions/projects';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -16,7 +16,8 @@ import {
   CheckCircle,
   FileText,
   Download,
-  Users
+  Users,
+  Wrench
 } from 'lucide-react';
 
 const getMidnightDate = (dateVal: Date | string) => {
@@ -35,11 +36,42 @@ const dayDiff = (date1: Date | string, date2: Date | string) => {
   return Math.floor((d1.getTime() - d2.getTime()) / (1000 * 60 * 60 * 24));
 };
 
+const GENERAL_NO_TIME_OPTIONS = ['Leave', 'Holiday', 'Week-Off', 'Idle'] as const;
+const GENERAL_NO_DETAILS_OPTIONS = ['Leave', 'Holiday', 'Week-Off'] as const;
+const GENERAL_WORK_REPORT_OPTIONS = ['Leave', 'Holiday', 'Week-Off', 'Idle', 'Training'] as const;
+
+const isProjectCodeSelection = (code: string) =>
+  Boolean(code) && !GENERAL_WORK_REPORT_OPTIONS.includes(code as (typeof GENERAL_WORK_REPORT_OPTIONS)[number]);
+
+const ACTIVITY_PREFIX_REGEX = /^\[Activity Type:\s*([^\]]+)\]\s*\n?/;
+
+const extractActivityAndDetails = (report: { activity_type?: string | null; work_details?: string | null }) => {
+  const rawDetails = report.work_details || '';
+  if (report.activity_type) {
+    return {
+      activityType: report.activity_type,
+      workDetails: rawDetails.replace(ACTIVITY_PREFIX_REGEX, ''),
+    };
+  }
+  const match = rawDetails.match(ACTIVITY_PREFIX_REGEX);
+  if (match) {
+    return {
+      activityType: match[1].trim(),
+      workDetails: rawDetails.slice(match[0].length),
+    };
+  }
+  return {
+    activityType: '',
+    workDetails: rawDetails,
+  };
+};
+
 interface DailyReport {
   id: string;
   user_id: string;
   report_date: string;
   project_code: string;
+  activity_type?: string | null;
   time_in: string;
   time_out: string;
   work_details: string;
@@ -54,6 +86,7 @@ export default function DailyWorkReportPage() {
   
   // Data for form
   const [assignedProjects, setAssignedProjects] = useState<string[]>([]);
+  const [activityTypes, setActivityTypes] = useState<string[]>([]);
   
   // TL Monitoring State
   const [teamMembers, setTeamMembers] = useState<{id: string, name: string, employee_id?: string}[]>([]);
@@ -78,6 +111,7 @@ export default function DailyWorkReportPage() {
   const [formData, setFormData] = useState({
     id: '', // Empty if new
     projectCode: '',
+    activityType: '',
     timeIn: '09:00',
     timeOut: '17:00',
     workDetails: ''
@@ -145,10 +179,16 @@ export default function DailyWorkReportPage() {
           }
         }
 
-        // Fetch All Projects globally via Server Action
-        const res = await getAllProjectCodes();
-        if (res.success && res.codes) {
-          setAssignedProjects(res.codes);
+        // Fetch All Projects & PLC Activity Types globally via Server Actions
+        const [projRes, actRes] = await Promise.all([
+          getAllProjectCodes(),
+          getPlcActivityTypes(),
+        ]);
+        if (projRes.success && projRes.codes) {
+          setAssignedProjects(projRes.codes);
+        }
+        if (actRes.activityTypes) {
+          setActivityTypes(actRes.activityTypes);
         }
       } catch (err) {
         console.error("Error fetching dependencies:", err);
@@ -272,17 +312,20 @@ export default function DailyWorkReportPage() {
     setErrorMsg('');
 
     if (existingReport) {
+      const parsed = extractActivityAndDetails(existingReport);
       setFormData({
         id: existingReport.id,
         projectCode: existingReport.project_code,
+        activityType: parsed.activityType,
         timeIn: existingReport.time_in.substring(0, 5),
         timeOut: existingReport.time_out.substring(0, 5),
-        workDetails: existingReport.work_details
+        workDetails: parsed.workDetails
       });
     } else {
       setFormData({
         id: '',
         projectCode: '',
+        activityType: '',
         timeIn: '09:00',
         timeOut: '17:00',
         workDetails: ''
@@ -295,11 +338,13 @@ export default function DailyWorkReportPage() {
   const handleSave = async () => {
     if (!user || !selectedDate || isReadOnly) return;
     
-    const isTimeExempt = ['Leave', 'Holiday', 'Week-Off', 'Idle'].includes(formData.projectCode);
-    const isWorkDetailsExempt = ['Leave', 'Holiday', 'Week-Off'].includes(formData.projectCode);
+    const isTimeExempt = GENERAL_NO_TIME_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_TIME_OPTIONS)[number]);
+    const isWorkDetailsExempt = GENERAL_NO_DETAILS_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_DETAILS_OPTIONS)[number]);
+    const isProjectCode = isProjectCodeSelection(formData.projectCode);
 
     if (!formData.projectCode || 
         (!isTimeExempt && (!formData.timeIn || !formData.timeOut)) || 
+        (isProjectCode && !formData.activityType.trim()) ||
         (!isWorkDetailsExempt && !formData.workDetails.trim())) {
       setErrorMsg('All applicable fields are mandatory.');
       return;
@@ -308,40 +353,59 @@ export default function DailyWorkReportPage() {
     setIsSaving(true);
     setErrorMsg('');
     const dateStr = selectedDate.toLocaleDateString('en-CA');
+    const cleanWorkDetails = isWorkDetailsExempt
+      ? 'N/A'
+      : formData.workDetails.replace(ACTIVITY_PREFIX_REGEX, '').trim();
+    const resolvedActivityType = isProjectCode ? formData.activityType.trim() : null;
 
-    try {
-      const payload = {
-        user_id: user.id,
-        report_date: dateStr,
-        project_code: formData.projectCode,
-        time_in: isTimeExempt ? '00:00' : formData.timeIn,
-        time_out: isTimeExempt ? '00:00' : formData.timeOut,
-        work_details: isWorkDetailsExempt ? 'N/A' : formData.workDetails,
-        updated_at: new Date().toISOString()
-      };
-
-      let newReport = null;
-
+    const persistReport = async (rowPayload: Record<string, any>) => {
       if (formData.id) {
-        // Update
-        const { data, error } = await supabase
+        return supabase
           .from('daily_work_reports')
-          .update(payload)
+          .update(rowPayload)
           .eq('id', formData.id)
           .select()
           .single();
-        if (error) throw error;
-        newReport = data;
+      }
+      return supabase
+        .from('daily_work_reports')
+        .insert(rowPayload)
+        .select()
+        .single();
+    };
+
+    try {
+      const basePayload = {
+        user_id: user.id,
+        report_date: dateStr,
+        project_code: formData.projectCode,
+        activity_type: resolvedActivityType,
+        time_in: isTimeExempt ? '00:00' : formData.timeIn,
+        time_out: isTimeExempt ? '00:00' : formData.timeOut,
+        work_details: cleanWorkDetails,
+        updated_at: new Date().toISOString()
+      };
+
+      let { data, error } = await persistReport(basePayload);
+
+      // Graceful fallback if Supabase daily_work_reports table has not yet had activity_type column added
+      if (error && (error.code === 'PGRST204' || error.message?.includes('activity_type'))) {
+        const { activity_type: _ignored, ...legacyPayload } = basePayload;
+        const fallbackRes = await persistReport({
+          ...legacyPayload,
+          work_details: resolvedActivityType
+            ? `[Activity Type: ${resolvedActivityType}]\n${cleanWorkDetails}`
+            : cleanWorkDetails,
+        });
+        data = fallbackRes.data;
+        error = fallbackRes.error;
+      }
+
+      if (error) throw error;
+
+      if (formData.id) {
         setReports(prev => prev.map(r => r.id === formData.id ? data : r));
       } else {
-        // Insert
-        const { data, error } = await supabase
-          .from('daily_work_reports')
-          .insert(payload)
-          .select()
-          .single();
-        if (error) throw error;
-        newReport = data;
         setReports(prev => [...prev, data]);
       }
 
@@ -411,14 +475,16 @@ export default function DailyWorkReportPage() {
           if (submittedReport) {
             submittedCount++;
             let status = 'Submitted';
+            const parsedExport = extractActivityAndDetails(submittedReport);
             exportRows.push({
               "Employee ID": u.employee_id || '',
               "Employee Name": u.name,
               "Date": dateStr,
               "Project Code": submittedReport.project_code,
+              "Activity Type": parsedExport.activityType || '',
               "Time In": submittedReport.time_in ? submittedReport.time_in.substring(0, 5) : '',
               "Time Out": submittedReport.time_out ? submittedReport.time_out.substring(0, 5) : '',
-              "Work Details": submittedReport.work_details || '',
+              "Work Details": parsedExport.workDetails || '',
               "Report Status": status
             });
           } else {
@@ -428,6 +494,7 @@ export default function DailyWorkReportPage() {
               "Employee Name": u.name,
               "Date": dateStr,
               "Project Code": "",
+              "Activity Type": "",
               "Time In": "",
               "Time Out": "",
               "Work Details": "",
@@ -755,7 +822,14 @@ export default function DailyWorkReportPage() {
                   <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Project Code {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
                   <select 
                     value={formData.projectCode}
-                    onChange={(e) => setFormData({...formData, projectCode: e.target.value})}
+                    onChange={(e) => {
+                      const nextCode = e.target.value;
+                      setFormData((prev) => ({
+                        ...prev,
+                        projectCode: nextCode,
+                        activityType: isProjectCodeSelection(nextCode) ? prev.activityType : '',
+                      }));
+                    }}
                     disabled={isReadOnly}
                     className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   >
@@ -776,7 +850,7 @@ export default function DailyWorkReportPage() {
                 </div>
               </div>
 
-              {!['Leave', 'Holiday', 'Week-Off', 'Idle'].includes(formData.projectCode) && (
+              {!GENERAL_NO_TIME_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_TIME_OPTIONS)[number]) && (
                 <div className="grid grid-cols-2 gap-5">
                   {/* Time In */}
                   <div className="space-y-1.5">
@@ -808,8 +882,31 @@ export default function DailyWorkReportPage() {
                 </div>
               )}
 
+              {/* Activity Type (for Project Code entries) */}
+              {isProjectCodeSelection(formData.projectCode) && (
+                <div className="space-y-1.5">
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
+                    <Wrench className="w-3.5 h-3.5 text-slate-500" /> Activity Type {(!isReadOnly) && <span className="text-red-500">*</span>}
+                  </label>
+                  <select
+                    value={formData.activityType}
+                    onChange={(e) => setFormData({ ...formData, activityType: e.target.value })}
+                    disabled={isReadOnly}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                  >
+                    <option value="">-- Select Activity Type --</option>
+                    {activityTypes.map((typeName) => (
+                      <option key={typeName} value={typeName}>{typeName}</option>
+                    ))}
+                    {formData.activityType && !activityTypes.includes(formData.activityType) && (
+                      <option value={formData.activityType}>{formData.activityType}</option>
+                    )}
+                  </select>
+                </div>
+              )}
+
               {/* Work Details */}
-              {!['Leave', 'Holiday', 'Week-Off'].includes(formData.projectCode) && (
+              {!GENERAL_NO_DETAILS_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_DETAILS_OPTIONS)[number]) && (
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Work Details {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
                   <textarea 
