@@ -6,7 +6,7 @@ import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
 import { replacePunchPoints, renameProjectLine, addProjectLine, deleteProjectLine, getProjectManpowerCounts, ProjectManpowerCounts } from '@/app/actions/projects';
 import { ProjectPlanningTabPanel } from '@/components/dashboard/project-utilization/ProjectPlanningTabPanel';
-import { ProjectManpowerDetailsPanel, type ManpowerSourceFilter } from '@/components/dashboard/project-utilization/ProjectManpowerDetailsPanel';
+import { type ManpowerSourceFilter } from '@/components/dashboard/project-utilization/ProjectManpowerDetailsPanel';
 import { Project, User, Task, TaskComment, Achievement, Issue, ActivityLog, PunchPoint } from '@/types';
 import { 
   Folder, ArrowLeft, ArrowRight, Loader2, Plus, Users, Award, 
@@ -134,6 +134,7 @@ export default function ProjectDetailPage() {
   // --- TABS STATE ---
   const [activeTab, setActiveTab] = useState<string>('overview');
   const [manpowerSourceFilter, setManpowerSourceFilter] = useState<ManpowerSourceFilter>('all');
+  const [scrollToManpowerOnOpen, setScrollToManpowerOnOpen] = useState<boolean>(false);
 
   // --- TIMELINE DRAG-TO-SCROLL STATE ---
   const [activeTimelineTab, setActiveTimelineTab] = useState<string>('');
@@ -537,7 +538,13 @@ export default function ProjectDetailPage() {
     if (user) {
       const tabParam = searchParams.get('tab');
       if (tabParam) {
-        setActiveTab(tabParam);
+        if (tabParam === 'manpower') {
+          setManpowerSourceFilter('all');
+          setScrollToManpowerOnOpen(true);
+          setActiveTab('man-day-planning');
+        } else {
+          setActiveTab(tabParam);
+        }
       } else {
         setActiveTab(user.role === 'team_member' ? 'my-tasks' : 'overview');
       }
@@ -3326,11 +3333,14 @@ export default function ProjectDetailPage() {
           {/* MANAGER & ADMIN TABS */}
           {(role === 'manager' || role === 'admin') && (
             <>
-              {['overview', 'manpower', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => {
-                    if (tab === 'manpower') setManpowerSourceFilter('all');
+                    if (tab === 'man-day-planning') {
+                      setManpowerSourceFilter('all');
+                      setScrollToManpowerOnOpen(false);
+                    }
                     setActiveTab(tab);
                   }}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
@@ -3339,7 +3349,7 @@ export default function ProjectDetailPage() {
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab === 'manpower' ? 'Manpower Details' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Manpower & Planning' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -3348,11 +3358,14 @@ export default function ProjectDetailPage() {
           {/* TEAM LEADER TABS */}
           {role === 'team_leader' && (
             <>
-              {['overview', 'manpower', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => {
-                    if (tab === 'manpower') setManpowerSourceFilter('all');
+                    if (tab === 'man-day-planning') {
+                      setManpowerSourceFilter('all');
+                      setScrollToManpowerOnOpen(false);
+                    }
                     setActiveTab(tab);
                   }}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
@@ -3361,7 +3374,7 @@ export default function ProjectDetailPage() {
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab === 'manpower' ? 'Manpower Details' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Manpower & Planning' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -3538,7 +3551,8 @@ export default function ProjectDetailPage() {
                       key={card.label}
                       onClick={() => {
                         setManpowerSourceFilter(card.filterKey);
-                        setActiveTab('manpower');
+                        setScrollToManpowerOnOpen(true);
+                        setActiveTab('man-day-planning');
                       }}
                       className={`text-left bg-white border ${card.border} p-3.5 rounded-xl flex items-center justify-between gap-3 shadow-sm hover:bg-slate-50 transition-all cursor-pointer`}
                     >
@@ -6136,22 +6150,15 @@ export default function ProjectDetailPage() {
         );
       })()}
 
-      {/* TAB: MANPOWER DETAILS */}
-      {activeTab === 'manpower' &&
-        project &&
-        (role === 'manager' || role === 'admin' || role === 'team_leader') && (
-          <ProjectManpowerDetailsPanel
-            projectCode={project.project_code}
-            projectName={project.project_name}
-            initialSourceFilter={manpowerSourceFilter}
-          />
-        )}
-
-      {/* TAB: MAN-DAY PLANNING */}
+      {/* TAB: MANPOWER & MAN-DAY PLANNING */}
       {activeTab === 'man-day-planning' &&
         project &&
         (role === 'manager' || role === 'admin' || role === 'team_leader') && (
-          <ProjectPlanningTabPanel projectId={project.id} />
+          <ProjectPlanningTabPanel
+            projectId={project.id}
+            initialSourceFilter={manpowerSourceFilter}
+            scrollToManpower={scrollToManpowerOnOpen}
+          />
         )}
 
       {/* TAB: ACTIVITY LOG */}

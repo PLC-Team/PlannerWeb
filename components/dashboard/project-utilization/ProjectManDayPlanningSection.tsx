@@ -14,9 +14,11 @@ import {
 import Link from 'next/link';
 import {
   computePlanTotal,
+  computeProjectUtilizationPct,
   type ProjectManDayPlanRevision,
   type ProjectUtilizationSummary,
 } from '@/lib/projectUtilization';
+import { UtilizationProgressBar } from '@/components/dashboard/utilization/UtilizationBadges';
 import { saveProjectManDayPlan } from '@/app/actions/projectUtilization';
 
 export function ProjectManDayPlanningSection({
@@ -51,7 +53,7 @@ export function ProjectManDayPlanningSection({
   const [changeNote, setChangeNote] = useState<string>('');
   const [saving, setSaving] = useState<boolean>(false);
   const [feedback, setFeedback] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
-  const [showHistory, setShowHistory] = useState<boolean>(planHistory.length > 0);
+  const [showHistory, setShowHistory] = useState<boolean>(false);
 
   useEffect(() => {
     setOfflineDev(String(currentPlan?.offlineDevelopment ?? 0));
@@ -207,64 +209,118 @@ export function ProjectManDayPlanningSection({
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
                   <th className="px-4 py-3 font-bold w-20">Sr. No.</th>
                   <th className="px-4 py-3 font-bold">Category</th>
-                  <th className="px-4 py-3 font-bold text-right w-52">Planned Man-days</th>
+                  <th className="px-4 py-3 font-bold text-right w-44">Planned Man-days</th>
                   {utilizationSummary && (
-                    <th className="px-4 py-3 font-bold text-right w-40">Current Actual</th>
+                    <>
+                      <th className="px-4 py-3 font-bold text-right w-32">Actual</th>
+                      <th className="px-4 py-3 font-bold text-right w-28">Balance</th>
+                      <th className="px-4 py-3 font-bold w-44">Utilization %</th>
+                    </>
                   )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {categoryRows.map((row) => (
-                  <tr key={row.sr} className="hover:bg-slate-50/70">
-                    <td className="px-4 py-2.5 font-mono font-semibold text-slate-500">
-                      {row.sr}
-                    </td>
-                    <td className="px-4 py-2.5 font-bold text-slate-800">{row.label}</td>
-                    <td className="px-4 py-2.5 text-right">
-                      {canEditPlan ? (
-                        <input
-                          type="number"
-                          step="0.5"
-                          min="0"
-                          value={row.value}
-                          onChange={(e) => row.onChange(e.target.value)}
-                          disabled={saving}
-                          className="w-36 px-3 py-1.5 text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
-                        />
-                      ) : (
-                        <span className="font-mono font-bold text-slate-900">
-                          {toNum(row.value)}
-                        </span>
-                      )}
-                    </td>
-                    {utilizationSummary && (
-                      <td className="px-4 py-2.5 text-right font-mono font-semibold text-slate-600">
-                        {row.actual ?? 0}
+                {categoryRows.map((row) => {
+                  const plannedVal = toNum(row.value);
+                  const actualVal = row.actual ?? 0;
+                  const balanceVal = Number((plannedVal - actualVal).toFixed(2));
+                  const utilPct = computeProjectUtilizationPct(actualVal, plannedVal);
+                  const isOver = Boolean(utilizationSummary && balanceVal < 0);
+                  return (
+                    <tr
+                      key={row.sr}
+                      className={isOver ? 'bg-red-50/40 hover:bg-red-50/70' : 'hover:bg-slate-50/70'}
+                    >
+                      <td className="px-4 py-2.5 font-mono font-semibold text-slate-500">
+                        {row.sr}
                       </td>
-                    )}
-                  </tr>
-                ))}
+                      <td className="px-4 py-2.5 font-bold text-slate-800">
+                        <div className="flex items-center gap-2">
+                          <span>{row.label}</span>
+                          {isOver && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-100 border border-red-300 text-red-800 font-bold">
+                              Over
+                            </span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-2.5 text-right">
+                        {canEditPlan ? (
+                          <input
+                            type="number"
+                            step="0.5"
+                            min="0"
+                            value={row.value}
+                            onChange={(e) => row.onChange(e.target.value)}
+                            disabled={saving}
+                            className="w-36 px-3 py-1.5 text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                          />
+                        ) : (
+                          <span className="font-mono font-bold text-slate-900">
+                            {plannedVal}
+                          </span>
+                        )}
+                      </td>
+                      {utilizationSummary && (
+                        <>
+                          <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700">
+                            {actualVal}
+                          </td>
+                          <td
+                            className={`px-4 py-2.5 text-right font-mono font-bold ${
+                              balanceVal < 0 ? 'text-red-700' : 'text-slate-800'
+                            }`}
+                          >
+                            {balanceVal}
+                          </td>
+                          <td className="px-4 py-2.5">
+                            <UtilizationProgressBar pct={utilPct} compact />
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  );
+                })}
 
                 {/* Auto-calculated read-only Total row */}
-                <tr className="bg-amber-50/60 border-t-2 border-amber-200">
-                  <td className="px-4 py-3 font-mono font-bold text-amber-800">6</td>
-                  <td className="px-4 py-3 font-extrabold text-slate-900 uppercase tracking-wide">
-                    Total
-                    <span className="ml-2 text-[10px] font-semibold text-amber-700 normal-case">
-                      (Auto-calculated, Read-Only)
-                    </span>
-                  </td>
-                  <td className="px-4 py-3 text-right">
-                    <span className="inline-block w-36 px-3 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
-                      {calculatedTotal}
-                    </span>
-                  </td>
-                  {utilizationSummary && (
-                    <td className="px-4 py-3 text-right font-mono font-black text-slate-900">
-                      {utilizationSummary.actualManDays}
-                    </td>
-                  )}
-                </tr>
+                {(() => {
+                  const totalActual = utilizationSummary?.actualManDays ?? 0;
+                  const totalBalance = Number((calculatedTotal - totalActual).toFixed(2));
+                  const totalUtilPct = computeProjectUtilizationPct(totalActual, calculatedTotal);
+                  return (
+                    <tr className="bg-amber-50/60 border-t-2 border-amber-200">
+                      <td className="px-4 py-3 font-mono font-bold text-amber-800">6</td>
+                      <td className="px-4 py-3 font-extrabold text-slate-900 uppercase tracking-wide">
+                        Total
+                        <span className="ml-2 text-[10px] font-semibold text-amber-700 normal-case">
+                          (Auto-calculated, Read-Only)
+                        </span>
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <span className="inline-block w-36 px-3 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
+                          {calculatedTotal}
+                        </span>
+                      </td>
+                      {utilizationSummary && (
+                        <>
+                          <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
+                            {totalActual}
+                          </td>
+                          <td
+                            className={`px-4 py-3 text-right font-mono font-black ${
+                              totalBalance < 0 ? 'text-red-700' : 'text-slate-950'
+                            }`}
+                          >
+                            {totalBalance}
+                          </td>
+                          <td className="px-4 py-3">
+                            <UtilizationProgressBar pct={totalUtilPct} compact />
+                          </td>
+                        </>
+                      )}
+                    </tr>
+                  );
+                })()}
               </tbody>
             </table>
           </div>

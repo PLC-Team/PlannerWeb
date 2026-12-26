@@ -17,6 +17,7 @@ import { UtilizationProgressBar, formatUtilizationPct } from '@/components/dashb
 import { ActualManDayDetailReport } from '@/components/dashboard/project-utilization/ActualManDayDetailReport';
 import { ActivityMappingPanel } from '@/components/dashboard/project-utilization/ActivityMappingPanel';
 import { ProjectManDayPlanningSection } from '@/components/dashboard/project-utilization/ProjectManDayPlanningSection';
+import { ProjectManpowerDetailsPanel } from '@/components/dashboard/project-utilization/ProjectManpowerDetailsPanel';
 import {
   AlertTriangle,
   ArrowLeft,
@@ -684,6 +685,12 @@ function ProjectUtilizationContent() {
               onClearCategoryFilter={() => setDetailCategoryFilter('all')}
             />
           </div>
+
+          {/* Section 6: WorkSync In-House & Supplier Attendance Portal Manpower Details */}
+          <ProjectManpowerDetailsPanel
+            projectCode={selectedDetail.summary.projectCode}
+            projectName={selectedDetail.summary.projectName}
+          />
         </div>
       ) : (
         /* SECTION 6: CONSOLIDATED PROJECT-LEVEL SUMMARY TABLE */
