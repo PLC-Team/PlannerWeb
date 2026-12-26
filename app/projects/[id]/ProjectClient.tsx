@@ -5,6 +5,7 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
 import { replacePunchPoints, renameProjectLine, addProjectLine, deleteProjectLine, getProjectManpowerCounts, ProjectManpowerCounts } from '@/app/actions/projects';
+import { ProjectPlanningTabPanel } from '@/components/dashboard/project-utilization/ProjectPlanningTabPanel';
 import { Project, User, Task, TaskComment, Achievement, Issue, ActivityLog, PunchPoint } from '@/types';
 import { 
   Folder, ArrowLeft, ArrowRight, Loader2, Plus, Users, Award, 
@@ -3323,7 +3324,7 @@ export default function ProjectDetailPage() {
           {/* MANAGER & ADMIN TABS */}
           {(role === 'manager' || role === 'admin') && (
             <>
-              {['overview', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -3333,7 +3334,7 @@ export default function ProjectDetailPage() {
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -3342,7 +3343,7 @@ export default function ProjectDetailPage() {
           {/* TEAM LEADER TABS */}
           {role === 'team_leader' && (
             <>
-              {['overview', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
                   onClick={() => setActiveTab(tab)}
@@ -3352,7 +3353,7 @@ export default function ProjectDetailPage() {
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -6109,6 +6110,13 @@ export default function ProjectDetailPage() {
         </div>
         );
       })()}
+
+      {/* TAB: MAN-DAY PLANNING */}
+      {activeTab === 'man-day-planning' &&
+        project &&
+        (role === 'manager' || role === 'admin' || role === 'team_leader') && (
+          <ProjectPlanningTabPanel projectId={project.id} />
+        )}
 
       {/* TAB: ACTIVITY LOG */}
       {activeTab === 'activity-log' && (

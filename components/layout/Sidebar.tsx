@@ -29,7 +29,8 @@ import {
   BookOpen,
   UserCheck,
   ExternalLink,
-  BarChart3
+  BarChart3,
+  Layers
 } from 'lucide-react';
 
 interface MenuLink {
@@ -122,6 +123,7 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
           { name: 'User Management', href: '/dashboard/admin?tab=users', icon: Users },
           { name: 'Hierarchy Management', href: '/dashboard/admin?tab=hierarchy', icon: GitMerge },
           { name: 'System Activity Log', href: '/dashboard/admin?tab=logs', icon: Database },
+          { name: 'Project Man-day Utilization', href: '/dashboard/project-utilization', icon: Layers },
           { name: 'Training', href: '/dashboard/training', icon: BookOpen },
         ];
 
@@ -136,7 +138,10 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
           { name: 'Reporting Hierarchy', href: '/dashboard/hierarchy', icon: GitMerge },
           { name: 'Daily Work Report', href: '/dashboard/daily-report', icon: Sparkles },
           ...(role === 'manager' || role === 'team_leader'
-            ? [{ name: 'Team Utilization', href: '/dashboard/team-utilization', icon: BarChart3 }]
+            ? [
+                { name: 'Team Utilization', href: '/dashboard/team-utilization', icon: BarChart3 },
+                { name: 'Project Man-day Utilization', href: '/dashboard/project-utilization', icon: Layers },
+              ]
             : []),
           { name: 'Training', href: '/dashboard/training', icon: BookOpen },
           ...(role === 'manager' || role === 'team_leader'
