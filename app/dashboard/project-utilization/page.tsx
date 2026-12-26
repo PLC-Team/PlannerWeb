@@ -13,7 +13,7 @@ import {
   type ProjectUtilizationSummary,
 } from '@/lib/projectUtilization';
 import { exportProjectSummaryWorkbook } from '@/lib/projectUtilizationExport';
-import { UtilizationProgressBar, formatUtilizationPct } from '@/components/dashboard/utilization/UtilizationBadges';
+import { UtilizationProgressBar } from '@/components/dashboard/utilization/UtilizationBadges';
 import { ActualManDayDetailReport } from '@/components/dashboard/project-utilization/ActualManDayDetailReport';
 import { ActivityMappingPanel } from '@/components/dashboard/project-utilization/ActivityMappingPanel';
 import { ProjectManDayPlanningSection } from '@/components/dashboard/project-utilization/ProjectManDayPlanningSection';
@@ -26,14 +26,12 @@ import {
   ChevronRight,
   ClipboardList,
   Download,
-  Folder,
   GitMerge,
   Layers,
   Loader2,
   RefreshCw,
   Search,
   ShieldAlert,
-  TrendingUp,
 } from 'lucide-react';
 import {
   ResponsiveContainer,
@@ -169,184 +167,6 @@ function ProjectUtilizationContent() {
 
   return (
     <div className="flex flex-col gap-5 max-w-7xl mx-auto pb-12 animated-fade">
-      {/* Header & Global Controls */}
-      <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-100 pb-4">
-          <div>
-            <div className="flex items-center gap-2 text-[11px] font-semibold text-slate-500 uppercase tracking-wider mb-1">
-              <button
-                type="button"
-                onClick={() => handleSelectProject('')}
-                className="hover:text-amber-700 transition-colors"
-              >
-                All Projects
-              </button>
-              {selectedDetail && (
-                <>
-                  <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
-                  <span className="text-amber-700 font-bold">
-                    {selectedDetail.summary.projectCode} — {selectedDetail.summary.projectName}
-                  </span>
-                </>
-              )}
-            </div>
-
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading flex items-center gap-2.5 flex-wrap">
-              <span className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
-                <Layers className="w-5 h-5" />
-              </span>
-              Project Man-day Utilization
-              <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
-                {yearLabel}
-              </span>
-            </h1>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2.5">
-            <button
-              type="button"
-              onClick={() => setShowMappingModal(true)}
-              disabled={workspaceLoading}
-              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border transition ${
-                unmappedActivityTypesCount > 0
-                  ? 'bg-amber-50 border-amber-300 text-amber-900 hover:bg-amber-100'
-                  : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50'
-              }`}
-            >
-              <GitMerge className="w-3.5 h-3.5 text-amber-600" />
-              Activity Mapping
-              {unmappedActivityTypesCount > 0 && (
-                <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-mono text-[10px]">
-                  {unmappedActivityTypesCount} Unmapped
-                </span>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => void reloadWorkspace()}
-              disabled={workspaceLoading}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition disabled:opacity-50"
-            >
-              <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading ? 'animate-spin' : ''}`} />
-              Refresh
-            </button>
-
-            {!selectedDetail && (
-              <button
-                type="button"
-                onClick={() => void handleExportSummary()}
-                disabled={exportingSummary || workspaceLoading || filteredProjects.length === 0}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs uppercase tracking-wider shadow-sm transition disabled:opacity-50"
-              >
-                {exportingSummary ? (
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                ) : (
-                  <Download className="w-4 h-4" />
-                )}
-                Export Summary Excel
-              </button>
-            )}
-          </div>
-        </div>
-
-        {/* Filters Row */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 items-end">
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Project Code
-            </label>
-            <div className="relative">
-              <Folder className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={selectedProjectId}
-                onChange={(e) => handleSelectProject(e.target.value)}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-              >
-                <option value="">All Projects ({allProjects.length})</option>
-                {allProjects.map((p) => (
-                  <option key={p.projectId} value={p.projectId}>
-                    {p.projectCode} — {p.projectName}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Year
-            </label>
-            <div className="relative">
-              <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={yearFilter}
-                onChange={(e) =>
-                  setYearFilter(e.target.value === 'all' ? 'all' : parseInt(e.target.value, 10))
-                }
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-              >
-                <option value="all">All Years (Full Project)</option>
-                {availableYears.map((y) => (
-                  <option key={y} value={y}>
-                    {y}
-                  </option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-600 mb-1">
-              Search Project
-            </label>
-            <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <input
-                type="text"
-                value={projectSearch}
-                onChange={(e) => {
-                  setProjectSearch(e.target.value);
-                  if (selectedProjectId) setSelectedProjectId('');
-                }}
-                placeholder="Search project code, name or customer..."
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
-              />
-            </div>
-          </div>
-        </div>
-
-        {/* Source Integration Status Strip */}
-        {workspace?.sourceStatus && (
-          <div className="flex flex-wrap items-center gap-3 text-[11px] pt-1">
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-semibold ${
-                workspace.sourceStatus.inHouseAvailable
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                  : 'bg-red-50 border-red-200 text-red-700'
-              }`}
-            >
-              WorkSync DWR: {workspace.sourceStatus.inHouseAvailable ? 'Connected' : 'Unavailable'}
-            </span>
-            <span
-              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-semibold ${
-                workspace.sourceStatus.supplierAvailable
-                  ? 'bg-emerald-50 border-emerald-200 text-emerald-700'
-                  : 'bg-red-50 border-red-200 text-red-700'
-              }`}
-            >
-              Supplier Attendance DWR:{' '}
-              {workspace.sourceStatus.supplierAvailable ? 'Connected (Approved Only)' : 'Unavailable'}
-            </span>
-            {workspace.sourceStatus.supplierError && (
-              <span className="text-red-600 font-medium">
-                {workspace.sourceStatus.supplierError}
-              </span>
-            )}
-          </div>
-        )}
-      </div>
-
       {/* Loading / Error */}
       {workspaceLoading ? (
         <div className="bg-white border border-slate-200 rounded-2xl p-16 flex flex-col items-center justify-center gap-3 shadow-sm">
@@ -385,6 +205,48 @@ function ProjectUtilizationContent() {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  value={yearFilter}
+                  onChange={(e) =>
+                    setYearFilter(e.target.value === 'all' ? 'all' : parseInt(e.target.value, 10))
+                  }
+                  className="pl-8 pr-2.5 py-1.5 bg-white border border-amber-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+                  <option value="all">All Years</option>
+                  {availableYears.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setShowMappingModal(true)}
+                disabled={workspaceLoading}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 transition"
+              >
+                <GitMerge className="w-3.5 h-3.5 text-amber-600" />
+                Activity Mapping
+                {unmappedActivityTypesCount > 0 && (
+                  <span className="px-1.5 py-0.5 rounded-full bg-amber-500 text-slate-950 font-mono text-[10px]">
+                    {unmappedActivityTypesCount}
+                  </span>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => void reloadWorkspace()}
+                disabled={workspaceLoading}
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-amber-300 text-slate-700 hover:bg-amber-100 transition disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading ? 'animate-spin' : ''}`} />
+              </button>
+
               {selectedDetail.canEditPlan && (
                 <button
                   type="button"
@@ -704,176 +566,194 @@ function ProjectUtilizationContent() {
           />
         </div>
       ) : (
-        /* SECTION 6: CONSOLIDATED PROJECT-LEVEL SUMMARY TABLE */
-        <div className="flex flex-col gap-5">
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-              <span className="text-[11px] font-bold uppercase text-slate-500 block">
-                Visible Projects
+        /* PROJECT MAN-DAY UTILIZATION — TABLE-ONLY VIEW */
+        <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+          <div className="px-5 py-3.5 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <span className="w-8 h-8 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
+                <Layers className="w-4 h-4" />
               </span>
-              <span className="text-3xl font-black font-mono text-slate-900 mt-1 block">
-                {filteredProjects.length}
+              <h1 className="text-sm sm:text-base font-extrabold text-slate-900 uppercase tracking-wider">
+                Project Man-day Utilization
+              </h1>
+              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+                {yearLabel}
               </span>
-              <span className="text-[11px] text-slate-500 mt-1 block">
-                {filteredProjects.filter((p) => p.hasPlan).length} With Plan ·{' '}
-                {overallTotals.overUtilizedCount} Over-Utilized
-              </span>
-            </div>
-
-            <div className="bg-white border border-sky-200 rounded-2xl p-4 shadow-sm">
-              <span className="text-[11px] font-bold uppercase text-slate-500 block">
-                Total Planned Man-days
-              </span>
-              <span className="text-3xl font-black font-mono text-sky-700 mt-1 block">
-                {overallTotals.planned}
-              </span>
-              <span className="text-[11px] text-slate-500 mt-1 block">Across 5 Project Categories</span>
-            </div>
-
-            <div className="bg-white border border-emerald-200 rounded-2xl p-4 shadow-sm">
-              <span className="text-[11px] font-bold uppercase text-slate-500 block">
-                Total Actual Man-days
-              </span>
-              <span className="text-3xl font-black font-mono text-emerald-700 mt-1 block">
-                {overallTotals.actual}
-              </span>
-              <span className="text-[11px] text-slate-500 mt-1 block">
-                {overallTotals.internal} WorkSync · {overallTotals.supplier} Supplier
+              <span className="text-xs font-semibold text-slate-500">
+                ({filteredProjects.length} {filteredProjects.length === 1 ? 'Project' : 'Projects'})
               </span>
             </div>
 
-            <div
-              className={`bg-white border rounded-2xl p-4 shadow-sm ${
-                overallTotals.balance < 0 ? 'border-red-300 bg-red-50/30' : 'border-amber-200'
-              }`}
-            >
-              <span className="text-[11px] font-bold uppercase text-slate-500 block">
-                Overall Balance Man-days
-              </span>
-              <span
-                className={`text-3xl font-black font-mono mt-1 block ${
-                  overallTotals.balance < 0 ? 'text-red-700' : 'text-amber-700'
-                }`}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  value={projectSearch}
+                  onChange={(e) => setProjectSearch(e.target.value)}
+                  placeholder="Search project..."
+                  className="pl-8 pr-3 py-1.5 w-44 sm:w-52 bg-white border border-slate-300 rounded-lg text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                />
+              </div>
+
+              <div className="relative">
+                <Calendar className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <select
+                  value={yearFilter}
+                  onChange={(e) =>
+                    setYearFilter(e.target.value === 'all' ? 'all' : parseInt(e.target.value, 10))
+                  }
+                  className="pl-8 pr-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+                  <option value="all">All Years</option>
+                  {availableYears.map((y) => (
+                    <option key={y} value={y}>
+                      {y}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => void handleExportSummary()}
+                disabled={exportingSummary || workspaceLoading || filteredProjects.length === 0}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs shadow-sm transition disabled:opacity-50"
               >
-                {overallTotals.balance}
-              </span>
-              <span className="text-[11px] text-slate-500 mt-1 block">
-                {overallTotals.unmapped > 0
-                  ? `${overallTotals.unmapped} Unmapped Man-days`
-                  : 'Planned − Actual'}
-              </span>
-            </div>
+                {exportingSummary ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Download className="w-3.5 h-3.5" />
+                )}
+                Export Excel
+              </button>
 
-            <div className="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm">
-              <span className="text-[11px] font-bold uppercase text-slate-500 block mb-1.5">
-                Overall Utilization %
-              </span>
-              <UtilizationProgressBar pct={overallTotals.pct} />
-              <span className="text-[11px] text-slate-500 mt-2 block">
-                {formatUtilizationPct(overallTotals.pct)} Overall ({yearLabel})
-              </span>
+              <button
+                type="button"
+                onClick={() => void reloadWorkspace()}
+                disabled={workspaceLoading}
+                title="Refresh"
+                className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition disabled:opacity-50"
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading ? 'animate-spin' : ''}`} />
+              </button>
             </div>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
-            <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
-                  <TrendingUp className="w-4 h-4 text-amber-600" />
-                  Consolidated Project Planned vs Actual Summary ({yearLabel})
-                </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Click any project row to open category-wise utilization, manage its plan, or inspect DWR details
-                </p>
-              </div>
-              <span className="text-xs font-semibold text-slate-600">
-                {filteredProjects.length} {filteredProjects.length === 1 ? 'Project' : 'Projects'}
-              </span>
+          {workspace?.sourceStatus?.supplierError && (
+            <div className="px-5 py-2 bg-red-50 border-b border-red-200 text-[11px] text-red-700 font-medium">
+              Supplier Attendance Portal: {workspace.sourceStatus.supplierError}
             </div>
+          )}
 
-            {filteredProjects.length === 0 ? (
-              <div className="py-12 text-center text-sm text-slate-500">
-                No projects match the active search/filter.
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                      <th className="px-4 py-3 font-bold">Project Code</th>
-                      <th className="px-4 py-3 font-bold">Project Name</th>
-                      <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
-                      <th className="px-4 py-3 font-bold text-right">In-house Utilized Manpower</th>
-                      <th className="px-4 py-3 font-bold text-right">Supplier Utilized Manpower</th>
-                      <th className="px-4 py-3 font-bold text-right">Actual Total</th>
-                      <th className="px-4 py-3 font-bold text-right">Balance</th>
-                      <th className="px-4 py-3 font-bold min-w-[180px]">Utilization</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-100">
-                    {filteredProjects.map((proj) => (
-                      <tr
-                        key={proj.projectId}
-                        onClick={() => handleSelectProject(proj.projectId)}
-                        className={`cursor-pointer transition-colors group ${
-                          proj.isOverUtilized
-                            ? 'bg-red-50/40 hover:bg-red-50/70'
-                            : 'hover:bg-amber-50/40'
+          {filteredProjects.length === 0 ? (
+            <div className="py-12 text-center text-sm text-slate-500">
+              No projects match the active search/filter.
+            </div>
+          ) : (
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
+                    <th className="px-4 py-3 font-bold">Project Name</th>
+                    <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
+                    <th className="px-4 py-3 font-bold text-right">Utilized Man-days(Inhouse)</th>
+                    <th className="px-4 py-3 font-bold text-right">Utilized Man-days(Supplier)</th>
+                    <th className="px-4 py-3 font-bold text-right">Total Utilized Man-days</th>
+                    <th className="px-4 py-3 font-bold text-right">Balance</th>
+                    <th className="px-4 py-3 font-bold min-w-[180px]">Utilization</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100">
+                  {filteredProjects.map((proj) => (
+                    <tr
+                      key={proj.projectId}
+                      onClick={() => handleSelectProject(proj.projectId)}
+                      className={`cursor-pointer transition-colors group ${
+                        proj.isOverUtilized
+                          ? 'bg-red-50/40 hover:bg-red-50/70'
+                          : 'hover:bg-amber-50/40'
+                      }`}
+                    >
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-2 flex-wrap">
+                          <span className="font-bold text-slate-900 group-hover:text-amber-700">
+                            {proj.projectName}
+                          </span>
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-semibold">
+                            {proj.projectCode}
+                          </span>
+                          {proj.isOverUtilized && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-100 border border-red-300 text-red-800 font-bold">
+                              Over-Utilized
+                            </span>
+                          )}
+                          <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0" />
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
+                        {proj.plannedManDays}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                        {proj.internalManDays}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                        {proj.supplierManDays}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
+                        {proj.actualManDays}
+                      </td>
+                      <td
+                        className={`px-4 py-3 text-right font-mono font-bold ${
+                          proj.balanceManDays < 0 ? 'text-red-700' : 'text-slate-800'
                         }`}
                       >
-                        <td className="px-4 py-3 whitespace-nowrap">
-                          <div className="flex items-center gap-2">
-                            <span className="font-mono font-bold text-slate-900 group-hover:text-amber-700">
-                              {proj.projectCode}
-                            </span>
-                            {!proj.hasPlan && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-500 font-semibold">
-                                No Plan
-                              </span>
-                            )}
-                            {proj.isOverUtilized && (
-                              <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-100 border border-red-300 text-red-800 font-bold">
-                                Over-Utilized
-                              </span>
-                            )}
-                            <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600" />
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 font-medium text-slate-800">
-                          <div>{proj.projectName}</div>
-                          <div className="text-[10px] text-slate-500">
-                            {proj.customerName} · {proj.status}
-                          </div>
-                        </td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
-                          {proj.plannedManDays}
-                        </td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
-                          {proj.internalManDays}
-                        </td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
-                          {proj.supplierManDays}
-                        </td>
-                        <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
-                          {proj.actualManDays}
-                        </td>
-                        <td
-                          className={`px-4 py-3 text-right font-mono font-bold ${
-                            proj.balanceManDays < 0 ? 'text-red-700' : 'text-slate-800'
-                          }`}
-                        >
-                          {proj.balanceManDays}
-                        </td>
-                        <td className="px-4 py-3">
-                          <UtilizationProgressBar pct={proj.utilizationPct} />
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </div>
+                        {proj.balanceManDays}
+                      </td>
+                      <td className="px-4 py-3">
+                        <UtilizationProgressBar pct={proj.utilizationPct} />
+                      </td>
+                    </tr>
+                  ))}
+
+                  {/* Totals Summary Row */}
+                  <tr
+                    className={`border-t-2 ${
+                      overallTotals.balance < 0
+                        ? 'bg-red-50/50 border-red-300'
+                        : 'bg-slate-100/80 border-slate-300'
+                    }`}
+                  >
+                    <td className="px-4 py-3 font-extrabold text-slate-950 uppercase tracking-wide">
+                      Total
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-black text-slate-950">
+                      {overallTotals.planned}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-black text-sky-800">
+                      {overallTotals.internal}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-black text-amber-800">
+                      {overallTotals.supplier}
+                    </td>
+                    <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
+                      {overallTotals.actual}
+                    </td>
+                    <td
+                      className={`px-4 py-3 text-right font-mono font-black ${
+                        overallTotals.balance < 0 ? 'text-red-700' : 'text-slate-950'
+                      }`}
+                    >
+                      {overallTotals.balance}
+                    </td>
+                    <td className="px-4 py-3">
+                      <UtilizationProgressBar pct={overallTotals.pct} />
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          )}
         </div>
       )}
 
