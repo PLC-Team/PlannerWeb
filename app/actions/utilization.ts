@@ -4,12 +4,15 @@ import { createClient as createAdminClient } from '@supabase/supabase-js';
 import { createClient as createServerSupabase } from '@/lib/supabase/server';
 import {
   aggregateEmployeeUtilization,
-  calculateEmployeeMonthlyUtilization,
+  AnnualUtilizationSettings,
   calculateEmployeeYearlyUtilization,
   DayBreakdownRow,
+  DEFAULT_ANNUAL_HOLIDAY_ALLOWANCE,
+  DEFAULT_ANNUAL_LEAVE_ALLOWANCE,
   DepartmentUtilizationSummary,
   EmployeeIdentity,
   EmployeeUtilizationSummary,
+  getDefaultAnnualSettings,
   getLastSixMonths,
   getYearMonths,
   HierarchyLinkRow,
@@ -22,6 +25,8 @@ import {
   TeamLeaderUtilizationSummary,
   TeamTransferRow,
 } from '@/lib/utilization';
+
+const ANNUAL_SETTINGS_ACTION = 'UTILIZATION_ANNUAL_SETTINGS';
 
 export interface EmployeeTrendSeries {
   employeeId: string;
@@ -61,6 +66,7 @@ export interface TeamUtilizationDashboardPayload {
   viewMode?: 'monthly' | 'yearly';
   year?: number;
   month?: number;
+  settings?: AnnualUtilizationSettings;
   departmentSummary?: DepartmentUtilizationSummary;
   teamLeaders?: TeamLeaderUtilizationSummary[];
   employees?: EmployeeUtilizationSummary[];
@@ -73,6 +79,7 @@ export interface EmployeeUtilizationDetailPayload {
   success: boolean;
   error?: string;
   viewMode?: 'monthly' | 'yearly';
+  settings?: AnnualUtilizationSettings;
   summary?: EmployeeUtilizationSummary;
   breakdown?: DayBreakdownRow[];
   yearlyMonths?: Array<{
@@ -137,6 +144,163 @@ async function verifyAuthorizedCaller(): Promise<
       name: profile.name,
     },
   };
+}
+
+function normalizeNonNegativeInt(val: unknown, fallback: number, max = 365): number {
+  const n = typeof val === 'number' ? val : parseInt(String(val ?? ''), 10);
+  if (!Number.isFinite(n) || Number.isNaN(n)) return fallback;
+  return Math.min(max, Math.max(0, Math.trunc(n)));
+}
+
+function sanitizeHolidayDatesForYear(dates: unknown, year: number): string[] {
+  if (!Array.isArray(dates)) return [];
+  const prefix = `${year}-`;
+  const clean = new Set<string>();
+  for (const item of dates) {
+    const s = String(item || '').trim().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(s) || !s.startsWith(prefix)) continue;
+    const d = new Date(`${s}T00:00:00Z`);
+    if (!Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s) {
+      clean.add(s);
+    }
+  }
+  return Array.from(clean).sort();
+}
+
+async function loadAnnualSettingsMap(years: number[]): Promise<Map<number, AnnualUtilizationSettings>> {
+  const map = new Map<number, AnnualUtilizationSettings>();
+  for (const y of years) {
+    map.set(y, getDefaultAnnualSettings(y));
+  }
+
+  try {
+    const supabaseAdmin = getSupabaseAdmin();
+    const { data, error } = await supabaseAdmin
+      .from('activity_logs')
+      .select('details, created_at')
+      .eq('action', ANNUAL_SETTINGS_ACTION)
+      .order('created_at', { ascending: false })
+      .limit(200);
+
+    if (error || !data) return map;
+
+    const seenYears = new Set<number>();
+    for (const row of data) {
+      const details = (row as { details?: Record<string, unknown>; created_at?: string }).details;
+      const yRaw = details?.year;
+      const y = typeof yRaw === 'number' ? yRaw : parseInt(String(yRaw || ''), 10);
+      if (!Number.isFinite(y) || seenYears.has(y)) continue;
+      if (!map.has(y)) continue;
+
+      seenYears.add(y);
+      map.set(y, {
+        year: y,
+        annualLeaveAllowance: normalizeNonNegativeInt(
+          details?.annualLeaveAllowance,
+          DEFAULT_ANNUAL_LEAVE_ALLOWANCE
+        ),
+        annualHolidayAllowance: normalizeNonNegativeInt(
+          details?.annualHolidayAllowance,
+          DEFAULT_ANNUAL_HOLIDAY_ALLOWANCE
+        ),
+        companyHolidayDates: sanitizeHolidayDatesForYear(details?.companyHolidayDates, y),
+        isCustom: true,
+        updatedByName: typeof details?.updatedByName === 'string' ? details.updatedByName : null,
+        updatedAt:
+          typeof details?.updatedAt === 'string'
+            ? details.updatedAt
+            : (row as { created_at?: string }).created_at || null,
+      });
+    }
+  } catch (err) {
+    console.error('Error loading annual utilization settings:', err);
+  }
+
+  return map;
+}
+
+/** Returns Leave & Holiday Settings for a given calendar year (viewable by Manager & Team Leader). */
+export async function getAnnualUtilizationSettings(year: number): Promise<{
+  success: boolean;
+  error?: string;
+  settings?: AnnualUtilizationSettings;
+}> {
+  try {
+    const authResult = await verifyAuthorizedCaller();
+    if (!authResult.ok) return { success: false, error: authResult.error };
+
+    const safeYear = Math.min(2100, Math.max(2020, Math.trunc(year)));
+    const map = await loadAnnualSettingsMap([safeYear]);
+    return { success: true, settings: map.get(safeYear) || getDefaultAnnualSettings(safeYear) };
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to load settings.';
+    return { success: false, error: message };
+  }
+}
+
+/** Updates annual Leave & Holiday allowance settings for a given year (Manager/Admin only). */
+export async function saveAnnualUtilizationSettings(params: {
+  year: number;
+  annualLeaveAllowance: number;
+  annualHolidayAllowance: number;
+  companyHolidayDates?: string[];
+}): Promise<{
+  success: boolean;
+  error?: string;
+  settings?: AnnualUtilizationSettings;
+}> {
+  try {
+    const authResult = await verifyAuthorizedCaller();
+    if (!authResult.ok) return { success: false, error: authResult.error };
+
+    const caller = authResult.user;
+    if (caller.role === 'team_leader') {
+      return {
+        success: false,
+        error: 'Forbidden: Only Managers can modify Leave & Holiday Settings.',
+      };
+    }
+
+    const safeYear = Math.min(2100, Math.max(2020, Math.trunc(params.year)));
+    const annualLeaveAllowance = normalizeNonNegativeInt(
+      params.annualLeaveAllowance,
+      DEFAULT_ANNUAL_LEAVE_ALLOWANCE
+    );
+    const annualHolidayAllowance = normalizeNonNegativeInt(
+      params.annualHolidayAllowance,
+      DEFAULT_ANNUAL_HOLIDAY_ALLOWANCE
+    );
+    const companyHolidayDates = sanitizeHolidayDatesForYear(params.companyHolidayDates, safeYear);
+    const updatedAt = new Date().toISOString();
+
+    const settingsPayload: AnnualUtilizationSettings = {
+      year: safeYear,
+      annualLeaveAllowance,
+      annualHolidayAllowance,
+      companyHolidayDates,
+      isCustom: true,
+      updatedByName: caller.name,
+      updatedAt,
+    };
+
+    const supabaseAdmin = getSupabaseAdmin();
+    const { error } = await supabaseAdmin.from('activity_logs').insert({
+      user_id: caller.id,
+      action: ANNUAL_SETTINGS_ACTION,
+      details: {
+        ...settingsPayload,
+        updatedBy: caller.id,
+      },
+    });
+
+    if (error) throw error;
+
+    return { success: true, settings: settingsPayload };
+  } catch (err: unknown) {
+    console.error('Error saving annual utilization settings:', err);
+    const message = err instanceof Error ? err.message : 'Failed to save Leave & Holiday settings.';
+    return { success: false, error: message };
+  }
 }
 
 async function loadScopedTeamHierarchy(caller: {
@@ -236,7 +400,9 @@ function buildTeamLeaderSummaries(
       memberCount: teamMembers.length,
       calendarWorkingDays: agg.calendarWorkingDays,
       leaveDays: agg.leaveDays,
+      excessLeaveDays: agg.excessLeaveDays,
       holidayDays: agg.holidayDays,
+      excessHolidayDays: agg.excessHolidayDays,
       trainingDays: agg.trainingDays,
       eligibleDays: agg.totalEligibleDays,
       productiveDays: agg.totalProductiveDays,
@@ -249,11 +415,37 @@ function buildTeamLeaderSummaries(
   });
 }
 
-function buildTrendWindow(
+type EvaluatedYearResult = ReturnType<typeof calculateEmployeeYearlyUtilization>;
+
+function evaluateEmployeesAcrossYears(
+  employees: EmployeeIdentity[],
+  years: number[],
+  groupedDwrs: Map<string, Map<string, RawDwrEntry[]>>,
+  settingsMap: Map<number, AnnualUtilizationSettings>,
+  nowDate: Date
+): Map<string, EvaluatedYearResult> {
+  const results = new Map<string, EvaluatedYearResult>();
+  const uniqueYears = Array.from(new Set(years));
+
+  for (const emp of employees) {
+    const empDwrs = groupedDwrs.get(emp.id);
+    for (const y of uniqueYears) {
+      const settings = settingsMap.get(y) || getDefaultAnnualSettings(y);
+      results.set(
+        `${emp.id}|${y}`,
+        calculateEmployeeYearlyUtilization(emp, y, empDwrs, nowDate, settings)
+      );
+    }
+  }
+
+  return results;
+}
+
+function buildTrendWindowFromEvaluated(
   teamLeaders: TeamLeaderInfo[],
   employees: EmployeeIdentity[],
-  groupedDwrs: Map<string, Map<string, RawDwrEntry[]>>,
-  monthsWindow: MonthKeySpec[]
+  monthsWindow: MonthKeySpec[],
+  evaluatedMap: Map<string, EvaluatedYearResult>
 ): {
   trend: MonthlyTrendPoint[];
   employeeTrends: EmployeeTrendSeries[];
@@ -270,16 +462,19 @@ function buildTrendWindow(
 
   const trend: MonthlyTrendPoint[] = monthsWindow.map((mSpec) => {
     const monthEmpSummaries = employees.map((emp) => {
-      const rows = groupedDwrs.get(emp.id)?.get(mSpec.monthKey) || [];
-      const res = calculateEmployeeMonthlyUtilization(emp, mSpec.year, mSpec.month, rows).summary;
+      const evalYear = evaluatedMap.get(`${emp.id}|${mSpec.year}`);
+      const mRes = evalYear?.monthlyBreakdown.find((b) => b.monthKey === mSpec.monthKey)?.summary;
+      if (!mRes) {
+        throw new Error(`Missing evaluated month ${mSpec.monthKey} for ${emp.id}`);
+      }
       employeeTrendsMap.get(emp.id)?.points.push({
         monthKey: mSpec.monthKey,
         label: mSpec.label,
-        utilizationPct: res.utilizationPct,
-        productiveDays: res.productiveDays,
-        eligibleDays: res.eligibleDays,
+        utilizationPct: mRes.utilizationPct,
+        productiveDays: mRes.productiveDays,
+        eligibleDays: mRes.eligibleDays,
       });
-      return res;
+      return mRes;
     });
 
     const overallAgg = aggregateEmployeeUtilization(monthEmpSummaries);
@@ -316,7 +511,7 @@ function buildTrendWindow(
 /**
  * Computes department, Team Leader, and employee utilization for Monthly (with 6-month trends)
  * or Yearly (12-month Jan-Dec actual daily aggregation + prior year comparison) mode.
- * Strictly scopes Team Leaders to their own team on the server.
+ * Applies weekly-off (Sundays + 2 Saturdays/month) and cumulative annual Leave & Holiday settings identically across both views.
  */
 export async function getTeamUtilizationDashboard(params: {
   year: number;
@@ -335,36 +530,44 @@ export async function getTeamUtilizationDashboard(params: {
     const month = Math.min(12, Math.max(1, Math.trunc(params.month)));
 
     const { teamLeaders, employees } = await loadScopedTeamHierarchy(caller);
+    const nowDate = new Date();
 
     if (viewMode === 'yearly') {
       const monthsWindow = getYearMonths(year);
       const prevYear = year - 1;
-      const startDate = `${prevYear}-01-01`;
-      const endDate = `${year}-12-31`;
+      const neededYears = [prevYear, year];
+      const settingsMap = await loadAnnualSettingsMap(neededYears);
 
       const allDwrRows = await fetchDwrsInRange(
         employees.map((e) => e.id),
-        startDate,
-        endDate
+        `${prevYear}-01-01`,
+        `${year}-12-31`
       );
       const groupedDwrs = groupDwrsByUserAndMonth(allDwrRows);
+      const evaluatedMap = evaluateEmployeesAcrossYears(
+        employees,
+        neededYears,
+        groupedDwrs,
+        settingsMap,
+        nowDate
+      );
 
       const employeeSummaries: EmployeeUtilizationSummary[] = employees.map(
-        (emp) => calculateEmployeeYearlyUtilization(emp, year, groupedDwrs.get(emp.id)).summary
+        (emp) => evaluatedMap.get(`${emp.id}|${year}`)!.summary
       );
       const tlSummaries = buildTeamLeaderSummaries(teamLeaders, employeeSummaries);
       const departmentSummary = aggregateEmployeeUtilization(employeeSummaries);
-      const { trend, employeeTrends } = buildTrendWindow(teamLeaders, employees, groupedDwrs, monthsWindow);
+      const { trend, employeeTrends } = buildTrendWindowFromEvaluated(
+        teamLeaders,
+        employees,
+        monthsWindow,
+        evaluatedMap
+      );
 
-      // Build Year-wise comparison (previous year vs selected year) using exact daily totals
-      const yearComparison: YearlyTeamComparisonPoint[] = [prevYear, year].map((cmpYear) => {
-        const cmpEmpSummaries =
-          cmpYear === year
-            ? employeeSummaries
-            : employees.map(
-                (emp) =>
-                  calculateEmployeeYearlyUtilization(emp, cmpYear, groupedDwrs.get(emp.id)).summary
-              );
+      const yearComparison: YearlyTeamComparisonPoint[] = neededYears.map((cmpYear) => {
+        const cmpEmpSummaries = employees.map(
+          (emp) => evaluatedMap.get(`${emp.id}|${cmpYear}`)!.summary
+        );
         const overallAgg = aggregateEmployeeUtilization(cmpEmpSummaries);
         const teams: YearlyTeamComparisonPoint['teams'] = {};
         for (const tl of teamLeaders) {
@@ -394,6 +597,7 @@ export async function getTeamUtilizationDashboard(params: {
         viewMode,
         year,
         month,
+        settings: settingsMap.get(year) || getDefaultAnnualSettings(year),
         departmentSummary,
         teamLeaders: tlSummaries,
         employees: employeeSummaries,
@@ -403,30 +607,48 @@ export async function getTeamUtilizationDashboard(params: {
       };
     }
 
-    // Default Monthly Mode
+    // Monthly Mode: fetch from Jan 1 of earliest window year so cumulative annual leaves/holidays apply accurately
     const monthsWindow = getLastSixMonths(year, month);
-    const firstMonth = monthsWindow[0];
+    const neededYears = Array.from(new Set([year, ...monthsWindow.map((m) => m.year)]));
+    const earliestYear = Math.min(...neededYears);
     const lastMonth = monthsWindow[monthsWindow.length - 1];
-    const startDate = `${firstMonth.monthKey}-01`;
     const endDay = new Date(lastMonth.year, lastMonth.month, 0).getDate();
+    const startDate = `${earliestYear}-01-01`;
     const endDate = `${lastMonth.monthKey}-${String(endDay).padStart(2, '0')}`;
 
-    const allDwrRows = await fetchDwrsInRange(
-      employees.map((e) => e.id),
-      startDate,
-      endDate
-    );
+    const [settingsMap, allDwrRows] = await Promise.all([
+      loadAnnualSettingsMap(neededYears),
+      fetchDwrsInRange(
+        employees.map((e) => e.id),
+        startDate,
+        endDate
+      ),
+    ]);
     const groupedDwrs = groupDwrsByUserAndMonth(allDwrRows);
-    const targetMonthKey = lastMonth.monthKey;
+    const evaluatedMap = evaluateEmployeesAcrossYears(
+      employees,
+      neededYears,
+      groupedDwrs,
+      settingsMap,
+      nowDate
+    );
 
+    const targetMonthKey = lastMonth.monthKey;
     const employeeSummaries: EmployeeUtilizationSummary[] = employees.map((emp) => {
-      const monthRows = groupedDwrs.get(emp.id)?.get(targetMonthKey) || [];
-      return calculateEmployeeMonthlyUtilization(emp, year, month, monthRows).summary;
+      const mRes = evaluatedMap
+        .get(`${emp.id}|${year}`)
+        ?.monthlyBreakdown.find((b) => b.monthKey === targetMonthKey)?.summary;
+      return mRes!;
     });
 
     const tlSummaries = buildTeamLeaderSummaries(teamLeaders, employeeSummaries);
     const departmentSummary = aggregateEmployeeUtilization(employeeSummaries);
-    const { trend, employeeTrends } = buildTrendWindow(teamLeaders, employees, groupedDwrs, monthsWindow);
+    const { trend, employeeTrends } = buildTrendWindowFromEvaluated(
+      teamLeaders,
+      employees,
+      monthsWindow,
+      evaluatedMap
+    );
 
     return {
       success: true,
@@ -436,20 +658,23 @@ export async function getTeamUtilizationDashboard(params: {
       viewMode,
       year,
       month,
+      settings: settingsMap.get(year) || getDefaultAnnualSettings(year),
       departmentSummary,
       teamLeaders: tlSummaries,
       employees: employeeSummaries,
       trend,
       employeeTrends,
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error computing team utilization dashboard:', err);
-    return { success: false, error: err?.message || 'Failed to compute utilization data.' };
+    const message = err instanceof Error ? err.message : 'Failed to compute utilization data.';
+    return { success: false, error: message };
   }
 }
 
 /**
- * Fetches monthly date-wise or yearly 12-month utilization report and trend for a single authorized employee.
+ * Fetches monthly date-wise or yearly 12-month utilization report and trend for a single authorized employee,
+ * applying weekly-off rules and cumulative annual leave & holiday allowances.
  */
 export async function getEmployeeUtilizationDetail(params: {
   employeeId: string;
@@ -477,18 +702,35 @@ export async function getEmployeeUtilizationDetail(params: {
       };
     }
 
+    const nowDate = new Date();
+
     if (viewMode === 'yearly') {
-      const startDate = `${year}-01-01`;
-      const endDate = `${year}-12-31`;
-      const rows = await fetchDwrsInRange([targetEmployee.id], startDate, endDate);
+      const [settingsMap, rows] = await Promise.all([
+        loadAnnualSettingsMap([year]),
+        fetchDwrsInRange([targetEmployee.id], `${year}-01-01`, `${year}-12-31`),
+      ]);
+      const settings = settingsMap.get(year) || getDefaultAnnualSettings(year);
       const byMonth = groupDwrsByUserAndMonth(rows).get(targetEmployee.id);
-      const yearlyRes = calculateEmployeeYearlyUtilization(targetEmployee, year, byMonth);
+      const yearlyRes = calculateEmployeeYearlyUtilization(
+        targetEmployee,
+        year,
+        byMonth,
+        nowDate,
+        settings
+      );
 
       return {
         success: true,
         viewMode,
+        settings,
         summary: yearlyRes.summary,
-        yearlyMonths: yearlyRes.monthlyBreakdown,
+        yearlyMonths: yearlyRes.monthlyBreakdown.map((mb) => ({
+          monthKey: mb.monthKey,
+          label: mb.label,
+          year: mb.year,
+          month: mb.month,
+          summary: mb.summary,
+        })),
         employeeTrend: yearlyRes.monthlyBreakdown.map((mb) => ({
           monthKey: mb.monthKey,
           label: mb.label,
@@ -500,49 +742,61 @@ export async function getEmployeeUtilizationDetail(params: {
     }
 
     const monthsWindow = getLastSixMonths(year, month);
-    const firstMonth = monthsWindow[0];
+    const neededYears = Array.from(new Set([year, ...monthsWindow.map((m) => m.year)]));
+    const earliestYear = Math.min(...neededYears);
     const lastMonth = monthsWindow[monthsWindow.length - 1];
-    const startDate = `${firstMonth.monthKey}-01`;
     const endDay = new Date(lastMonth.year, lastMonth.month, 0).getDate();
+    const startDate = `${earliestYear}-01-01`;
     const endDate = `${lastMonth.monthKey}-${String(endDay).padStart(2, '0')}`;
 
-    const rows = await fetchDwrsInRange([targetEmployee.id], startDate, endDate);
-    const byMonth = groupDwrsByUserAndMonth(rows).get(targetEmployee.id) || new Map<string, RawDwrEntry[]>();
+    const [settingsMap, rows] = await Promise.all([
+      loadAnnualSettingsMap(neededYears),
+      fetchDwrsInRange([targetEmployee.id], startDate, endDate),
+    ]);
+    const byMonth = groupDwrsByUserAndMonth(rows).get(targetEmployee.id);
 
-    const selectedRows = byMonth.get(lastMonth.monthKey) || [];
-    const { summary, breakdown } = calculateEmployeeMonthlyUtilization(
-      targetEmployee,
-      year,
-      month,
-      selectedRows
-    );
+    const yearEvaluations = new Map<number, EvaluatedYearResult>();
+    for (const y of neededYears) {
+      yearEvaluations.set(
+        y,
+        calculateEmployeeYearlyUtilization(
+          targetEmployee,
+          y,
+          byMonth,
+          nowDate,
+          settingsMap.get(y) || getDefaultAnnualSettings(y)
+        )
+      );
+    }
+
+    const selectedMonthEntry = yearEvaluations
+      .get(year)!
+      .monthlyBreakdown.find((b) => b.monthKey === lastMonth.monthKey)!;
 
     const employeeTrend = monthsWindow.map((mSpec) => {
-      const mRows = byMonth.get(mSpec.monthKey) || [];
-      const res = calculateEmployeeMonthlyUtilization(
-        targetEmployee,
-        mSpec.year,
-        mSpec.month,
-        mRows
-      ).summary;
+      const mRes = yearEvaluations
+        .get(mSpec.year)!
+        .monthlyBreakdown.find((b) => b.monthKey === mSpec.monthKey)!.summary;
       return {
         monthKey: mSpec.monthKey,
         label: mSpec.label,
-        utilizationPct: res.utilizationPct,
-        productiveDays: res.productiveDays,
-        eligibleDays: res.eligibleDays,
+        utilizationPct: mRes.utilizationPct,
+        productiveDays: mRes.productiveDays,
+        eligibleDays: mRes.eligibleDays,
       };
     });
 
     return {
       success: true,
       viewMode,
-      summary,
-      breakdown,
+      settings: settingsMap.get(year) || getDefaultAnnualSettings(year),
+      summary: selectedMonthEntry.summary,
+      breakdown: selectedMonthEntry.breakdown,
       employeeTrend,
     };
-  } catch (err: any) {
+  } catch (err: unknown) {
     console.error('Error computing employee utilization detail:', err);
-    return { success: false, error: err?.message || 'Failed to compute employee utilization.' };
+    const message = err instanceof Error ? err.message : 'Failed to compute employee utilization.';
+    return { success: false, error: message };
   }
 }

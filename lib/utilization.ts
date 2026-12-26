@@ -2,12 +2,38 @@ export type UtilizationStatus =
   | 'Productive'
   | 'Idle'
   | 'Leave'
+  | 'Excess Leave'
   | 'Holiday'
+  | 'Excess Holiday'
   | 'Training'
   | 'DWR Missing'
   | 'DWR Pending'
   | 'DWR Rejected'
   | 'Week-Off';
+
+export interface AnnualUtilizationSettings {
+  year: number;
+  annualLeaveAllowance: number;
+  annualHolidayAllowance: number;
+  companyHolidayDates: string[];
+  isCustom?: boolean;
+  updatedByName?: string | null;
+  updatedAt?: string | null;
+}
+
+export const DEFAULT_ANNUAL_LEAVE_ALLOWANCE = 12;
+export const DEFAULT_ANNUAL_HOLIDAY_ALLOWANCE = 10;
+export const MAX_MONTHLY_SATURDAY_WEEK_OFFS = 2;
+
+export function getDefaultAnnualSettings(year: number): AnnualUtilizationSettings {
+  return {
+    year,
+    annualLeaveAllowance: DEFAULT_ANNUAL_LEAVE_ALLOWANCE,
+    annualHolidayAllowance: DEFAULT_ANNUAL_HOLIDAY_ALLOWANCE,
+    companyHolidayDates: [],
+    isCustom: false,
+  };
+}
 
 export interface RawDwrEntry {
   user_id: string;
@@ -80,7 +106,9 @@ export interface EmployeeUtilizationSummary {
   teamLeaderName: string;
   calendarWorkingDays: number;
   leaveDays: number;
+  excessLeaveDays: number;
   holidayDays: number;
+  excessHolidayDays: number;
   trainingDays: number;
   eligibleDays: number;
   productiveDays: number;
@@ -99,7 +127,9 @@ export interface TeamLeaderUtilizationSummary {
   memberCount: number;
   calendarWorkingDays: number;
   leaveDays: number;
+  excessLeaveDays: number;
   holidayDays: number;
+  excessHolidayDays: number;
   trainingDays: number;
   eligibleDays: number;
   productiveDays: number;
@@ -114,7 +144,9 @@ export interface DepartmentUtilizationSummary {
   totalEmployees: number;
   calendarWorkingDays: number;
   leaveDays: number;
+  excessLeaveDays: number;
   holidayDays: number;
+  excessHolidayDays: number;
   trainingDays: number;
   totalEligibleDays: number;
   totalProductiveDays: number;
@@ -156,11 +188,13 @@ const MONTH_SHORT_NAMES = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug
 const ACTIVITY_PREFIX_REGEX = /^\[Activity Type:\s*([^\]]+)\]\s*\n?/;
 
 const STATUS_PRIORITY: Record<UtilizationStatus, number> = {
-  Productive: 9,
-  Idle: 8,
-  Training: 7,
-  Holiday: 6,
-  Leave: 5,
+  Productive: 11,
+  Idle: 10,
+  Training: 9,
+  Holiday: 8,
+  'Excess Holiday': 7,
+  Leave: 6,
+  'Excess Leave': 5,
   'Week-Off': 4,
   'DWR Pending': 3,
   'DWR Rejected': 2,
@@ -212,7 +246,7 @@ export function extractDwrWorkInfo(entry: RawDwrEntry): {
   };
 }
 
-/** Classifies a single calendar date and optional DWR row into a mutually exclusive UtilizationStatus. */
+/** Classifies raw DWR intent for a single row (before weekly-off & annual allowance resolution). */
 export function classifyDwrDay(dateStr: string, entry?: RawDwrEntry): {
   utilizationStatus: UtilizationStatus;
   dwrStatus: string;
@@ -258,6 +292,24 @@ export function classifyDwrDay(dateStr: string, entry?: RawDwrEntry): {
   }
 
   if (normalizedCode === 'leave') {
+    if (approval === 'pending') {
+      return {
+        utilizationStatus: 'DWR Pending',
+        dwrStatus: 'Leave Pending Approval',
+        projectCode: code,
+        workType: 'Leave',
+        workDetails: cleanDetails,
+      };
+    }
+    if (approval === 'rejected') {
+      return {
+        utilizationStatus: 'DWR Rejected',
+        dwrStatus: 'Leave Rejected',
+        projectCode: code,
+        workType: 'Leave',
+        workDetails: cleanDetails,
+      };
+    }
     return {
       utilizationStatus: 'Leave',
       dwrStatus: 'Approved Leave',
@@ -387,23 +439,73 @@ export function getEvaluatedMonthDates(
   return dates;
 }
 
-/** Calculates utilization metrics and date-wise breakdown for one employee in a specific month. */
-export function calculateEmployeeMonthlyUtilization(
+/**
+ * Selects up to 2 Weekly-Off Saturdays in the evaluated month without requiring manual selection:
+ * 1) Saturdays explicitly logged as 'Week-Off' (max 2),
+ * 2) Unfilled non-holiday Saturdays automatically treated as Saturday Week-Off (up to remaining quota).
+ * Remaining Saturdays stay normal working days (or 'DWR Missing' if a 3rd+ 'Week-Off' was logged).
+ */
+function selectMonthlySaturdayWeekOffs(
+  dates: string[],
+  dwrByDate: Map<string, RawDwrEntry>,
+  companyHolidaySet: Set<string>
+): Set<string> {
+  const selected = new Set<string>();
+  const satDates = dates.filter((d) => new Date(`${d}T00:00:00Z`).getUTCDay() === 6);
+
+  // Priority 1: Explicit 'Week-Off' DWR entries (capped at 2)
+  for (const satDate of satDates) {
+    if (selected.size >= MAX_MONTHLY_SATURDAY_WEEK_OFFS) break;
+    const entry = dwrByDate.get(satDate);
+    if (entry && classifyDwrDay(satDate, entry).utilizationStatus === 'Week-Off') {
+      selected.add(satDate);
+    }
+  }
+
+  // Priority 2: Automatic Weekly-Off on unfilled non-holiday Saturdays (no manual DWR required)
+  for (const satDate of satDates) {
+    if (selected.size >= MAX_MONTHLY_SATURDAY_WEEK_OFFS) break;
+    if (selected.has(satDate)) continue;
+    const entry = dwrByDate.get(satDate);
+    if (!entry && !companyHolidaySet.has(satDate)) {
+      selected.add(satDate);
+    }
+  }
+
+  return selected;
+}
+
+interface CumulativeCounters {
+  leaveCount: number;
+  holidayCount: number;
+}
+
+/**
+ * Evaluates a single month for one employee while advancing cumulative yearly Leave & Holiday
+ * counters so allowance limits apply identically across Monthly and Yearly reports.
+ */
+function evaluateSingleMonthWithState(
   employee: EmployeeIdentity,
   year: number,
   month: number,
   employeeDwrs: RawDwrEntry[],
-  nowDate: Date = new Date()
+  settings: AnnualUtilizationSettings,
+  counters: CumulativeCounters,
+  nowDate: Date
 ): {
   summary: EmployeeUtilizationSummary;
   breakdown: DayBreakdownRow[];
 } {
   const dwrByDate = buildDeduplicatedDwrMap(employeeDwrs);
   const dates = getEvaluatedMonthDates(year, month, dwrByDate, nowDate);
+  const companyHolidaySet = new Set(settings.companyHolidayDates || []);
+  const satWeekOffSet = selectMonthlySaturdayWeekOffs(dates, dwrByDate, companyHolidaySet);
 
   let calendarWorkingDays = 0;
   let leaveDays = 0;
+  let excessLeaveDays = 0;
   let holidayDays = 0;
+  let excessHolidayDays = 0;
   let trainingDays = 0;
   let productiveDays = 0;
   let idleDays = 0;
@@ -417,19 +519,80 @@ export function calculateEmployeeMonthlyUtilization(
   for (const dateStr of dates) {
     const dow = new Date(`${dateStr}T00:00:00Z`).getUTCDay();
     const dayName = WEEKDAY_NAMES[dow];
-    const classified = classifyDwrDay(dateStr, dwrByDate.get(dateStr));
+    const entry = dwrByDate.get(dateStr);
+    const raw = classifyDwrDay(dateStr, entry);
+    const isDeclaredHoliday = companyHolidaySet.has(dateStr);
+
+    let resolvedStatus: UtilizationStatus = raw.utilizationStatus;
+    let resolvedDwrStatus = raw.dwrStatus;
+    let resolvedProjectCode = raw.projectCode;
+    let resolvedWorkType = raw.workType;
+    const resolvedDetails = raw.workDetails;
+
+    if (dow === 0) {
+      // Every Sunday is Weekly-Off unless productive work was actually logged;
+      // overlapping Holiday/Leave/Training logs on Sunday never double-count or consume allowance.
+      if (raw.utilizationStatus !== 'Productive') {
+        resolvedStatus = 'Week-Off';
+        resolvedDwrStatus = 'Sunday (Week-Off)';
+        resolvedProjectCode = raw.projectCode === '-' ? 'Week-Off' : raw.projectCode;
+        resolvedWorkType = 'Week-Off';
+      }
+    } else if (satWeekOffSet.has(dateStr)) {
+      resolvedStatus = 'Week-Off';
+      resolvedDwrStatus = entry ? 'Saturday (Week-Off)' : 'Saturday (Auto Week-Off)';
+      resolvedProjectCode = entry ? raw.projectCode : 'Week-Off';
+      resolvedWorkType = 'Week-Off';
+    } else {
+      // Normal working day (Monday-Friday OR Remaining Saturday)
+      if (raw.utilizationStatus === 'Week-Off') {
+        // Explicit 'Week-Off' beyond the 2-Saturday monthly allowance counts as unworked working day
+        resolvedStatus = 'DWR Missing';
+        resolvedDwrStatus = 'Week-Off Limit Exceeded (2 Sat/Mo)';
+        resolvedProjectCode = raw.projectCode;
+        resolvedWorkType = 'Week-Off (Exceeded)';
+      } else if (raw.utilizationStatus === 'Leave') {
+        counters.leaveCount += 1;
+        if (counters.leaveCount <= settings.annualLeaveAllowance) {
+          resolvedStatus = 'Leave';
+          resolvedDwrStatus = `Approved Leave (${counters.leaveCount}/${settings.annualLeaveAllowance})`;
+        } else {
+          resolvedStatus = 'Excess Leave';
+          resolvedDwrStatus = `Leave Beyond Allowance (${counters.leaveCount}/${settings.annualLeaveAllowance})`;
+        }
+      } else if (
+        raw.utilizationStatus === 'Holiday' ||
+        (raw.utilizationStatus === 'DWR Missing' && isDeclaredHoliday)
+      ) {
+        if (counters.holidayCount < settings.annualHolidayAllowance) {
+          counters.holidayCount += 1;
+          resolvedStatus = 'Holiday';
+          resolvedDwrStatus = `Company Holiday (${counters.holidayCount}/${settings.annualHolidayAllowance})`;
+          resolvedProjectCode = raw.projectCode === '-' ? 'Holiday' : raw.projectCode;
+          resolvedWorkType = 'Holiday';
+        } else if (raw.utilizationStatus === 'Holiday') {
+          counters.holidayCount += 1;
+          resolvedStatus = 'Excess Holiday';
+          resolvedDwrStatus = `Holiday Beyond Allowance (${counters.holidayCount}/${settings.annualHolidayAllowance})`;
+        } else {
+          // Declared holiday exceeded annual allowance and employee has no DWR -> Missing
+          resolvedStatus = 'DWR Missing';
+          resolvedDwrStatus = 'Not Filled';
+        }
+      }
+    }
 
     breakdown.push({
       date: dateStr,
       day: dayName,
-      dwrStatus: classified.dwrStatus,
-      projectCode: classified.projectCode,
-      workType: classified.workType,
-      workDetails: classified.workDetails,
-      utilizationStatus: classified.utilizationStatus,
+      dwrStatus: resolvedDwrStatus,
+      projectCode: resolvedProjectCode,
+      workType: resolvedWorkType,
+      workDetails: resolvedDetails,
+      utilizationStatus: resolvedStatus,
     });
 
-    switch (classified.utilizationStatus) {
+    switch (resolvedStatus) {
       case 'Week-Off':
         weekOffDays += 1;
         break;
@@ -437,9 +600,18 @@ export function calculateEmployeeMonthlyUtilization(
         calendarWorkingDays += 1;
         leaveDays += 1;
         break;
+      case 'Excess Leave':
+        // Counted as eligible working day with 0 productive days (absence beyond allowance)
+        calendarWorkingDays += 1;
+        excessLeaveDays += 1;
+        break;
       case 'Holiday':
         calendarWorkingDays += 1;
         holidayDays += 1;
+        break;
+      case 'Excess Holiday':
+        calendarWorkingDays += 1;
+        excessHolidayDays += 1;
         break;
       case 'Training':
         calendarWorkingDays += 1;
@@ -482,7 +654,9 @@ export function calculateEmployeeMonthlyUtilization(
       teamLeaderName: employee.teamLeaderName,
       calendarWorkingDays,
       leaveDays,
+      excessLeaveDays,
       holidayDays,
+      excessHolidayDays,
       trainingDays,
       eligibleDays,
       productiveDays,
@@ -497,13 +671,42 @@ export function calculateEmployeeMonthlyUtilization(
   };
 }
 
+/**
+ * Calculates utilization metrics and date-wise breakdown for one employee in a specific month.
+ * Note: For exact cumulative annual leave/holiday limits across prior months of the year,
+ * prefer calculateEmployeeYearlyUtilization which returns every month computed cumulatively from Jan 1.
+ */
+export function calculateEmployeeMonthlyUtilization(
+  employee: EmployeeIdentity,
+  year: number,
+  month: number,
+  employeeDwrs: RawDwrEntry[],
+  nowDate: Date = new Date(),
+  settings: AnnualUtilizationSettings = getDefaultAnnualSettings(year)
+): {
+  summary: EmployeeUtilizationSummary;
+  breakdown: DayBreakdownRow[];
+} {
+  return evaluateSingleMonthWithState(
+    employee,
+    year,
+    month,
+    employeeDwrs,
+    settings,
+    { leaveCount: 0, holidayCount: 0 },
+    nowDate
+  );
+}
+
 /** Sums day counts across employees to compute weighted Team Leader or Department utilization. */
 export function aggregateEmployeeUtilization(
   summaries: EmployeeUtilizationSummary[]
 ): DepartmentUtilizationSummary {
   let calendarWorkingDays = 0;
   let leaveDays = 0;
+  let excessLeaveDays = 0;
   let holidayDays = 0;
+  let excessHolidayDays = 0;
   let trainingDays = 0;
   let totalEligibleDays = 0;
   let totalProductiveDays = 0;
@@ -515,7 +718,9 @@ export function aggregateEmployeeUtilization(
   for (const s of summaries) {
     calendarWorkingDays += s.calendarWorkingDays;
     leaveDays += s.leaveDays;
+    excessLeaveDays += s.excessLeaveDays;
     holidayDays += s.holidayDays;
+    excessHolidayDays += s.excessHolidayDays;
     trainingDays += s.trainingDays;
     totalEligibleDays += s.eligibleDays;
     totalProductiveDays += s.productiveDays;
@@ -529,7 +734,9 @@ export function aggregateEmployeeUtilization(
     totalEmployees: summaries.length,
     calendarWorkingDays,
     leaveDays,
+    excessLeaveDays,
     holidayDays,
+    excessHolidayDays,
     trainingDays,
     totalEligibleDays,
     totalProductiveDays,
@@ -680,14 +887,16 @@ export function getYearMonths(year: number): MonthKeySpec[] {
 }
 
 /**
- * Computes yearly utilization for one employee by aggregating actual daily records across all 12 months
- * (never averaging monthly percentages).
+ * Evaluates all 12 months (Jan..Dec) for one employee in chronological order with cumulative
+ * yearly leave & holiday allowance tracking, returning both the aggregated yearly summary
+ * and each month's exact summary + date-wise breakdown.
  */
 export function calculateEmployeeYearlyUtilization(
   employee: EmployeeIdentity,
   year: number,
   dwrsByMonth: Map<string, RawDwrEntry[]> | undefined,
-  nowDate: Date = new Date()
+  nowDate: Date = new Date(),
+  settings: AnnualUtilizationSettings = getDefaultAnnualSettings(year)
 ): {
   summary: EmployeeUtilizationSummary;
   monthlyBreakdown: Array<{
@@ -696,6 +905,7 @@ export function calculateEmployeeYearlyUtilization(
     year: number;
     month: number;
     summary: EmployeeUtilizationSummary;
+    breakdown: DayBreakdownRow[];
   }>;
 } {
   const months = getYearMonths(year);
@@ -706,11 +916,22 @@ export function calculateEmployeeYearlyUtilization(
     year: number;
     month: number;
     summary: EmployeeUtilizationSummary;
+    breakdown: DayBreakdownRow[];
   }> = [];
+
+  const counters: CumulativeCounters = { leaveCount: 0, holidayCount: 0 };
 
   for (const mSpec of months) {
     const mRows = dwrsByMonth?.get(mSpec.monthKey) || [];
-    const { summary } = calculateEmployeeMonthlyUtilization(employee, mSpec.year, mSpec.month, mRows, nowDate);
+    const { summary, breakdown } = evaluateSingleMonthWithState(
+      employee,
+      mSpec.year,
+      mSpec.month,
+      mRows,
+      settings,
+      counters,
+      nowDate
+    );
     monthlySummaries.push(summary);
     monthlyBreakdown.push({
       monthKey: mSpec.monthKey,
@@ -718,6 +939,7 @@ export function calculateEmployeeYearlyUtilization(
       year: mSpec.year,
       month: mSpec.month,
       summary,
+      breakdown,
     });
   }
 
@@ -735,7 +957,9 @@ export function calculateEmployeeYearlyUtilization(
       teamLeaderName: employee.teamLeaderName,
       calendarWorkingDays: agg.calendarWorkingDays,
       leaveDays: agg.leaveDays,
+      excessLeaveDays: agg.excessLeaveDays,
       holidayDays: agg.holidayDays,
+      excessHolidayDays: agg.excessHolidayDays,
       trainingDays: agg.trainingDays,
       eligibleDays: agg.totalEligibleDays,
       productiveDays: agg.totalProductiveDays,

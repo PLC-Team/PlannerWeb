@@ -9,6 +9,7 @@ import {
 } from '@/app/actions/utilization';
 import {
   aggregateEmployeeUtilization,
+  getDefaultAnnualSettings,
   getIstNowParts,
   type EmployeeUtilizationSummary,
   type TeamLeaderUtilizationSummary,
@@ -21,6 +22,7 @@ import {
 } from '@/components/dashboard/utilization/UtilizationBadges';
 import { UtilizationTrendCharts } from '@/components/dashboard/utilization/UtilizationTrendCharts';
 import { EmployeeUtilizationDetailView } from '@/components/dashboard/utilization/EmployeeUtilizationDetailView';
+import { LeaveHolidaySettingsPanel } from '@/components/dashboard/utilization/LeaveHolidaySettingsPanel';
 import {
   AlertCircle,
   ArrowLeft,
@@ -69,7 +71,7 @@ export default function TeamUtilizationPage() {
 
   const yearOptions = useMemo(() => {
     const startYear = 2025;
-    const endYear = Math.max(istNow.year, 2026);
+    const endYear = Math.max(istNow.year + 1, 2027);
     const list: number[] = [];
     for (let y = endYear; y >= startYear; y--) list.push(y);
     return list;
@@ -151,7 +153,9 @@ export default function TeamUtilizationPage() {
           memberCount: scopedMembers.length,
           calendarWorkingDays: agg.calendarWorkingDays,
           leaveDays: agg.leaveDays,
+          excessLeaveDays: agg.excessLeaveDays,
           holidayDays: agg.holidayDays,
+          excessHolidayDays: agg.excessHolidayDays,
           trainingDays: agg.trainingDays,
           eligibleDays: agg.totalEligibleDays,
           productiveDays: agg.totalProductiveDays,
@@ -431,6 +435,21 @@ export default function TeamUtilizationPage() {
         </div>
       </div>
 
+      {/* Annual Leave & Holiday Settings Panel (Manager editable, Team Leader view-only) */}
+      <LeaveHolidaySettingsPanel
+        year={selectedYear}
+        viewerRole={viewerRole || 'team_leader'}
+        settings={dashData?.settings || getDefaultAnnualSettings(selectedYear)}
+        yearOptions={yearOptions}
+        onSaved={(savedYear) => {
+          if (savedYear === selectedYear) {
+            void reloadDash();
+          } else {
+            setSelectedYear(savedYear);
+          }
+        }}
+      />
+
       {/* Loading / Error State */}
       {dashLoading ? (
         <div className="bg-white border border-slate-200 rounded-2xl p-16 flex flex-col items-center justify-center gap-3 shadow-sm">
@@ -523,7 +542,11 @@ export default function TeamUtilizationPage() {
               <SummaryKpiCard
                 label="Total DWR Missing Man-days"
                 value={activeSummary.totalMissingDays}
-                subtitle="Eligible working days without DWR entry"
+                subtitle={
+                  activeSummary.excessLeaveDays > 0
+                    ? `Unfilled DWRs (+ ${activeSummary.excessLeaveDays} Excess Leave Absence)`
+                    : 'Eligible working days without DWR entry'
+                }
                 tone="red"
                 icon={<AlertCircle className="w-5 h-5" />}
               />
@@ -563,7 +586,9 @@ export default function TeamUtilizationPage() {
               <SummaryKpiCard
                 label="Total Productive DWR Man-days"
                 value={activeSummary.totalProductiveDays}
-                subtitle={`Idle: ${activeSummary.totalIdleDays} · Missing: ${activeSummary.totalMissingDays}`}
+                subtitle={`Idle: ${activeSummary.totalIdleDays} · Missing: ${activeSummary.totalMissingDays}${
+                  activeSummary.excessLeaveDays > 0 ? ` · Excess Leave: ${activeSummary.excessLeaveDays}` : ''
+                }`}
                 tone="emerald"
                 icon={<CheckCircle className="w-5 h-5" />}
               />

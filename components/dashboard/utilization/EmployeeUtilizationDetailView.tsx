@@ -81,8 +81,10 @@ export function EmployeeUtilizationDetailView({
   const tone = getUtilizationTone(summary.utilizationPct);
 
   const metrics = [
-    { label: 'Total Calendar Working Days', value: summary.calendarWorkingDays, accent: 'text-slate-900' },
-    { label: 'Approved Leave Days', value: summary.leaveDays, accent: 'text-sky-700' },
+    { label: 'Weekly Off (Sun + 2 Sat)', value: summary.weekOffDays, accent: 'text-slate-600' },
+    { label: 'Calendar Working Days', value: summary.calendarWorkingDays, accent: 'text-slate-900' },
+    { label: 'Leave (Within Allowance)', value: summary.leaveDays, accent: 'text-sky-700' },
+    { label: 'Leave (Beyond Allowance)', value: summary.excessLeaveDays, accent: 'text-rose-700' },
     { label: 'Company Holidays', value: summary.holidayDays, accent: 'text-purple-700' },
     { label: 'Training Period Days', value: summary.trainingDays, accent: 'text-teal-700' },
     { label: 'Total Eligible Working Days', value: summary.eligibleDays, accent: 'text-slate-900' },
@@ -163,7 +165,7 @@ export function EmployeeUtilizationDetailView({
       </div>
 
       {/* Particulars Metrics Grid */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
         {metrics.map((m) => (
           <div
             key={m.label}

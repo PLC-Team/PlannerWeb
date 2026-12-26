@@ -54,8 +54,12 @@ export function getDayStatusPillClass(status: UtilizationStatus): string {
       return 'bg-amber-50 text-amber-800 border-amber-200';
     case 'Leave':
       return 'bg-sky-50 text-sky-700 border-sky-200';
+    case 'Excess Leave':
+      return 'bg-rose-50 text-rose-800 border-rose-300';
     case 'Holiday':
       return 'bg-purple-50 text-purple-700 border-purple-200';
+    case 'Excess Holiday':
+      return 'bg-orange-50 text-orange-800 border-orange-300';
     case 'Training':
       return 'bg-teal-50 text-teal-700 border-teal-200';
     case 'DWR Missing':
