@@ -6,6 +6,7 @@ import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
 import { replacePunchPoints, renameProjectLine, addProjectLine, deleteProjectLine, getProjectManpowerCounts, ProjectManpowerCounts } from '@/app/actions/projects';
 import { ProjectPlanningTabPanel } from '@/components/dashboard/project-utilization/ProjectPlanningTabPanel';
+import { ProjectManpowerDetailsPanel, type ManpowerSourceFilter } from '@/components/dashboard/project-utilization/ProjectManpowerDetailsPanel';
 import { Project, User, Task, TaskComment, Achievement, Issue, ActivityLog, PunchPoint } from '@/types';
 import { 
   Folder, ArrowLeft, ArrowRight, Loader2, Plus, Users, Award, 
@@ -132,6 +133,7 @@ export default function ProjectDetailPage() {
 
   // --- TABS STATE ---
   const [activeTab, setActiveTab] = useState<string>('overview');
+  const [manpowerSourceFilter, setManpowerSourceFilter] = useState<ManpowerSourceFilter>('all');
 
   // --- TIMELINE DRAG-TO-SCROLL STATE ---
   const [activeTimelineTab, setActiveTimelineTab] = useState<string>('');
@@ -3324,17 +3326,20 @@ export default function ProjectDetailPage() {
           {/* MANAGER & ADMIN TABS */}
           {(role === 'manager' || role === 'admin') && (
             <>
-              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'manpower', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
-                  onClick={() => setActiveTab(tab)}
+                  onClick={() => {
+                    if (tab === 'manpower') setManpowerSourceFilter('all');
+                    setActiveTab(tab);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
                     activeTab === tab
                       ? 'border-amber-300 text-amber-900 bg-amber-50 shadow-sm font-extrabold'
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab === 'manpower' ? 'Manpower Details' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -3343,17 +3348,20 @@ export default function ProjectDetailPage() {
           {/* TEAM LEADER TABS */}
           {role === 'team_leader' && (
             <>
-              {['overview', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
+              {['overview', 'manpower', 'man-day-planning', 'stages', 'timeline', 'tasks', 'punch-points', 'achievements', 'issues', 'activity-log'].map(tab => (
                 <button
                   key={tab}
-                  onClick={() => setActiveTab(tab)}
+                  onClick={() => {
+                    if (tab === 'manpower') setManpowerSourceFilter('all');
+                    setActiveTab(tab);
+                  }}
                   className={`px-3 py-1.5 rounded-lg text-[11px] font-bold uppercase tracking-wide transition-all duration-200 relative border ${
                     activeTab === tab
                       ? 'border-amber-300 text-amber-900 bg-amber-50 shadow-sm font-extrabold'
                       : 'border-transparent text-slate-600 hover:text-slate-900 hover:bg-slate-100'
                   }`}
                 >
-                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab.replace('-', ' ')}
+                  {tab === 'issues' ? 'Diagnostic Logs' : tab === 'stages' ? 'Project Flow' : tab === 'man-day-planning' ? 'Man-day Planning' : tab === 'manpower' ? 'Manpower Details' : tab.replace('-', ' ')}
                 </button>
               ))}
             </>
@@ -3476,13 +3484,23 @@ export default function ProjectDetailPage() {
             const total = manpowerCounts?.totalManDays ?? 0;
             const supplierUnavailable = Boolean(manpowerCounts && !manpowerCounts.supplierAvailable);
 
-            const cards = [
+            const cards: Array<{
+              label: string;
+              value: string;
+              subtitle: string;
+              filterKey: ManpowerSourceFilter;
+              color: string;
+              border: string;
+              badgeBg: string;
+              Icon: React.ComponentType<{ className?: string }>;
+            }> = [
               {
                 label: 'IN-HOUSE MANPOWER',
                 value: manpowerLoading ? '...' : fmt(inHouse),
-                subtitle: `Planner DWR · ${inHouseEngineers} ${inHouseEngineers === 1 ? 'Engineer' : 'Engineers'}`,
+                subtitle: `WorkSync DWR · ${inHouseEngineers} ${inHouseEngineers === 1 ? 'Engineer' : 'Engineers'} · View Details →`,
+                filterKey: 'in-house',
                 color: 'text-sky-700',
-                border: 'border-sky-200 hover:border-sky-300',
+                border: 'border-sky-200 hover:border-sky-400',
                 badgeBg: 'bg-sky-50 text-sky-600 border-sky-200',
                 Icon: Users,
               },
@@ -3491,18 +3509,20 @@ export default function ProjectDetailPage() {
                 value: manpowerLoading ? '...' : (supplierUnavailable ? 'N/A' : fmt(supplier)),
                 subtitle: supplierUnavailable
                   ? 'Supplier DB unavailable'
-                  : `Supplier Attendance (Approved) · ${supplierPersonnel} Staff`,
+                  : `Supplier Attendance (Approved) · ${supplierPersonnel} Staff · View Details →`,
+                filterKey: 'supplier',
                 color: 'text-amber-700',
-                border: 'border-amber-200 hover:border-amber-300',
+                border: 'border-amber-200 hover:border-amber-400',
                 badgeBg: 'bg-amber-50 text-amber-600 border-amber-200',
                 Icon: UserCheck,
               },
               {
                 label: 'TOTAL MANPOWER',
                 value: manpowerLoading ? '...' : fmt(total),
-                subtitle: `In-House (${fmt(inHouse)}) + Supplier (${fmt(supplier)})`,
+                subtitle: `In-House (${fmt(inHouse)}) + Supplier (${fmt(supplier)}) · View Details →`,
+                filterKey: 'all',
                 color: 'text-emerald-700',
-                border: 'border-emerald-200 hover:border-emerald-300',
+                border: 'border-emerald-200 hover:border-emerald-400',
                 badgeBg: 'bg-emerald-50 text-emerald-600 border-emerald-200',
                 Icon: Activity,
               },
@@ -3513,9 +3533,14 @@ export default function ProjectDetailPage() {
                 {cards.map((card) => {
                   const CardIcon = card.Icon;
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={card.label}
-                      className={`bg-white border ${card.border} p-3.5 rounded-xl flex items-center justify-between gap-3 shadow-sm hover:bg-slate-50 transition-all`}
+                      onClick={() => {
+                        setManpowerSourceFilter(card.filterKey);
+                        setActiveTab('manpower');
+                      }}
+                      className={`text-left bg-white border ${card.border} p-3.5 rounded-xl flex items-center justify-between gap-3 shadow-sm hover:bg-slate-50 transition-all cursor-pointer`}
                     >
                       <div className="min-w-0">
                         <span className="text-[10px] font-bold tracking-widest text-slate-500 block">
@@ -3531,7 +3556,7 @@ export default function ProjectDetailPage() {
                       <div className={`w-10 h-10 rounded-xl border flex items-center justify-center shrink-0 ${card.badgeBg}`}>
                         <CardIcon className="w-5 h-5" />
                       </div>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -6110,6 +6135,17 @@ export default function ProjectDetailPage() {
         </div>
         );
       })()}
+
+      {/* TAB: MANPOWER DETAILS */}
+      {activeTab === 'manpower' &&
+        project &&
+        (role === 'manager' || role === 'admin' || role === 'team_leader') && (
+          <ProjectManpowerDetailsPanel
+            projectCode={project.project_code}
+            projectName={project.project_name}
+            initialSourceFilter={manpowerSourceFilter}
+          />
+        )}
 
       {/* TAB: MAN-DAY PLANNING */}
       {activeTab === 'man-day-planning' &&
