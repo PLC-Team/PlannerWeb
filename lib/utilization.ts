@@ -55,6 +55,7 @@ export interface EmployeeIdentity {
   name: string;
   employeeCode: string;
   designation: string;
+  role: 'team_leader' | 'team_member';
   teamLeaderId: string;
   teamLeaderName: string;
 }
@@ -74,6 +75,7 @@ export interface EmployeeUtilizationSummary {
   employeeCode: string;
   employeeName: string;
   designation: string;
+  role: 'team_leader' | 'team_member';
   teamLeaderId: string;
   teamLeaderName: string;
   calendarWorkingDays: number;
@@ -475,6 +477,7 @@ export function calculateEmployeeMonthlyUtilization(
       employeeCode: employee.employeeCode,
       employeeName: employee.name,
       designation: employee.designation,
+      role: employee.role,
       teamLeaderId: employee.teamLeaderId,
       teamLeaderName: employee.teamLeaderName,
       calendarWorkingDays,
@@ -595,12 +598,27 @@ export function resolveTeamHierarchy(
 
   const teamLeaders = Array.from(tlMap.values()).sort((a, b) => a.name.localeCompare(b.name));
 
-  // Resolve each team_member to a single active Team Leader (avoiding duplicate counts)
+  // Register every Team Leader once in employeeMap so TL man-days count cleanly without duplication
   const employeeMap = new Map<string, EmployeeIdentity>();
+  for (const tl of teamLeaders) {
+    const tlUser = userMap.get(tl.id);
+    employeeMap.set(tl.id, {
+      id: tl.id,
+      name: tl.name,
+      employeeCode: tl.employeeCode,
+      designation: tlUser?.designation || 'Team Leader',
+      role: 'team_leader',
+      teamLeaderId: tl.id,
+      teamLeaderName: tl.name,
+    });
+  }
+
+  // Resolve each team_member to a single active Team Leader (avoiding duplicate counts)
   for (const link of relevantLinks) {
     if (!link.team_member_id || !link.team_leader_id) continue;
     const memberUser = userMap.get(link.team_member_id);
     if (!memberUser || memberUser.role !== 'team_member') continue;
+    if (employeeMap.has(memberUser.id)) continue; // Deduplicated (and prevents double-counting if TL appears here)
 
     const transfer = activeTransferByMember.get(memberUser.id);
     if (transfer && link.team_leader_id === transfer.original_tl_id) {
@@ -612,19 +630,21 @@ export function resolveTeamHierarchy(
     const tlInfo = tlMap.get(effectiveTlId) || userMap.get(effectiveTlId);
     if (!tlMap.has(effectiveTlId)) continue; // Exclude outside scoped TL if member transferred out
 
-    if (!employeeMap.has(memberUser.id)) {
-      employeeMap.set(memberUser.id, {
-        id: memberUser.id,
-        name: memberUser.name,
-        employeeCode: memberUser.employee_id || '-',
-        designation: memberUser.designation || 'Team Member',
-        teamLeaderId: effectiveTlId,
-        teamLeaderName: tlInfo?.name || 'Unknown TL',
-      });
-    }
+    employeeMap.set(memberUser.id, {
+      id: memberUser.id,
+      name: memberUser.name,
+      employeeCode: memberUser.employee_id || '-',
+      designation: memberUser.designation || 'Team Member',
+      role: 'team_member',
+      teamLeaderId: effectiveTlId,
+      teamLeaderName: tlInfo?.name || 'Unknown TL',
+    });
   }
 
-  const employees = Array.from(employeeMap.values()).sort((a, b) => a.name.localeCompare(b.name));
+  const employees = Array.from(employeeMap.values()).sort((a, b) => {
+    if (a.role !== b.role) return a.role === 'team_leader' ? -1 : 1;
+    return a.name.localeCompare(b.name);
+  });
   return { teamLeaders, employees };
 }
 
@@ -643,4 +663,89 @@ export function getLastSixMonths(year: number, month: number): MonthKeySpec[] {
     });
   }
   return result;
+}
+
+/** Returns all 12 calendar months (Jan..Dec) for the given year. */
+export function getYearMonths(year: number): MonthKeySpec[] {
+  const result: MonthKeySpec[] = [];
+  for (let m = 1; m <= 12; m++) {
+    result.push({
+      year,
+      month: m,
+      monthKey: `${year}-${String(m).padStart(2, '0')}`,
+      label: `${MONTH_SHORT_NAMES[m - 1]} ${year}`,
+    });
+  }
+  return result;
+}
+
+/**
+ * Computes yearly utilization for one employee by aggregating actual daily records across all 12 months
+ * (never averaging monthly percentages).
+ */
+export function calculateEmployeeYearlyUtilization(
+  employee: EmployeeIdentity,
+  year: number,
+  dwrsByMonth: Map<string, RawDwrEntry[]> | undefined,
+  nowDate: Date = new Date()
+): {
+  summary: EmployeeUtilizationSummary;
+  monthlyBreakdown: Array<{
+    monthKey: string;
+    label: string;
+    year: number;
+    month: number;
+    summary: EmployeeUtilizationSummary;
+  }>;
+} {
+  const months = getYearMonths(year);
+  const monthlySummaries: EmployeeUtilizationSummary[] = [];
+  const monthlyBreakdown: Array<{
+    monthKey: string;
+    label: string;
+    year: number;
+    month: number;
+    summary: EmployeeUtilizationSummary;
+  }> = [];
+
+  for (const mSpec of months) {
+    const mRows = dwrsByMonth?.get(mSpec.monthKey) || [];
+    const { summary } = calculateEmployeeMonthlyUtilization(employee, mSpec.year, mSpec.month, mRows, nowDate);
+    monthlySummaries.push(summary);
+    monthlyBreakdown.push({
+      monthKey: mSpec.monthKey,
+      label: mSpec.label,
+      year: mSpec.year,
+      month: mSpec.month,
+      summary,
+    });
+  }
+
+  const agg = aggregateEmployeeUtilization(monthlySummaries);
+  const weekOffDays = monthlySummaries.reduce((sum, s) => sum + s.weekOffDays, 0);
+
+  return {
+    summary: {
+      employeeId: employee.id,
+      employeeCode: employee.employeeCode,
+      employeeName: employee.name,
+      designation: employee.designation,
+      role: employee.role,
+      teamLeaderId: employee.teamLeaderId,
+      teamLeaderName: employee.teamLeaderName,
+      calendarWorkingDays: agg.calendarWorkingDays,
+      leaveDays: agg.leaveDays,
+      holidayDays: agg.holidayDays,
+      trainingDays: agg.trainingDays,
+      eligibleDays: agg.totalEligibleDays,
+      productiveDays: agg.totalProductiveDays,
+      idleDays: agg.totalIdleDays,
+      pendingDays: agg.totalPendingDays,
+      rejectedDays: agg.totalRejectedDays,
+      missingDays: agg.totalMissingDays,
+      weekOffDays,
+      utilizationPct: agg.utilizationPct,
+    },
+    monthlyBreakdown,
+  };
 }

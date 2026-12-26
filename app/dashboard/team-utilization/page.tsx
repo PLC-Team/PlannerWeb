@@ -22,6 +22,7 @@ import {
 import { UtilizationTrendCharts } from '@/components/dashboard/utilization/UtilizationTrendCharts';
 import { EmployeeUtilizationDetailView } from '@/components/dashboard/utilization/EmployeeUtilizationDetailView';
 import {
+  AlertCircle,
   ArrowLeft,
   BarChart3,
   Calendar,
@@ -29,6 +30,7 @@ import {
   Download,
   Filter,
   Loader2,
+  PauseCircle,
   RefreshCw,
   Search,
   ShieldAlert,
@@ -57,6 +59,7 @@ export default function TeamUtilizationPage() {
   const { user } = useUser();
   const istNow = useMemo(() => getIstNowParts(), []);
 
+  const [viewMode, setViewMode] = useState<'monthly' | 'yearly'>('monthly');
   const [selectedYear, setSelectedYear] = useState<number>(istNow.year);
   const [selectedMonth, setSelectedMonth] = useState<number>(istNow.month);
   const [selectedTeamLeaderId, setSelectedTeamLeaderId] = useState<string>('');
@@ -72,7 +75,10 @@ export default function TeamUtilizationPage() {
     return list;
   }, [istNow.year]);
 
-  const periodLabel = `${MONTH_OPTIONS.find((m) => m.value === selectedMonth)?.label || ''} ${selectedYear}`;
+  const periodLabel =
+    viewMode === 'yearly'
+      ? `Year ${selectedYear}`
+      : `${MONTH_OPTIONS.find((m) => m.value === selectedMonth)?.label || ''} ${selectedYear}`;
   const isAuthorized = Boolean(user && ['manager', 'team_leader', 'admin'].includes(user.role));
 
   // Main dashboard data (Manager / Team Leader)
@@ -82,8 +88,8 @@ export default function TeamUtilizationPage() {
     isLoading: dashLoading,
     mutate: reloadDash,
   } = useSWR(
-    user && isAuthorized ? ['team-utilization', user.id, selectedYear, selectedMonth] : null,
-    () => getTeamUtilizationDashboard({ year: selectedYear, month: selectedMonth }),
+    user && isAuthorized ? ['team-utilization', user.id, viewMode, selectedYear, selectedMonth] : null,
+    () => getTeamUtilizationDashboard({ year: selectedYear, month: selectedMonth, viewMode }),
     { revalidateOnFocus: false, dedupingInterval: 10000 }
   );
 
@@ -93,13 +99,14 @@ export default function TeamUtilizationPage() {
     isLoading: empDetailLoading,
   } = useSWR(
     user && isAuthorized && selectedEmployeeId
-      ? ['employee-utilization-detail', selectedEmployeeId, selectedYear, selectedMonth]
+      ? ['employee-utilization-detail', selectedEmployeeId, viewMode, selectedYear, selectedMonth]
       : null,
     () =>
       getEmployeeUtilizationDetail({
         employeeId: selectedEmployeeId,
         year: selectedYear,
         month: selectedMonth,
+        viewMode,
       }),
     { revalidateOnFocus: false, dedupingInterval: 10000 }
   );
@@ -110,6 +117,7 @@ export default function TeamUtilizationPage() {
   const allEmployees = dashData?.employees || [];
   const allTrends = dashData?.trend || [];
   const allEmployeeTrends = dashData?.employeeTrends || [];
+  const yearComparison = dashData?.yearComparison || [];
 
   const effectiveTeamLeaderId =
     viewerRole === 'team_leader' ? user?.id || '' : selectedTeamLeaderId;
@@ -204,6 +212,8 @@ export default function TeamUtilizationPage() {
         includeDepartmentSheet: includeDept,
         filterSuffix,
         mode,
+        isYearly: viewMode === 'yearly',
+        monthlyTrend: allTrends,
       });
     } finally {
       setExporting(false);
@@ -218,7 +228,7 @@ export default function TeamUtilizationPage() {
         <ShieldAlert className="w-10 h-10 text-red-600 mx-auto mb-3" />
         <h2 className="text-lg font-bold text-slate-900">Access Restricted</h2>
         <p className="text-xs text-slate-600 mt-1.5">
-          Monthly Team Utilization reports are accessible only to Managers and Team Leaders.
+          Team Utilization reports are accessible only to Managers and Team Leaders.
         </p>
       </div>
     );
@@ -263,7 +273,7 @@ export default function TeamUtilizationPage() {
               )}
             </div>
 
-            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading flex items-center gap-2.5">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 font-heading flex items-center gap-2.5 flex-wrap">
               <span className="w-9 h-9 rounded-xl bg-amber-50 border border-amber-200 flex items-center justify-center text-amber-600 shrink-0">
                 <BarChart3 className="w-5 h-5" />
               </span>
@@ -275,6 +285,32 @@ export default function TeamUtilizationPage() {
           </div>
 
           <div className="flex flex-wrap items-center gap-2.5">
+            {/* Monthly / Yearly Efficiency Switcher */}
+            <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200">
+              <button
+                type="button"
+                onClick={() => setViewMode('monthly')}
+                className={`px-3 py-1.5 rounded-lg text-xs transition ${
+                  viewMode === 'monthly'
+                    ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
+                    : 'font-semibold text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Monthly Efficiency
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode('yearly')}
+                className={`px-3 py-1.5 rounded-lg text-xs transition ${
+                  viewMode === 'yearly'
+                    ? 'bg-amber-500 text-slate-950 font-bold shadow-sm'
+                    : 'font-semibold text-slate-600 hover:text-slate-900'
+                }`}
+              >
+                Yearly Efficiency
+              </button>
+            </div>
+
             <button
               type="button"
               onClick={() => void reloadDash()}
@@ -311,17 +347,23 @@ export default function TeamUtilizationPage() {
             </label>
             <div className="relative">
               <Calendar className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-              <select
-                value={selectedMonth}
-                onChange={(e) => handleMonthOrYearChange(selectedYear, parseInt(e.target.value, 10))}
-                className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
-              >
-                {MONTH_OPTIONS.map((m) => (
-                  <option key={m.value} value={m.value}>
-                    {m.label}
-                  </option>
-                ))}
-              </select>
+              {viewMode === 'yearly' ? (
+                <div className="w-full pl-9 pr-3 py-2 bg-slate-100 border border-slate-200 rounded-xl text-xs font-semibold text-slate-500 select-none">
+                  All Months (Jan – Dec)
+                </div>
+              ) : (
+                <select
+                  value={selectedMonth}
+                  onChange={(e) => handleMonthOrYearChange(selectedYear, parseInt(e.target.value, 10))}
+                  className="w-full pl-9 pr-3 py-2 bg-slate-50 border border-slate-300 rounded-xl text-xs font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-amber-500"
+                >
+                  {MONTH_OPTIONS.map((m) => (
+                    <option key={m.value} value={m.value}>
+                      {m.label}
+                    </option>
+                  ))}
+                </select>
+              )}
             </div>
           </div>
 
@@ -394,7 +436,7 @@ export default function TeamUtilizationPage() {
         <div className="bg-white border border-slate-200 rounded-2xl p-16 flex flex-col items-center justify-center gap-3 shadow-sm">
           <Loader2 className="w-9 h-9 text-amber-500 animate-spin" />
           <p className="text-xs font-bold uppercase tracking-widest text-slate-500">
-            Calculating {periodLabel} Utilization...
+            Calculating {periodLabel} Efficiency...
           </p>
         </div>
       ) : dashError || !dashData?.success ? (
@@ -406,14 +448,21 @@ export default function TeamUtilizationPage() {
           </p>
         </div>
       ) : selectedEmployeeId && selectedEmployeeSummary ? (
-        /* LEVEL 3: EMPLOYEE DETAILED MONTHLY REPORT */
+        /* LEVEL 3: EMPLOYEE DETAILED MONTHLY OR YEARLY REPORT */
         <EmployeeUtilizationDetailView
           periodLabel={periodLabel}
+          viewMode={viewMode}
           summary={selectedEmployeeSummary}
           breakdown={empDetailData?.breakdown || []}
+          yearlyMonths={empDetailData?.yearlyMonths || []}
           employeeTrend={empDetailData?.employeeTrend || []}
           loading={empDetailLoading}
           onBack={() => setSelectedEmployeeId('')}
+          onSelectMonth={(y, m) => {
+            setViewMode('monthly');
+            setSelectedYear(y);
+            setSelectedMonth(m);
+          }}
         />
       ) : (
         /* LEVEL 1 (MANAGER OVERVIEW) & LEVEL 2 (TEAM LEADER VIEW) */
@@ -435,51 +484,103 @@ export default function TeamUtilizationPage() {
                 </span>
               </div>
               <span className="text-[11px] font-mono font-semibold text-amber-800">
-                {filteredEmployees.length} Team Members
+                {filteredEmployees.length} Employees (Incl. Team Leader)
               </span>
             </div>
           )}
 
-          {/* 4 SUMMARY KPI CARDS */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <SummaryKpiCard
-              label={
-                viewerRole === 'team_leader' || Boolean(selectedTeamLeaderInfo)
-                  ? 'Total Team Members'
-                  : 'Total Employees'
-              }
-              value={activeSummary.totalEmployees}
-              subtitle={`${filteredTeamLeaders.length} Team ${filteredTeamLeaders.length === 1 ? 'Leader' : 'Leaders'}`}
-              tone="sky"
-              icon={<Users className="w-5 h-5" />}
-            />
-            <SummaryKpiCard
-              label="Total Eligible Man-days"
-              value={activeSummary.totalEligibleDays}
-              subtitle={`Excludes ${activeSummary.leaveDays} Leave · ${activeSummary.holidayDays} Holiday · ${activeSummary.trainingDays} Training`}
-              tone="amber"
-              icon={<Clock className="w-5 h-5" />}
-            />
-            <SummaryKpiCard
-              label="Total Productive DWR Man-days"
-              value={activeSummary.totalProductiveDays}
-              subtitle={`Idle: ${activeSummary.totalIdleDays} · Missing: ${activeSummary.totalMissingDays}`}
-              tone="emerald"
-              icon={<CheckCircle className="w-5 h-5" />}
-            />
-            <SummaryKpiCard
-              label={
-                viewerRole === 'team_leader' || Boolean(selectedTeamLeaderInfo)
-                  ? 'Team Monthly Utilization %'
-                  : 'Overall Monthly Utilization %'
-              }
-              value={formatUtilizationPct(activeSummary.utilizationPct)}
-              progressPct={activeSummary.utilizationPct}
-              subtitle={`${activeSummary.totalProductiveDays} Productive ÷ ${activeSummary.totalEligibleDays} Eligible Man-days`}
-              tone="utilization"
-              icon={<TrendingUp className="w-5 h-5" />}
-            />
-          </div>
+          {/* SUMMARY KPI CARDS: 6 cards in Yearly View, 4 cards in Monthly View */}
+          {viewMode === 'yearly' ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <SummaryKpiCard
+                label="Total Employees (Incl. Team Leaders)"
+                value={activeSummary.totalEmployees}
+                subtitle={`${filteredTeamLeaders.length} Team ${filteredTeamLeaders.length === 1 ? 'Leader' : 'Leaders'} + Members`}
+                tone="sky"
+                icon={<Users className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total Eligible Man-days"
+                value={activeSummary.totalEligibleDays}
+                subtitle={`Excludes ${activeSummary.leaveDays} Leave · ${activeSummary.holidayDays} Holiday · ${activeSummary.trainingDays} Training`}
+                tone="amber"
+                icon={<Clock className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total Productive Man-days"
+                value={activeSummary.totalProductiveDays}
+                subtitle={`Jan–Dec ${selectedYear} Approved Productive DWRs`}
+                tone="emerald"
+                icon={<CheckCircle className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total Idle Man-days"
+                value={activeSummary.totalIdleDays}
+                subtitle="Idle DWR entries across selected year"
+                tone="amber"
+                icon={<PauseCircle className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total DWR Missing Man-days"
+                value={activeSummary.totalMissingDays}
+                subtitle="Eligible working days without DWR entry"
+                tone="red"
+                icon={<AlertCircle className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label={
+                  viewerRole === 'team_leader' || Boolean(selectedTeamLeaderInfo)
+                    ? 'Team Yearly Efficiency (%)'
+                    : 'Overall Yearly Efficiency (%)'
+                }
+                value={formatUtilizationPct(activeSummary.utilizationPct)}
+                progressPct={activeSummary.utilizationPct}
+                subtitle={`${activeSummary.totalProductiveDays} Productive ÷ ${activeSummary.totalEligibleDays} Eligible Man-days`}
+                tone="utilization"
+                icon={<TrendingUp className="w-5 h-5" />}
+              />
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <SummaryKpiCard
+                label={
+                  viewerRole === 'team_leader' || Boolean(selectedTeamLeaderInfo)
+                    ? 'Total Team Employees'
+                    : 'Total Employees'
+                }
+                value={activeSummary.totalEmployees}
+                subtitle={`Includes ${filteredTeamLeaders.length} Team ${filteredTeamLeaders.length === 1 ? 'Leader' : 'Leaders'}`}
+                tone="sky"
+                icon={<Users className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total Eligible Man-days"
+                value={activeSummary.totalEligibleDays}
+                subtitle={`Excludes ${activeSummary.leaveDays} Leave · ${activeSummary.holidayDays} Holiday · ${activeSummary.trainingDays} Training`}
+                tone="amber"
+                icon={<Clock className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label="Total Productive DWR Man-days"
+                value={activeSummary.totalProductiveDays}
+                subtitle={`Idle: ${activeSummary.totalIdleDays} · Missing: ${activeSummary.totalMissingDays}`}
+                tone="emerald"
+                icon={<CheckCircle className="w-5 h-5" />}
+              />
+              <SummaryKpiCard
+                label={
+                  viewerRole === 'team_leader' || Boolean(selectedTeamLeaderInfo)
+                    ? 'Team Monthly Utilization %'
+                    : 'Overall Monthly Utilization %'
+                }
+                value={formatUtilizationPct(activeSummary.utilizationPct)}
+                progressPct={activeSummary.utilizationPct}
+                subtitle={`${activeSummary.totalProductiveDays} Productive ÷ ${activeSummary.totalEligibleDays} Eligible Man-days`}
+                tone="utilization"
+                icon={<TrendingUp className="w-5 h-5" />}
+              />
+            </div>
+          )}
 
           {/* TEAM LEADER COMPARISON TABLE (Manager Department View) */}
           {viewerRole !== 'team_leader' && !effectiveTeamLeaderId && (
@@ -487,10 +588,10 @@ export default function TeamUtilizationPage() {
               <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-                    Team Leader-Wise Utilization ({periodLabel})
+                    Team Leader-Wise {viewMode === 'yearly' ? 'Yearly Efficiency' : 'Utilization'} ({periodLabel})
                   </h2>
                   <p className="text-xs text-slate-500 mt-0.5">
-                    Click any Team Leader row to drill down into their team report
+                    Includes each Team Leader&apos;s own man-days together with their team members. Click any row to drill down.
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
@@ -514,12 +615,14 @@ export default function TeamUtilizationPage() {
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
                       <th className="px-4 py-3 font-bold">Team Leader Name</th>
-                      <th className="px-4 py-3 font-bold text-center">Team Members</th>
+                      <th className="px-4 py-3 font-bold text-center">Employees (Incl. TL)</th>
                       <th className="px-4 py-3 font-bold text-right">Total Eligible Man-days</th>
                       <th className="px-4 py-3 font-bold text-right">Productive DWR Man-days</th>
                       <th className="px-4 py-3 font-bold text-right">Idle Man-days</th>
                       <th className="px-4 py-3 font-bold text-right">DWR Missing Man-days</th>
-                      <th className="px-4 py-3 font-bold min-w-[200px]">Monthly Utilization %</th>
+                      <th className="px-4 py-3 font-bold min-w-[200px]">
+                        {viewMode === 'yearly' ? 'Yearly Efficiency %' : 'Monthly Utilization %'}
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -569,10 +672,10 @@ export default function TeamUtilizationPage() {
             <div className="px-5 py-4 border-b border-slate-200 bg-slate-50 flex flex-wrap items-center justify-between gap-2">
               <div>
                 <h2 className="text-sm font-bold text-slate-900 uppercase tracking-wider">
-                  Employee-Wise Utilization ({periodLabel})
+                  Employee-Wise {viewMode === 'yearly' ? 'Yearly Efficiency' : 'Utilization'} ({periodLabel})
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Click any employee to view full particulars and date-wise breakdown
+                  Includes Team Leaders and team members. Click any row for full particulars and breakdown.
                 </p>
               </div>
               <div className="flex items-center gap-3">
@@ -608,7 +711,9 @@ export default function TeamUtilizationPage() {
                       <th className="px-4 py-3 font-bold text-right">Productive Days</th>
                       <th className="px-4 py-3 font-bold text-right">Idle Days</th>
                       <th className="px-4 py-3 font-bold text-right">DWR Missing</th>
-                      <th className="px-4 py-3 font-bold min-w-[200px]">Utilization %</th>
+                      <th className="px-4 py-3 font-bold min-w-[200px]">
+                        {viewMode === 'yearly' ? 'Yearly Efficiency %' : 'Utilization %'}
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -624,6 +729,11 @@ export default function TeamUtilizationPage() {
                             <span className="font-mono text-[10px] font-semibold px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600">
                               {emp.employeeCode}
                             </span>
+                            {emp.role === 'team_leader' && (
+                              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-50 border border-amber-200 text-amber-800">
+                                Team Leader
+                              </span>
+                            )}
                           </div>
                         </td>
                         {viewerRole !== 'team_leader' && !effectiveTeamLeaderId && (
@@ -654,12 +764,15 @@ export default function TeamUtilizationPage() {
             )}
           </div>
 
-          {/* 6-MONTH UTILIZATION TRENDS */}
+          {/* UTILIZATION TRENDS (6-Month in Monthly View, Jan-Dec + YoY in Yearly View) */}
           <UtilizationTrendCharts
             viewerRole={viewerRole}
+            viewMode={viewMode}
+            year={selectedYear}
             trend={allTrends}
             teamLeaders={allTeamLeaders}
             employeeTrends={scopedEmployeeTrends}
+            yearComparison={yearComparison}
             selectedTeamLeaderId={effectiveTeamLeaderId}
           />
         </>

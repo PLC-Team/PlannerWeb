@@ -109,7 +109,7 @@ export function SummaryKpiCard({
   value: string | number;
   subtitle?: string;
   icon: React.ReactNode;
-  tone?: 'amber' | 'sky' | 'emerald' | 'slate' | 'utilization';
+  tone?: 'amber' | 'sky' | 'emerald' | 'slate' | 'red' | 'utilization';
   progressPct?: number | null;
 }) {
   let cardBorder = 'border-slate-200 hover:border-slate-300';
@@ -128,6 +128,10 @@ export function SummaryKpiCard({
     cardBorder = 'border-amber-200 hover:border-amber-300';
     valueColor = 'text-amber-700';
     iconWrap = 'bg-amber-50 text-amber-600 border-amber-200';
+  } else if (tone === 'red') {
+    cardBorder = 'border-red-200 hover:border-red-300';
+    valueColor = 'text-red-700';
+    iconWrap = 'bg-red-50 text-red-600 border-red-200';
   } else if (tone === 'utilization') {
     const utilTone = getUtilizationTone(progressPct ?? null);
     valueColor = utilTone.text;

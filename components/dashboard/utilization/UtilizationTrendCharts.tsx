@@ -13,9 +13,12 @@ import {
   Tooltip,
   Legend,
 } from 'recharts';
-import { TrendingUp, BarChart3 } from 'lucide-react';
+import { TrendingUp, BarChart3, CalendarRange } from 'lucide-react';
 import type { MonthlyTrendPoint, TeamLeaderUtilizationSummary } from '@/lib/utilization';
-import type { EmployeeTrendSeries } from '@/app/actions/utilization';
+import type {
+  EmployeeTrendSeries,
+  YearlyTeamComparisonPoint,
+} from '@/app/actions/utilization';
 
 const SERIES_COLORS = [
   '#d97706', // Amber
@@ -71,22 +74,31 @@ function CustomTrendTooltip({
 
 export function UtilizationTrendCharts({
   viewerRole,
+  viewMode = 'monthly',
+  year,
   trend,
   teamLeaders,
   employeeTrends,
+  yearComparison = [],
   selectedTeamLeaderId,
 }: {
   viewerRole: 'manager' | 'team_leader' | 'admin';
+  viewMode?: 'monthly' | 'yearly';
+  year?: number;
   trend: MonthlyTrendPoint[];
   teamLeaders: TeamLeaderUtilizationSummary[];
   employeeTrends: EmployeeTrendSeries[];
+  yearComparison?: YearlyTeamComparisonPoint[];
   selectedTeamLeaderId: string;
 }) {
-  const [chartType, setChartType] = useState<'line' | 'bar'>('line');
+  const [chartType, setChartType] = useState<'line' | 'bar'>(
+    viewMode === 'yearly' ? 'bar' : 'line'
+  );
 
   const isManagerOverview = viewerRole !== 'team_leader' && !selectedTeamLeaderId;
+  const isYearly = viewMode === 'yearly';
 
-  // 1. Primary Chart Data: Overall Department (or Selected Team) over Last 6 Months
+  // 1. Primary Chart Data: Overall Department (or Selected Team) over trend window (6M or Jan-Dec)
   const overallData = trend.map((pt) => {
     const selectedTeam = selectedTeamLeaderId ? pt.teams[selectedTeamLeaderId] : null;
     const util = selectedTeam ? selectedTeam.pct : pt.overallPct;
@@ -97,8 +109,8 @@ export function UtilizationTrendCharts({
   });
 
   // 2. Secondary Comparison Data:
-  // - Manager Overview: all Team Leaders over 6 months
-  // - Team View (TL or Manager drilled into a TL): Employee-wise 6-month trend
+  // - Manager Overview: all Team Leaders across the window
+  // - Team View (TL or Manager drilled into a TL): Employee-wise trend
   const comparisonSeries = isManagerOverview
     ? teamLeaders.map((tl, idx) => ({
         key: tl.teamLeaderId,
@@ -126,12 +138,49 @@ export function UtilizationTrendCharts({
     return row;
   });
 
+  // 3. Year-Wise Comparison Data (Year-1 vs Selected Year)
+  const yoyCategories: Array<{ key: string; label: string }> = isManagerOverview
+    ? [
+        { key: '__overall__', label: 'Department' },
+        ...teamLeaders.map((tl) => ({
+          key: tl.teamLeaderId,
+          label: tl.teamLeaderName.split(' ')[0] || tl.teamLeaderName,
+        })),
+      ]
+    : [
+        {
+          key: selectedTeamLeaderId || '__overall__',
+          label:
+            teamLeaders.find((t) => t.teamLeaderId === selectedTeamLeaderId)?.teamLeaderName ||
+            'My Team',
+        },
+      ];
+
+  const yoyChartData = yoyCategories.map((cat) => {
+    const row: Record<string, string | number | null> = { month: cat.label };
+    for (const yc of yearComparison) {
+      if (cat.key === '__overall__') {
+        row[String(yc.year)] = yc.overallPct;
+      } else {
+        row[String(yc.year)] = yc.teams[cat.key]?.pct ?? null;
+      }
+    }
+    return row;
+  });
+
+  const yoySeries = yearComparison.map((yc, idx) => ({
+    key: String(yc.year),
+    label: `Year ${yc.year}`,
+    color: idx === yearComparison.length - 1 ? '#d97706' : '#0284c7',
+  }));
+
   const renderChartBody = (
     data: Record<string, string | number | null>[],
-    seriesList: Array<{ key: string; label: string; color: string }>
+    seriesList: Array<{ key: string; label: string; color: string }>,
+    forceBar = false
   ) => (
     <ResponsiveContainer width="100%" height={270}>
-      {chartType === 'line' ? (
+      {chartType === 'line' && !forceBar ? (
         <LineChart data={data} margin={{ top: 10, right: 16, left: -12, bottom: 0 }}>
           <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
           <XAxis dataKey="month" tick={{ fill: '#64748b', fontSize: 11 }} stroke="#cbd5e1" />
@@ -184,25 +233,39 @@ export function UtilizationTrendCharts({
     </ResponsiveContainer>
   );
 
-  const primaryTitle = isManagerOverview
+  const sectionHeading = isYearly
+    ? `Jan – Dec ${year || ''} Monthly Efficiency Comparison`
+    : '6-Month Utilization Trends';
+
+  const sectionSubtitle = isYearly
+    ? `Month-on-month efficiency comparison across January to December ${year || ''} (Teams include Team Leaders)`
+    : 'Month-on-month performance comparison across the selected 6-month window';
+
+  const primaryTitle = isYearly
+    ? isManagerOverview
+      ? `Overall Department Efficiency (Jan–Dec ${year || ''})`
+      : `Team Monthly Efficiency Trend (Jan–Dec ${year || ''})`
+    : isManagerOverview
     ? 'Overall Department Utilization (Last 6 Months)'
     : 'Team Monthly Utilization Trend (Last 6 Months)';
 
-  const secondaryTitle = isManagerOverview
+  const secondaryTitle = isYearly
+    ? isManagerOverview
+      ? `Team Leader Month-Wise Comparison (Jan–Dec ${year || ''})`
+      : `Employee-Wise Monthly Trend (Jan–Dec ${year || ''})`
+    : isManagerOverview
     ? 'Team Leader Comparison (Last 6 Months)'
     : 'Employee-Wise Utilization Trend (Last 6 Months)';
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-4">
+    <div className="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col gap-5">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200 pb-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 uppercase tracking-wider flex items-center gap-2">
             <TrendingUp className="w-4 h-4 text-amber-600" />
-            6-Month Utilization Trends
+            {sectionHeading}
           </h3>
-          <p className="text-xs text-slate-500 mt-0.5">
-            Month-on-month performance comparison across the selected 6-month window
-          </p>
+          <p className="text-xs text-slate-500 mt-0.5">{sectionSubtitle}</p>
         </div>
 
         <div className="inline-flex items-center gap-1 bg-slate-100 p-1 rounded-xl border border-slate-200 self-start sm:self-auto">
@@ -241,7 +304,7 @@ export function UtilizationTrendCharts({
           {renderChartBody(overallData, [
             {
               key: 'Utilization',
-              label: isManagerOverview ? 'Department Utilization %' : 'Team Utilization %',
+              label: isManagerOverview ? 'Department Efficiency %' : 'Team Efficiency %',
               color: '#d97706',
             },
           ])}
@@ -260,6 +323,29 @@ export function UtilizationTrendCharts({
           )}
         </div>
       </div>
+
+      {isYearly && yearComparison.length > 0 && (
+        <div className="bg-slate-50/70 border border-slate-200 rounded-xl p-4 flex flex-col gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <h4 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-2">
+              <CalendarRange className="w-4 h-4 text-amber-600" />
+              {isManagerOverview
+                ? `Year-Wise Team & Department Comparison (${yearComparison.map((y) => y.year).join(' vs ')})`
+                : `Team Year-Wise Comparison (${yearComparison.map((y) => y.year).join(' vs ')})`}
+            </h4>
+            <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-600">
+              {yearComparison.map((yc) => (
+                <span key={yc.year} className="px-2 py-0.5 rounded bg-white border border-slate-200">
+                  <strong>{yc.year}:</strong>{' '}
+                  {yc.overallPct === null ? 'N/A' : `${yc.overallPct.toFixed(2)}%`} (
+                  {yc.productiveDays}/{yc.eligibleDays})
+                </span>
+              ))}
+            </div>
+          </div>
+          {renderChartBody(yoyChartData, yoySeries, true)}
+        </div>
+      )}
     </div>
   );
 }

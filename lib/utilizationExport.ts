@@ -2,6 +2,7 @@ import type {
   DayBreakdownRow,
   DepartmentUtilizationSummary,
   EmployeeUtilizationSummary,
+  MonthlyTrendPoint,
   TeamLeaderUtilizationSummary,
 } from './utilization';
 
@@ -39,6 +40,8 @@ export async function exportDepartmentWorkbook(params: {
   includeDepartmentSheet: boolean;
   filterSuffix?: string;
   mode?: 'full' | 'department' | 'tl' | 'employee';
+  isYearly?: boolean;
+  monthlyTrend?: MonthlyTrendPoint[];
 }) {
   const {
     periodLabel,
@@ -48,6 +51,8 @@ export async function exportDepartmentWorkbook(params: {
     includeDepartmentSheet,
     filterSuffix,
     mode = 'full',
+    isYearly = false,
+    monthlyTrend = [],
   } = params;
   const safePeriod = periodLabel.replace(/\s+/g, '_');
 
@@ -55,11 +60,11 @@ export async function exportDepartmentWorkbook(params: {
 
   if ((mode === 'full' && includeDepartmentSheet) || mode === 'department') {
     sheets.push({
-      name: 'Department Summary',
+      name: isYearly ? 'Yearly Department Summary' : 'Department Summary',
       rows: [
         {
           Period: periodLabel,
-          'Total Employees': departmentSummary.totalEmployees,
+          'Total Employees (Incl. TL)': departmentSummary.totalEmployees,
           'Total Calendar Working Days': departmentSummary.calendarWorkingDays,
           'Approved Leave Days': departmentSummary.leaveDays,
           'Company Holidays': departmentSummary.holidayDays,
@@ -70,7 +75,9 @@ export async function exportDepartmentWorkbook(params: {
           'Pending DWR Days': departmentSummary.totalPendingDays,
           'Rejected DWR Days': departmentSummary.totalRejectedDays,
           'DWR Missing Man-days': departmentSummary.totalMissingDays,
-          'Overall Utilization %': formatPctText(departmentSummary.utilizationPct),
+          [isYearly ? 'Overall Yearly Efficiency %' : 'Overall Utilization %']: formatPctText(
+            departmentSummary.utilizationPct
+          ),
         },
       ],
     });
@@ -83,7 +90,7 @@ export async function exportDepartmentWorkbook(params: {
         Period: periodLabel,
         'Team Leader Name': tl.teamLeaderName,
         'Employee ID': tl.employeeCode,
-        'Team Members': tl.memberCount,
+        'Employees (Incl. TL)': tl.memberCount,
         'Total Eligible Man-days': tl.eligibleDays,
         'Productive DWR Man-days': tl.productiveDays,
         'Idle Man-days': tl.idleDays,
@@ -91,7 +98,7 @@ export async function exportDepartmentWorkbook(params: {
         'Holiday Days': tl.holidayDays,
         'Training Days': tl.trainingDays,
         'DWR Missing Man-days': tl.missingDays,
-        'Monthly Utilization %': formatPctText(tl.utilizationPct),
+        [isYearly ? 'Yearly Efficiency %' : 'Monthly Utilization %']: formatPctText(tl.utilizationPct),
       })),
     });
   }
@@ -103,6 +110,7 @@ export async function exportDepartmentWorkbook(params: {
         Period: periodLabel,
         'Employee ID': emp.employeeCode,
         'Employee Name': emp.employeeName,
+        Role: emp.role === 'team_leader' ? 'Team Leader' : 'Team Member',
         'Team Leader': emp.teamLeaderName,
         Designation: emp.designation,
         'Calendar Working Days': emp.calendarWorkingDays,
@@ -115,8 +123,28 @@ export async function exportDepartmentWorkbook(params: {
         'Pending DWR': emp.pendingDays,
         'Rejected DWR': emp.rejectedDays,
         'DWR Missing': emp.missingDays,
-        'Utilization %': formatPctText(emp.utilizationPct),
+        [isYearly ? 'Yearly Efficiency %' : 'Utilization %']: formatPctText(emp.utilizationPct),
       })),
+    });
+  }
+
+  if (isYearly && monthlyTrend.length > 0 && (mode === 'full' || mode === 'department')) {
+    sheets.push({
+      name: 'Jan-Dec Monthly Trend',
+      rows: monthlyTrend.map((pt) => {
+        const row: Record<string, string | number> = {
+          Month: pt.label,
+          'Eligible Man-days': pt.eligibleDays,
+          'Productive Man-days': pt.productiveDays,
+          'Overall Efficiency %': formatPctText(pt.overallPct),
+        };
+        if (includeDepartmentSheet) {
+          for (const tl of teamLeaders) {
+            row[`${tl.teamLeaderName} %`] = formatPctText(pt.teams[tl.teamLeaderId]?.pct ?? null);
+          }
+        }
+        return row;
+      }),
     });
   }
 
@@ -128,6 +156,8 @@ export async function exportDepartmentWorkbook(params: {
       ? 'Employee_Utilization_List'
       : mode === 'department'
       ? 'Department_Utilization'
+      : isYearly
+      ? 'Yearly_Team_Utilization'
       : 'Team_Utilization';
   await writeSheetsToXlsx(`${prefix}_${safePeriod}${suffix}.xlsx`, sheets);
 }
@@ -136,14 +166,23 @@ export async function exportEmployeeDetailWorkbook(params: {
   periodLabel: string;
   summary: EmployeeUtilizationSummary;
   breakdown: DayBreakdownRow[];
+  viewMode?: 'monthly' | 'yearly';
+  yearlyMonths?: Array<{
+    monthKey: string;
+    label: string;
+    year: number;
+    month: number;
+    summary: EmployeeUtilizationSummary;
+  }>;
 }) {
-  const { periodLabel, summary, breakdown } = params;
+  const { periodLabel, summary, breakdown, viewMode = 'monthly', yearlyMonths = [] } = params;
   const safePeriod = periodLabel.replace(/\s+/g, '_');
   const safeEmpName = summary.employeeName.replace(/[^a-zA-Z0-9_-]+/g, '_');
 
   const summaryRows: Record<string, string | number>[] = [
     { Particular: 'Employee Name', Value: summary.employeeName },
     { Particular: 'Employee ID', Value: summary.employeeCode },
+    { Particular: 'Role', Value: summary.role === 'team_leader' ? 'Team Leader' : 'Team Member' },
     { Particular: 'Team Leader', Value: summary.teamLeaderName },
     { Particular: 'Designation', Value: summary.designation },
     { Particular: 'Selected Period', Value: periodLabel },
@@ -157,21 +196,46 @@ export async function exportEmployeeDetailWorkbook(params: {
     { Particular: 'Pending DWR Days', Value: summary.pendingDays },
     { Particular: 'Rejected DWR Days', Value: summary.rejectedDays },
     { Particular: 'DWR Not Filled Days', Value: summary.missingDays },
-    { Particular: 'Final Monthly Utilization %', Value: formatPctText(summary.utilizationPct) },
+    {
+      Particular: viewMode === 'yearly' ? 'Final Yearly Efficiency %' : 'Final Monthly Utilization %',
+      Value: formatPctText(summary.utilizationPct),
+    },
   ];
 
-  const dateWiseRows: Record<string, string | number>[] = breakdown.map((row) => ({
-    Date: row.date,
-    Day: row.day,
-    'DWR Status': row.dwrStatus,
-    'Project Code': row.projectCode,
-    'Work Type': row.workType,
-    'Utilization Status': row.utilizationStatus,
-    'Work Details': row.workDetails || '-',
-  }));
-
-  await writeSheetsToXlsx(`Employee_Utilization_${safeEmpName}_${safePeriod}.xlsx`, [
+  const sheets: Array<{ name: string; rows: Record<string, string | number>[] }> = [
     { name: 'Summary', rows: summaryRows },
-    { name: 'Date-Wise Breakdown', rows: dateWiseRows },
-  ]);
+  ];
+
+  if (viewMode === 'yearly' && yearlyMonths.length > 0) {
+    sheets.push({
+      name: 'Month-Wise Breakdown',
+      rows: yearlyMonths.map((m) => ({
+        Month: `${m.label} ${m.year}`,
+        'Calendar Working Days': m.summary.calendarWorkingDays,
+        'Approved Leave': m.summary.leaveDays,
+        Holidays: m.summary.holidayDays,
+        Training: m.summary.trainingDays,
+        'Eligible Days': m.summary.eligibleDays,
+        'Productive Days': m.summary.productiveDays,
+        'Idle Days': m.summary.idleDays,
+        'Pending DWR': m.summary.pendingDays,
+        'Rejected DWR': m.summary.rejectedDays,
+        'DWR Missing': m.summary.missingDays,
+        'Efficiency %': formatPctText(m.summary.utilizationPct),
+      })),
+    });
+  } else {
+    const dateWiseRows: Record<string, string | number>[] = breakdown.map((row) => ({
+      Date: row.date,
+      Day: row.day,
+      'DWR Status': row.dwrStatus,
+      'Project Code': row.projectCode,
+      'Work Type': row.workType,
+      'Utilization Status': row.utilizationStatus,
+      'Work Details': row.workDetails || '-',
+    }));
+    sheets.push({ name: 'Date-Wise Breakdown', rows: dateWiseRows });
+  }
+
+  await writeSheetsToXlsx(`Employee_Utilization_${safeEmpName}_${safePeriod}.xlsx`, sheets);
 }
