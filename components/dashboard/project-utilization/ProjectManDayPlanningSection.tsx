@@ -83,53 +83,33 @@ export function ProjectManDayPlanningSection({
     [offlineDev, virtualComm, inHouseComm, onsiteComm, prodSupport]
   );
 
+  const categoryStatsByName = useMemo(() => {
+    const map = new Map<string, { actual: number; internal: number; supplier: number }>();
+    for (const c of utilizationSummary?.categories || []) {
+      map.set(c.category, {
+        actual: c.actualManDays,
+        internal: c.internalManDays,
+        supplier: c.supplierManDays,
+      });
+    }
+    return map;
+  }, [utilizationSummary]);
+
   const categoryRows = [
-    {
-      sr: 1,
-      label: 'Offline Development',
-      value: offlineDev,
-      onChange: setOfflineDev,
-      actual:
-        utilizationSummary?.categories.find((c) => c.category === 'Offline Development')
-          ?.actualManDays ?? null,
-    },
-    {
-      sr: 2,
-      label: 'Virtual Commissioning',
-      value: virtualComm,
-      onChange: setVirtualComm,
-      actual:
-        utilizationSummary?.categories.find((c) => c.category === 'Virtual Commissioning')
-          ?.actualManDays ?? null,
-    },
-    {
-      sr: 3,
-      label: 'In-house Commissioning',
-      value: inHouseComm,
-      onChange: setInHouseComm,
-      actual:
-        utilizationSummary?.categories.find((c) => c.category === 'In-house Commissioning')
-          ?.actualManDays ?? null,
-    },
-    {
-      sr: 4,
-      label: 'Onsite Commissioning',
-      value: onsiteComm,
-      onChange: setOnsiteComm,
-      actual:
-        utilizationSummary?.categories.find((c) => c.category === 'Onsite Commissioning')
-          ?.actualManDays ?? null,
-    },
-    {
-      sr: 5,
-      label: 'Production Support',
-      value: prodSupport,
-      onChange: setProdSupport,
-      actual:
-        utilizationSummary?.categories.find((c) => c.category === 'Production Support')
-          ?.actualManDays ?? null,
-    },
-  ];
+    { sr: 1, label: 'Offline Development', value: offlineDev, onChange: setOfflineDev },
+    { sr: 2, label: 'Virtual Commissioning', value: virtualComm, onChange: setVirtualComm },
+    { sr: 3, label: 'In-house Commissioning', value: inHouseComm, onChange: setInHouseComm },
+    { sr: 4, label: 'Onsite Commissioning', value: onsiteComm, onChange: setOnsiteComm },
+    { sr: 5, label: 'Production Support', value: prodSupport, onChange: setProdSupport },
+  ].map((item) => {
+    const stats = categoryStatsByName.get(item.label);
+    return {
+      ...item,
+      internal: stats?.internal ?? 0,
+      supplier: stats?.supplier ?? 0,
+      actual: stats?.actual ?? 0,
+    };
+  });
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -207,14 +187,16 @@ export function ProjectManDayPlanningSection({
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                  <th className="px-4 py-3 font-bold w-20">Sr. No.</th>
-                  <th className="px-4 py-3 font-bold">Category</th>
-                  <th className="px-4 py-3 font-bold text-right w-44">Planned Man-days</th>
+                  <th className="px-3.5 py-3 font-bold w-16">Sr. No.</th>
+                  <th className="px-3.5 py-3 font-bold">Category</th>
+                  <th className="px-3.5 py-3 font-bold text-right w-36">Planned Man-days</th>
                   {utilizationSummary && (
                     <>
-                      <th className="px-4 py-3 font-bold text-right w-32">Actual</th>
-                      <th className="px-4 py-3 font-bold text-right w-28">Balance</th>
-                      <th className="px-4 py-3 font-bold w-44">Utilization %</th>
+                      <th className="px-3.5 py-3 font-bold text-right w-32">In-house Utilized Manpower</th>
+                      <th className="px-3.5 py-3 font-bold text-right w-32">Supplier Utilized Manpower</th>
+                      <th className="px-3.5 py-3 font-bold text-right w-28">Actual Total</th>
+                      <th className="px-3.5 py-3 font-bold text-right w-24">Balance</th>
+                      <th className="px-3.5 py-3 font-bold min-w-[160px]">Utilization</th>
                     </>
                   )}
                 </tr>
@@ -231,10 +213,10 @@ export function ProjectManDayPlanningSection({
                       key={row.sr}
                       className={isOver ? 'bg-red-50/40 hover:bg-red-50/70' : 'hover:bg-slate-50/70'}
                     >
-                      <td className="px-4 py-2.5 font-mono font-semibold text-slate-500">
+                      <td className="px-3.5 py-2.5 font-mono font-semibold text-slate-500">
                         {row.sr}
                       </td>
-                      <td className="px-4 py-2.5 font-bold text-slate-800">
+                      <td className="px-3.5 py-2.5 font-bold text-slate-800 whitespace-nowrap">
                         <div className="flex items-center gap-2">
                           <span>{row.label}</span>
                           {isOver && (
@@ -244,7 +226,7 @@ export function ProjectManDayPlanningSection({
                           )}
                         </div>
                       </td>
-                      <td className="px-4 py-2.5 text-right">
+                      <td className="px-3.5 py-2.5 text-right">
                         {canEditPlan ? (
                           <input
                             type="number"
@@ -253,7 +235,7 @@ export function ProjectManDayPlanningSection({
                             value={row.value}
                             onChange={(e) => row.onChange(e.target.value)}
                             disabled={saving}
-                            className="w-36 px-3 py-1.5 text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                            className="w-28 px-2.5 py-1.5 text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
                           />
                         ) : (
                           <span className="font-mono font-bold text-slate-900">
@@ -263,17 +245,23 @@ export function ProjectManDayPlanningSection({
                       </td>
                       {utilizationSummary && (
                         <>
-                          <td className="px-4 py-2.5 text-right font-mono font-semibold text-emerald-700">
+                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-sky-700">
+                            {row.internal}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-amber-700">
+                            {row.supplier}
+                          </td>
+                          <td className="px-3.5 py-2.5 text-right font-mono font-bold text-emerald-700">
                             {actualVal}
                           </td>
                           <td
-                            className={`px-4 py-2.5 text-right font-mono font-bold ${
+                            className={`px-3.5 py-2.5 text-right font-mono font-bold ${
                               balanceVal < 0 ? 'text-red-700' : 'text-slate-800'
                             }`}
                           >
                             {balanceVal}
                           </td>
-                          <td className="px-4 py-2.5">
+                          <td className="px-3.5 py-2.5">
                             <UtilizationProgressBar pct={utilPct} compact />
                           </td>
                         </>
@@ -282,38 +270,70 @@ export function ProjectManDayPlanningSection({
                   );
                 })}
 
+                {utilizationSummary?.unmappedRow && (
+                  <tr className="bg-amber-50/40 text-amber-900">
+                    <td className="px-3.5 py-2.5 font-mono font-semibold text-amber-700">—</td>
+                    <td className="px-3.5 py-2.5 font-bold whitespace-nowrap">
+                      <span>Unmapped Activities</span>
+                      <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800">
+                        Needs Mapping
+                      </span>
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">N/A</td>
+                    <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-sky-700">
+                      {utilizationSummary.unmappedRow.internalManDays}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-amber-700">
+                      {utilizationSummary.unmappedRow.supplierManDays}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono font-bold text-amber-800">
+                      {utilizationSummary.unmappedRow.actualManDays}
+                    </td>
+                    <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">-</td>
+                    <td className="px-3.5 py-2.5 font-mono text-xs text-slate-500">N/A</td>
+                  </tr>
+                )}
+
                 {/* Auto-calculated read-only Total row */}
                 {(() => {
+                  const totalInternal = utilizationSummary?.internalManDays ?? 0;
+                  const totalSupplier = utilizationSummary?.supplierManDays ?? 0;
                   const totalActual = utilizationSummary?.actualManDays ?? 0;
                   const totalBalance = Number((calculatedTotal - totalActual).toFixed(2));
                   const totalUtilPct = computeProjectUtilizationPct(totalActual, calculatedTotal);
                   return (
                     <tr className="bg-amber-50/60 border-t-2 border-amber-200">
-                      <td className="px-4 py-3 font-mono font-bold text-amber-800">6</td>
-                      <td className="px-4 py-3 font-extrabold text-slate-900 uppercase tracking-wide">
+                      <td className="px-3.5 py-3 font-mono font-bold text-amber-800">6</td>
+                      <td className="px-3.5 py-3 font-extrabold text-slate-900 uppercase tracking-wide whitespace-nowrap">
                         Total
                         <span className="ml-2 text-[10px] font-semibold text-amber-700 normal-case">
                           (Auto-calculated, Read-Only)
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-right">
-                        <span className="inline-block w-36 px-3 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
+                      <td className="px-3.5 py-3 text-right">
+                        <span className="inline-block w-28 px-2.5 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
                           {calculatedTotal}
                         </span>
                       </td>
                       {utilizationSummary && (
                         <>
-                          <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
+                          <td className="px-3.5 py-3 text-right font-mono font-black text-sky-800">
+                            {totalInternal}
+                          </td>
+                          <td className="px-3.5 py-3 text-right font-mono font-black text-amber-800">
+                            {totalSupplier}
+                          </td>
+                          <td className="px-3.5 py-3 text-right font-mono font-black text-emerald-800">
                             {totalActual}
                           </td>
                           <td
-                            className={`px-4 py-3 text-right font-mono font-black ${
+                            className={`px-3.5 py-3 text-right font-mono font-black ${
                               totalBalance < 0 ? 'text-red-700' : 'text-slate-950'
                             }`}
                           >
                             {totalBalance}
                           </td>
-                          <td className="px-4 py-3">
+                          <td className="px-3.5 py-3">
                             <UtilizationProgressBar pct={totalUtilPct} compact />
                           </td>
                         </>

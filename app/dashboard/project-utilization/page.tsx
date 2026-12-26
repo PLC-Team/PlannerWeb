@@ -523,9 +523,11 @@ function ProjectUtilizationContent() {
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
                       <th className="px-4 py-3 font-bold">Category</th>
                       <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
-                      <th className="px-4 py-3 font-bold text-right">Actual Man-days</th>
-                      <th className="px-4 py-3 font-bold text-right">Balance Man-days</th>
-                      <th className="px-4 py-3 font-bold min-w-[180px]">Utilization %</th>
+                      <th className="px-4 py-3 font-bold text-right">In-house Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-right">Supplier Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-right">Actual Total</th>
+                      <th className="px-4 py-3 font-bold text-right">Balance</th>
+                      <th className="px-4 py-3 font-bold min-w-[170px]">Utilization</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -557,13 +559,14 @@ function ProjectUtilizationContent() {
                           <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
                             {cat.plannedManDays}
                           </td>
+                          <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                            {cat.internalManDays}
+                          </td>
+                          <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                            {cat.supplierManDays}
+                          </td>
                           <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
-                            <div>{cat.actualManDays}</div>
-                            {(cat.internalManDays > 0 || cat.supplierManDays > 0) && (
-                              <div className="text-[10px] font-normal text-slate-500">
-                                {cat.internalManDays} Int · {cat.supplierManDays} Sup
-                              </div>
-                            )}
+                            {cat.actualManDays}
                           </td>
                           <td
                             className={`px-4 py-3 text-right font-mono font-bold ${
@@ -591,12 +594,14 @@ function ProjectUtilizationContent() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-right font-mono text-slate-400">N/A</td>
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                          {selectedDetail.summary.unmappedRow.internalManDays}
+                        </td>
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                          {selectedDetail.summary.unmappedRow.supplierManDays}
+                        </td>
                         <td className="px-4 py-3 text-right font-mono font-bold text-amber-800">
-                          <div>{selectedDetail.summary.unmappedRow.actualManDays}</div>
-                          <div className="text-[10px] font-normal text-slate-500">
-                            {selectedDetail.summary.unmappedRow.internalManDays} Int ·{' '}
-                            {selectedDetail.summary.unmappedRow.supplierManDays} Sup
-                          </div>
+                          {selectedDetail.summary.unmappedRow.actualManDays}
                         </td>
                         <td className="px-4 py-3 text-right font-mono text-slate-400">-</td>
                         <td className="px-4 py-3 font-mono text-xs text-slate-500">N/A</td>
@@ -615,6 +620,12 @@ function ProjectUtilizationContent() {
                       <td className="px-4 py-3 font-extrabold text-slate-950 uppercase">Total</td>
                       <td className="px-4 py-3 text-right font-mono font-black text-slate-950">
                         {selectedDetail.summary.plannedManDays}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-black text-sky-800">
+                        {selectedDetail.summary.internalManDays}
+                      </td>
+                      <td className="px-4 py-3 text-right font-mono font-black text-amber-800">
+                        {selectedDetail.summary.supplierManDays}
                       </td>
                       <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
                         {selectedDetail.summary.actualManDays}
@@ -792,9 +803,11 @@ function ProjectUtilizationContent() {
                       <th className="px-4 py-3 font-bold">Project Code</th>
                       <th className="px-4 py-3 font-bold">Project Name</th>
                       <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
-                      <th className="px-4 py-3 font-bold text-right">Actual Man-days</th>
+                      <th className="px-4 py-3 font-bold text-right">In-house Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-right">Supplier Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-right">Actual Total</th>
                       <th className="px-4 py-3 font-bold text-right">Balance</th>
-                      <th className="px-4 py-3 font-bold min-w-[200px]">Utilization %</th>
+                      <th className="px-4 py-3 font-bold min-w-[180px]">Utilization</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -835,13 +848,14 @@ function ProjectUtilizationContent() {
                         <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
                           {proj.plannedManDays}
                         </td>
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                          {proj.internalManDays}
+                        </td>
+                        <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                          {proj.supplierManDays}
+                        </td>
                         <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
-                          <div>{proj.actualManDays}</div>
-                          {(proj.internalManDays > 0 || proj.supplierManDays > 0) && (
-                            <div className="text-[10px] font-normal text-slate-500">
-                              {proj.internalManDays} Int · {proj.supplierManDays} Sup
-                            </div>
-                          )}
+                          {proj.actualManDays}
                         </td>
                         <td
                           className={`px-4 py-3 text-right font-mono font-bold ${
