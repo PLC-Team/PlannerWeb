@@ -380,16 +380,16 @@ function ProjectUtilizationContent() {
               </div>
 
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
+                <table className="w-full text-center border-collapse text-xs">
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                      <th className="px-4 py-3 font-bold">Category</th>
-                      <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
-                      <th className="px-4 py-3 font-bold text-right">In-house Utilized Manpower</th>
-                      <th className="px-4 py-3 font-bold text-right">Supplier Utilized Manpower</th>
-                      <th className="px-4 py-3 font-bold text-right">Actual Total</th>
-                      <th className="px-4 py-3 font-bold text-right">Balance</th>
-                      <th className="px-4 py-3 font-bold min-w-[170px]">Utilization</th>
+                      <th className="px-4 py-3 font-bold text-center">Category</th>
+                      <th className="px-4 py-3 font-bold text-center">Planned Man-days</th>
+                      <th className="px-4 py-3 font-bold text-center">In-house Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-center">Supplier Utilized Manpower</th>
+                      <th className="px-4 py-3 font-bold text-center">Actual Total</th>
+                      <th className="px-4 py-3 font-bold text-center">Balance</th>
+                      <th className="px-4 py-3 font-bold text-center min-w-[170px]">Utilization</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-slate-100">
@@ -408,8 +408,8 @@ function ProjectUtilizationContent() {
                               : 'hover:bg-amber-50/40'
                           }`}
                         >
-                          <td className="px-4 py-3 font-bold text-slate-900 whitespace-nowrap">
-                            <div className="flex items-center gap-2">
+                          <td className="px-4 py-3 font-bold text-slate-900 whitespace-nowrap text-center">
+                            <div className="flex items-center justify-center gap-2">
                               <span>{cat.category}</span>
                               {isOver && (
                                 <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-100 border border-red-300 text-red-800 font-bold">
@@ -418,27 +418,29 @@ function ProjectUtilizationContent() {
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
+                          <td className="px-4 py-3 text-center font-mono font-semibold text-slate-800">
                             {cat.plannedManDays}
                           </td>
-                          <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                          <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
                             {cat.internalManDays}
                           </td>
-                          <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                          <td className="px-4 py-3 text-center font-mono font-semibold text-amber-700">
                             {cat.supplierManDays}
                           </td>
-                          <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
+                          <td className="px-4 py-3 text-center font-mono font-bold text-emerald-700">
                             {cat.actualManDays}
                           </td>
                           <td
-                            className={`px-4 py-3 text-right font-mono font-bold ${
+                            className={`px-4 py-3 text-center font-mono font-bold ${
                               isOver ? 'text-red-700' : 'text-slate-800'
                             }`}
                           >
                             {cat.balanceManDays}
                           </td>
-                          <td className="px-4 py-3">
-                            <UtilizationProgressBar pct={cat.utilizationPct} compact />
+                          <td className="px-4 py-3 text-center">
+                            <div className="flex justify-center">
+                              <UtilizationProgressBar pct={cat.utilizationPct} compact />
+                            </div>
                           </td>
                         </tr>
                       );
@@ -449,24 +451,24 @@ function ProjectUtilizationContent() {
                         onClick={() => handleCategoryClick('Unmapped')}
                         className="bg-amber-50/50 hover:bg-amber-50 cursor-pointer transition-colors"
                       >
-                        <td className="px-4 py-3 font-bold text-amber-900 whitespace-nowrap">
+                        <td className="px-4 py-3 font-bold text-amber-900 whitespace-nowrap text-center">
                           Unmapped Activities
                           <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800">
                             Needs Mapping
                           </span>
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-slate-400">N/A</td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                        <td className="px-4 py-3 text-center font-mono text-slate-400">N/A</td>
+                        <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
                           {selectedDetail.summary.unmappedRow.internalManDays}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                        <td className="px-4 py-3 text-center font-mono font-semibold text-amber-700">
                           {selectedDetail.summary.unmappedRow.supplierManDays}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono font-bold text-amber-800">
+                        <td className="px-4 py-3 text-center font-mono font-bold text-amber-800">
                           {selectedDetail.summary.unmappedRow.actualManDays}
                         </td>
-                        <td className="px-4 py-3 text-right font-mono text-slate-400">-</td>
-                        <td className="px-4 py-3 font-mono text-xs text-slate-500">N/A</td>
+                        <td className="px-4 py-3 text-center font-mono text-slate-400">-</td>
+                        <td className="px-4 py-3 text-center font-mono text-xs text-slate-500">N/A</td>
                       </tr>
                     )}
 
@@ -479,28 +481,30 @@ function ProjectUtilizationContent() {
                           : 'bg-slate-100/80 border-slate-300'
                       }`}
                     >
-                      <td className="px-4 py-3 font-extrabold text-slate-950 uppercase">Total</td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-slate-950">
+                      <td className="px-4 py-3 text-center font-extrabold text-slate-950 uppercase">Total</td>
+                      <td className="px-4 py-3 text-center font-mono font-black text-slate-950">
                         {selectedDetail.summary.plannedManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-sky-800">
+                      <td className="px-4 py-3 text-center font-mono font-black text-sky-800">
                         {selectedDetail.summary.internalManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-amber-800">
+                      <td className="px-4 py-3 text-center font-mono font-black text-amber-800">
                         {selectedDetail.summary.supplierManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
+                      <td className="px-4 py-3 text-center font-mono font-black text-emerald-800">
                         {selectedDetail.summary.actualManDays}
                       </td>
                       <td
-                        className={`px-4 py-3 text-right font-mono font-black ${
+                        className={`px-4 py-3 text-center font-mono font-black ${
                           selectedDetail.summary.balanceManDays < 0 ? 'text-red-700' : 'text-slate-950'
                         }`}
                       >
                         {selectedDetail.summary.balanceManDays}
                       </td>
-                      <td className="px-4 py-3">
-                        <UtilizationProgressBar pct={selectedDetail.summary.utilizationPct} compact />
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex justify-center">
+                          <UtilizationProgressBar pct={selectedDetail.summary.utilizationPct} compact />
+                        </div>
                       </td>
                     </tr>
                   </tbody>
@@ -652,16 +656,16 @@ function ProjectUtilizationContent() {
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse text-xs">
+              <table className="w-full text-center border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                    <th className="px-4 py-3 font-bold">Project Name</th>
-                    <th className="px-4 py-3 font-bold text-right">Planned Man-days</th>
-                    <th className="px-4 py-3 font-bold text-right">Utilized Man-days(Inhouse)</th>
-                    <th className="px-4 py-3 font-bold text-right">Utilized Man-days(Supplier)</th>
-                    <th className="px-4 py-3 font-bold text-right">Total Utilized Man-days</th>
-                    <th className="px-4 py-3 font-bold text-right">Balance</th>
-                    <th className="px-4 py-3 font-bold min-w-[180px]">Utilization</th>
+                    <th className="px-4 py-3 font-bold text-center">Project Name</th>
+                    <th className="px-4 py-3 font-bold text-center">Planned Man-days</th>
+                    <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Inhouse)</th>
+                    <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Supplier)</th>
+                    <th className="px-4 py-3 font-bold text-center">Total Utilized Man-days</th>
+                    <th className="px-4 py-3 font-bold text-center">Balance</th>
+                    <th className="px-4 py-3 font-bold text-center min-w-[180px]">Utilization</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
@@ -675,8 +679,8 @@ function ProjectUtilizationContent() {
                           : 'hover:bg-amber-50/40'
                       }`}
                     >
-                      <td className="px-4 py-3">
-                        <div className="flex items-center gap-2 flex-wrap">
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex items-center justify-center gap-2 flex-wrap">
                           <span className="font-bold text-slate-900 group-hover:text-amber-700">
                             {proj.projectName}
                           </span>
@@ -691,27 +695,29 @@ function ProjectUtilizationContent() {
                           <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0" />
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-slate-800">
+                      <td className="px-4 py-3 text-center font-mono font-semibold text-slate-800">
                         {proj.plannedManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-sky-700">
+                      <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
                         {proj.internalManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-semibold text-amber-700">
+                      <td className="px-4 py-3 text-center font-mono font-semibold text-amber-700">
                         {proj.supplierManDays}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono font-bold text-emerald-700">
+                      <td className="px-4 py-3 text-center font-mono font-bold text-emerald-700">
                         {proj.actualManDays}
                       </td>
                       <td
-                        className={`px-4 py-3 text-right font-mono font-bold ${
+                        className={`px-4 py-3 text-center font-mono font-bold ${
                           proj.balanceManDays < 0 ? 'text-red-700' : 'text-slate-800'
                         }`}
                       >
                         {proj.balanceManDays}
                       </td>
-                      <td className="px-4 py-3">
-                        <UtilizationProgressBar pct={proj.utilizationPct} />
+                      <td className="px-4 py-3 text-center">
+                        <div className="flex justify-center">
+                          <UtilizationProgressBar pct={proj.utilizationPct} />
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -724,30 +730,32 @@ function ProjectUtilizationContent() {
                         : 'bg-slate-100/80 border-slate-300'
                     }`}
                   >
-                    <td className="px-4 py-3 font-extrabold text-slate-950 uppercase tracking-wide">
+                    <td className="px-4 py-3 text-center font-extrabold text-slate-950 uppercase tracking-wide">
                       Total
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-black text-slate-950">
+                    <td className="px-4 py-3 text-center font-mono font-black text-slate-950">
                       {overallTotals.planned}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-black text-sky-800">
+                    <td className="px-4 py-3 text-center font-mono font-black text-sky-800">
                       {overallTotals.internal}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-black text-amber-800">
+                    <td className="px-4 py-3 text-center font-mono font-black text-amber-800">
                       {overallTotals.supplier}
                     </td>
-                    <td className="px-4 py-3 text-right font-mono font-black text-emerald-800">
+                    <td className="px-4 py-3 text-center font-mono font-black text-emerald-800">
                       {overallTotals.actual}
                     </td>
                     <td
-                      className={`px-4 py-3 text-right font-mono font-black ${
+                      className={`px-4 py-3 text-center font-mono font-black ${
                         overallTotals.balance < 0 ? 'text-red-700' : 'text-slate-950'
                       }`}
                     >
                       {overallTotals.balance}
                     </td>
-                    <td className="px-4 py-3">
-                      <UtilizationProgressBar pct={overallTotals.pct} />
+                    <td className="px-4 py-3 text-center">
+                      <div className="flex justify-center">
+                        <UtilizationProgressBar pct={overallTotals.pct} />
+                      </div>
                     </td>
                   </tr>
                 </tbody>
