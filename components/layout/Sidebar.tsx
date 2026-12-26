@@ -28,7 +28,8 @@ import {
   CheckSquare,
   BookOpen,
   UserCheck,
-  ExternalLink
+  ExternalLink,
+  BarChart3
 } from 'lucide-react';
 
 interface MenuLink {
@@ -134,6 +135,9 @@ export default function Sidebar({ isMobileMenuOpen = false, setIsMobileMenuOpen 
           ...(role === 'team_leader' ? [{ name: 'My Team', href: '/dashboard/my-team', icon: Users }] : []),
           { name: 'Reporting Hierarchy', href: '/dashboard/hierarchy', icon: GitMerge },
           { name: 'Daily Work Report', href: '/dashboard/daily-report', icon: Sparkles },
+          ...(role === 'manager' || role === 'team_leader'
+            ? [{ name: 'Team Utilization', href: '/dashboard/team-utilization', icon: BarChart3 }]
+            : []),
           { name: 'Training', href: '/dashboard/training', icon: BookOpen },
           ...(role === 'manager' || role === 'team_leader'
             ? [{ name: 'Supplier Attendance', href: 'https://supplier-attendance-chi.vercel.app/login', icon: UserCheck, external: true }]
