@@ -1,14 +1,14 @@
 'use server';
 
-import { createClient } from '@supabase/supabase-js';
-import { Pool } from 'pg';
+import {
+  fetchSupabaseAllPages,
+  getSupabaseAdminClient,
+  getSupplierDbPool,
+} from '@/lib/serverDb';
 
 export async function getAllProjectCodes() {
   try {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabaseAdmin = getSupabaseAdminClient();
 
     const { data, error } = await supabaseAdmin
       .from('projects')
@@ -33,10 +33,7 @@ export async function getAllProjectCodes() {
 
 export async function replacePunchPoints(projectId: string, inserts: any[]) {
   try {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabaseAdmin = getSupabaseAdminClient();
 
     // 1. Delete existing
     const { error: delError, data: deletedData } = await supabaseAdmin
@@ -65,10 +62,7 @@ export async function replacePunchPoints(projectId: string, inserts: any[]) {
 
 export async function renameProjectLine(projectId: string, oldLineName: string, newLineName: string) {
   try {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabaseAdmin = getSupabaseAdminClient();
 
     const { data: stages, error: fetchError } = await supabaseAdmin
       .from('project_stages')
@@ -116,10 +110,7 @@ export async function renameProjectLine(projectId: string, oldLineName: string, 
 
 export async function addProjectLine(projectId: string, stagesToInsert: any[]) {
   try {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabaseAdmin = getSupabaseAdminClient();
 
     const { data, error } = await supabaseAdmin
       .from('project_stages')
@@ -137,10 +128,7 @@ export async function addProjectLine(projectId: string, stagesToInsert: any[]) {
 
 export async function deleteProjectLine(projectId: string, lineToDelete: string) {
   try {
-    const supabaseAdmin = createClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      process.env.SUPABASE_SERVICE_ROLE_KEY!
-    );
+    const supabaseAdmin = getSupabaseAdminClient();
 
     const { data: stages, error: fetchError } = await supabaseAdmin
       .from('project_stages')
@@ -186,27 +174,6 @@ export interface ProjectManpowerCounts {
   supplierAvailable: boolean;
 }
 
-const globalForSupplierPool = globalThis as unknown as {
-  __supplierAttendancePool?: Pool;
-};
-
-function getSupplierDbPool(): Pool | null {
-  const connectionString = process.env.SUPPLIER_ATTENDANCE_DATABASE_URL;
-  if (!connectionString) return null;
-
-  if (!globalForSupplierPool.__supplierAttendancePool) {
-    globalForSupplierPool.__supplierAttendancePool = new Pool({
-      connectionString,
-      ssl: { rejectUnauthorized: false },
-      max: 3,
-      idleTimeoutMillis: 10000,
-      connectionTimeoutMillis: 8000,
-    });
-  }
-
-  return globalForSupplierPool.__supplierAttendancePool;
-}
-
 async function fetchInHouseManpower(projectCode: string): Promise<{
   manDays: number;
   engineers: number;
@@ -217,39 +184,27 @@ async function fetchInHouseManpower(projectCode: string): Promise<{
     return { manDays: 0, engineers: 0, available: true };
   }
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
-    return { manDays: 0, engineers: 0, available: false };
-  }
-
-  const supabaseAdmin = createClient(url, serviceKey);
-  const escapedPattern = projectCode.trim().replace(/[\\%_]/g, (ch) => `\\${ch}`);
-  const PAGE_SIZE = 1000;
-  let from = 0;
-  let manDays = 0;
-  const engineerIds = new Set<string>();
-
   try {
-    while (true) {
-      const { data, error } = await supabaseAdmin
-        .from('daily_work_reports')
-        .select('user_id, project_code')
-        .ilike('project_code', escapedPattern)
-        .range(from, from + PAGE_SIZE - 1);
+    const supabaseAdmin = getSupabaseAdminClient();
+    const escapedPattern = projectCode.trim().replace(/[\\%_]/g, (ch) => `\\${ch}`);
+    const rows = await fetchSupabaseAllPages<{ user_id: string; project_code: string }>(
+      (from, to) =>
+        supabaseAdmin
+          .from('daily_work_reports')
+          .select('user_id, project_code')
+          .ilike('project_code', escapedPattern)
+          .range(from, to),
+      1000,
+      2
+    );
 
-      if (error) throw error;
-      if (!data || data.length === 0) break;
-
-      for (const row of data) {
-        if (row.project_code?.trim().toLowerCase() === normalizedCode) {
-          manDays += 1;
-          if (row.user_id) engineerIds.add(row.user_id);
-        }
+    let manDays = 0;
+    const engineerIds = new Set<string>();
+    for (const row of rows) {
+      if (row.project_code?.trim().toLowerCase() === normalizedCode) {
+        manDays += 1;
+        if (row.user_id) engineerIds.add(row.user_id);
       }
-
-      if (data.length < PAGE_SIZE) break;
-      from += PAGE_SIZE;
     }
 
     return { manDays, engineers: engineerIds.size, available: true };
@@ -344,11 +299,20 @@ const DEFAULT_PLC_ACTIVITY_TYPES = [
   'Virtual Commissioning',
 ];
 
+const globalForPlcCache = globalThis as unknown as {
+  __plcActivityTypesCache?: { activityTypes: string[]; expiresAt: number };
+};
+
 /** Fetches active PLC Activity Types from Supplier Attendance's ActivityType table, with safe fallback defaults. */
 export async function getPlcActivityTypes(): Promise<{
   success: boolean;
   activityTypes: string[];
 }> {
+  const cached = globalForPlcCache.__plcActivityTypesCache;
+  if (cached && Date.now() < cached.expiresAt) {
+    return { success: true, activityTypes: cached.activityTypes };
+  }
+
   const pool = getSupplierDbPool();
   if (!pool) {
     return { success: true, activityTypes: DEFAULT_PLC_ACTIVITY_TYPES };
@@ -368,9 +332,17 @@ export async function getPlcActivityTypes(): Promise<{
       new Set(result.rows.map((r) => r.name?.trim()).filter(Boolean) as string[])
     );
 
+    const resolved = names.length > 0 ? names : DEFAULT_PLC_ACTIVITY_TYPES;
+    if (names.length > 0) {
+      globalForPlcCache.__plcActivityTypesCache = {
+        activityTypes: resolved,
+        expiresAt: Date.now() + 300_000,
+      };
+    }
+
     return {
       success: true,
-      activityTypes: names.length > 0 ? names : DEFAULT_PLC_ACTIVITY_TYPES,
+      activityTypes: resolved,
     };
   } catch (err) {
     console.error('Error fetching PLC Activity Types from Supplier Attendance DB:', err);
@@ -462,18 +434,7 @@ export async function getProjectManpowerDetails(
 
   if (!normalizedCode) return emptyResult;
 
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
-    return {
-      ...emptyResult,
-      success: false,
-      inHouseAvailable: false,
-      error: 'Supabase credentials are not configured.',
-    };
-  }
-
-  const supabaseAdmin = createClient(url, serviceKey);
+  const supabaseAdmin = getSupabaseAdminClient();
   const escapedPattern = trimmedCode.replace(/[\\%_]/g, (ch) => `\\${ch}`);
 
   let inHouseAvailable = true;
@@ -496,24 +457,28 @@ export async function getProjectManpowerDetails(
 
   const inHousePromise = (async () => {
     try {
-      let from = 0;
-      const PAGE_SIZE = 1000;
-      while (true) {
-        const { data, error } = await supabaseAdmin
-          .from('daily_work_reports')
-          .select('id, user_id, report_date, project_code, activity_type, work_details')
-          .ilike('project_code', escapedPattern)
-          .range(from, from + PAGE_SIZE - 1);
-        if (error) throw error;
-        if (!data || data.length === 0) break;
+      const rawPages = await fetchSupabaseAllPages<{
+        id: string;
+        user_id: string;
+        report_date: string;
+        project_code: string;
+        activity_type?: string | null;
+        work_details?: string | null;
+      }>(
+        (from, to) =>
+          supabaseAdmin
+            .from('daily_work_reports')
+            .select('id, user_id, report_date, project_code, activity_type, work_details')
+            .ilike('project_code', escapedPattern)
+            .range(from, to),
+        1000,
+        2
+      );
 
-        for (const r of data) {
-          if (r.project_code?.trim().toLowerCase() === normalizedCode) {
-            inHouseRows.push(r);
-          }
+      for (const r of rawPages) {
+        if (r.project_code?.trim().toLowerCase() === normalizedCode) {
+          inHouseRows.push(r);
         }
-        if (data.length < PAGE_SIZE) break;
-        from += PAGE_SIZE;
       }
 
       const uniqueUserIds = Array.from(

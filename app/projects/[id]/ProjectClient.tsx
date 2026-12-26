@@ -2096,9 +2096,16 @@ export default function ProjectDetailPage() {
 
         if (updatesToDb.length > 0) {
           setProjectStages(updatedStages);
-          for (const update of updatesToDb) {
-             await supabase.from('project_stages').update({ remarks: update.remarks, updated_at: update.updated_at }).eq('id', update.id);
-          }
+          const updateResults = await Promise.all(
+            updatesToDb.map((update) =>
+              supabase
+                .from('project_stages')
+                .update({ remarks: update.remarks, updated_at: update.updated_at })
+                .eq('id', update.id)
+            )
+          );
+          const failedUpdate = updateResults.find((r) => r.error);
+          if (failedUpdate?.error) throw failedUpdate.error;
           alert('Excel imported successfully!');
           
           if (selectedStageForSubTasks) {

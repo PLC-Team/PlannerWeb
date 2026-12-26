@@ -1,15 +1,17 @@
 'use client';
 
 import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import useSWR from 'swr';
+import useSWR, { useSWRConfig } from 'swr';
 import { useSearchParams } from 'next/navigation';
 import useUser from '@/lib/hooks/useUser';
 import {
   getProjectUtilizationWorkspace,
 } from '@/app/actions/projectUtilization';
 import {
+  applyPlanRevisionToSummary,
   roundManDays,
   type ProjectCategoryOrUnmapped,
+  type ProjectManDayPlanRevision,
   type ProjectUtilizationSummary,
 } from '@/lib/projectUtilization';
 import { exportProjectSummaryWorkbook } from '@/lib/projectUtilizationExport';
@@ -46,6 +48,7 @@ import {
 
 function ProjectUtilizationContent() {
   const { user } = useUser();
+  const { mutate: globalMutate } = useSWRConfig();
   const searchParams = useSearchParams();
   const initialProjectParam = searchParams.get('projectId') || '';
 
@@ -73,6 +76,7 @@ function ProjectUtilizationContent() {
     data: workspace,
     error: workspaceError,
     isLoading: workspaceLoading,
+    isValidating: workspaceValidating,
     mutate: reloadWorkspace,
   } = useSWR(
     user && isAuthorized
@@ -130,6 +134,44 @@ function ProjectUtilizationContent() {
     setSelectedProjectId(projId);
     setDetailCategoryFilter('all');
     setShowPlanEditor(false);
+  };
+
+  const handlePlanSaved = (revision?: ProjectManDayPlanRevision) => {
+    if (!revision) {
+      void reloadWorkspace();
+      return;
+    }
+
+    const patchWorkspace = (prev?: typeof workspace) => {
+      if (!prev?.success) return prev;
+      const updatedProjects = (prev.projects || []).map((p) =>
+        p.projectId === revision.projectId ? applyPlanRevisionToSummary(p, revision) : p
+      );
+      const updatedSelected =
+        prev.selectedProject && prev.selectedProject.summary.projectId === revision.projectId
+          ? {
+              ...prev.selectedProject,
+              summary: applyPlanRevisionToSummary(prev.selectedProject.summary, revision),
+              currentPlan: revision,
+              planHistory: [revision, ...(prev.selectedProject.planHistory || [])],
+            }
+          : prev.selectedProject;
+
+      return {
+        ...prev,
+        projects: updatedProjects,
+        selectedProject: updatedSelected,
+      };
+    };
+
+    void reloadWorkspace(patchWorkspace, { revalidate: false });
+    if (user && selectedProjectId) {
+      void globalMutate(
+        ['project-manday-utilization', user.id, yearFilter, ''],
+        patchWorkspace,
+        { revalidate: false }
+      );
+    }
   };
 
   const handleCategoryClick = (cat: ProjectCategoryOrUnmapped) => {
@@ -241,10 +283,10 @@ function ProjectUtilizationContent() {
               <button
                 type="button"
                 onClick={() => void reloadWorkspace()}
-                disabled={workspaceLoading}
+                disabled={workspaceLoading || workspaceValidating}
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white border border-amber-300 text-slate-700 hover:bg-amber-100 transition disabled:opacity-50"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading || workspaceValidating ? 'animate-spin' : ''}`} />
               </button>
 
               {selectedDetail.canEditPlan && (
@@ -276,7 +318,7 @@ function ProjectUtilizationContent() {
               canToggleTlAuthorization={selectedDetail.canToggleTlAuthorization}
               utilizationSummary={selectedDetail.summary}
               showUtilizationLink={false}
-              onSaved={() => void reloadWorkspace()}
+              onSaved={handlePlanSaved}
             />
           )}
 
@@ -635,11 +677,11 @@ function ProjectUtilizationContent() {
               <button
                 type="button"
                 onClick={() => void reloadWorkspace()}
-                disabled={workspaceLoading}
+                disabled={workspaceLoading || workspaceValidating}
                 title="Refresh"
                 className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-100 transition disabled:opacity-50"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${workspaceLoading || workspaceValidating ? 'animate-spin' : ''}`} />
               </button>
             </div>
           </div>

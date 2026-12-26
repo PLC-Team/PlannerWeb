@@ -588,3 +588,38 @@ export function buildProjectUtilizationSummary(
     unmappedRow,
   };
 }
+
+/** Recomputes category and total Planned / Balance / Utilization % in memory after saving a new plan revision. */
+export function applyPlanRevisionToSummary(
+  summary: ProjectUtilizationSummary,
+  plan: ProjectManDayPlanRevision
+): ProjectUtilizationSummary {
+  const updatedCategories: CategoryUtilizationRow[] = summary.categories.map((cat) => {
+    const planned =
+      cat.category === 'Unmapped'
+        ? cat.plannedManDays
+        : getPlannedDaysForCategory(plan, cat.category as ProjectCategory);
+    if (planned === null) return cat;
+    const balance = roundManDays(planned - cat.actualManDays);
+    return {
+      ...cat,
+      plannedManDays: planned,
+      balanceManDays: balance,
+      utilizationPct: computeProjectUtilizationPct(cat.actualManDays, planned),
+      isOverUtilized: cat.actualManDays > planned && planned >= 0 && cat.actualManDays > 0,
+    };
+  });
+
+  const totalPlanned = roundManDays(plan.total);
+  const totalBalance = roundManDays(totalPlanned - summary.actualManDays);
+
+  return {
+    ...summary,
+    hasPlan: true,
+    plannedManDays: totalPlanned,
+    balanceManDays: totalBalance,
+    utilizationPct: computeProjectUtilizationPct(summary.actualManDays, totalPlanned),
+    isOverUtilized: summary.actualManDays > totalPlanned && summary.actualManDays > 0,
+    categories: updatedCategories,
+  };
+}

@@ -1,7 +1,7 @@
 'use server';
 
-import { createClient as createAdminClient } from '@supabase/supabase-js';
 import { createClient as createServerSupabase } from '@/lib/supabase/server';
+import { fetchSupabaseAllPages, getSupabaseAdminClient } from '@/lib/serverDb';
 import {
   aggregateEmployeeUtilization,
   AnnualUtilizationSettings,
@@ -99,12 +99,7 @@ export interface EmployeeUtilizationDetailPayload {
 }
 
 function getSupabaseAdmin() {
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !serviceKey) {
-    throw new Error('Supabase server credentials are not configured.');
-  }
-  return createAdminClient(url, serviceKey);
+  return getSupabaseAdminClient();
 }
 
 async function verifyAuthorizedCaller(): Promise<
@@ -342,28 +337,18 @@ async function fetchDwrsInRange(
   if (userIds.length === 0) return [];
 
   const supabaseAdmin = getSupabaseAdmin();
-  const PAGE_SIZE = 1000;
-  let from = 0;
-  const rows: RawDwrEntry[] = [];
-
-  while (true) {
-    const { data, error } = await supabaseAdmin
-      .from('daily_work_reports')
-      .select('*')
-      .in('user_id', userIds)
-      .gte('report_date', startDate)
-      .lte('report_date', endDate)
-      .range(from, from + PAGE_SIZE - 1);
-
-    if (error) throw error;
-    if (!data || data.length === 0) break;
-
-    rows.push(...(data as RawDwrEntry[]));
-    if (data.length < PAGE_SIZE) break;
-    from += PAGE_SIZE;
-  }
-
-  return rows;
+  return fetchSupabaseAllPages<RawDwrEntry>(
+    (from, to) =>
+      supabaseAdmin
+        .from('daily_work_reports')
+        .select('*')
+        .in('user_id', userIds)
+        .gte('report_date', startDate)
+        .lte('report_date', endDate)
+        .range(from, to),
+    1000,
+    4
+  );
 }
 
 function groupDwrsByUserAndMonth(rows: RawDwrEntry[]): Map<string, Map<string, RawDwrEntry[]>> {
@@ -536,13 +521,14 @@ export async function getTeamUtilizationDashboard(params: {
       const monthsWindow = getYearMonths(year);
       const prevYear = year - 1;
       const neededYears = [prevYear, year];
-      const settingsMap = await loadAnnualSettingsMap(neededYears);
-
-      const allDwrRows = await fetchDwrsInRange(
-        employees.map((e) => e.id),
-        `${prevYear}-01-01`,
-        `${year}-12-31`
-      );
+      const [settingsMap, allDwrRows] = await Promise.all([
+        loadAnnualSettingsMap(neededYears),
+        fetchDwrsInRange(
+          employees.map((e) => e.id),
+          `${prevYear}-01-01`,
+          `${year}-12-31`
+        ),
+      ]);
       const groupedDwrs = groupDwrsByUserAndMonth(allDwrRows);
       const evaluatedMap = evaluateEmployeesAcrossYears(
         employees,

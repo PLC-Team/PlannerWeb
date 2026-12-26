@@ -42,7 +42,7 @@ export function ProjectManDayPlanningSection({
   canToggleTlAuthorization: boolean;
   utilizationSummary?: ProjectUtilizationSummary | null;
   showUtilizationLink?: boolean;
-  onSaved: () => void;
+  onSaved: (revision?: ProjectManDayPlanRevision) => void;
 }) {
   const [offlineDev, setOfflineDev] = useState<string>('0');
   const [virtualComm, setVirtualComm] = useState<string>('0');
@@ -137,7 +137,7 @@ export function ProjectManDayPlanningSection({
       });
       setChangeNote('');
       setShowHistory(true);
-      onSaved();
+      onSaved(res.revision);
     } finally {
       setSaving(false);
     }

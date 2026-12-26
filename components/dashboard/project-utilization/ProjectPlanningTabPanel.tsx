@@ -4,6 +4,10 @@ import React, { useEffect, useRef } from 'react';
 import useSWR from 'swr';
 import { ClipboardList, Loader2, ShieldAlert, Users } from 'lucide-react';
 import { getProjectManDayPlanningData } from '@/app/actions/projectUtilization';
+import {
+  applyPlanRevisionToSummary,
+  type ProjectManDayPlanRevision,
+} from '@/lib/projectUtilization';
 import { ProjectManDayPlanningSection } from './ProjectManDayPlanningSection';
 import {
   ProjectManpowerDetailsPanel,
@@ -98,7 +102,26 @@ export function ProjectPlanningTabPanel({
           canToggleTlAuthorization={Boolean(data.canToggleTlAuthorization)}
           utilizationSummary={data.utilizationSummary}
           showUtilizationLink
-          onSaved={() => void mutate()}
+          onSaved={(revision?: ProjectManDayPlanRevision) => {
+            if (revision) {
+              void mutate(
+                (prev) => {
+                  if (!prev?.success) return prev;
+                  return {
+                    ...prev,
+                    currentPlan: revision,
+                    planHistory: [revision, ...(prev.planHistory || [])],
+                    utilizationSummary: prev.utilizationSummary
+                      ? applyPlanRevisionToSummary(prev.utilizationSummary, revision)
+                      : prev.utilizationSummary,
+                  };
+                },
+                { revalidate: false }
+              );
+            } else {
+              void mutate();
+            }
+          }}
         />
       </div>
 
