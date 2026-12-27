@@ -19,12 +19,22 @@ export interface ProjectPlanCategoryValues {
   productionSupport: number;
 }
 
+export interface CategoryPlanSplit {
+  inHouse: number;
+  supplier: number;
+}
+
+export type ProjectCategoryPlanMap = Record<ProjectCategory, CategoryPlanSplit>;
+
 export interface ProjectManDayPlanRevision extends ProjectPlanCategoryValues {
   id: string;
   version: number;
   projectId: string;
   projectCode: string;
+  plannedInHouse: number;
+  plannedSupplier: number;
   total: number;
+  byCategory: ProjectCategoryPlanMap;
   allowAssignedTlEdit: boolean;
   changeNote: string;
   modifiedById: string;
@@ -71,6 +81,8 @@ export interface ActualManDayDetailRow {
 
 export interface CategoryUtilizationRow {
   category: ProjectCategoryOrUnmapped;
+  plannedInHouse: number | null;
+  plannedSupplier: number | null;
   plannedManDays: number | null;
   actualManDays: number;
   internalManDays: number;
@@ -88,6 +100,8 @@ export interface ProjectUtilizationSummary {
   status: string;
   assignedTeamLeaderId: string | null;
   hasPlan: boolean;
+  plannedInHouse: number;
+  plannedSupplier: number;
   plannedManDays: number;
   actualManDays: number;
   internalManDays: number;
@@ -215,23 +229,108 @@ export function computePlanTotal(values: ProjectPlanCategoryValues): number {
   return Number(sum.toFixed(2));
 }
 
+const LEGACY_FIELD_BY_CATEGORY: Record<ProjectCategory, keyof ProjectPlanCategoryValues> = {
+  'Offline Development': 'offlineDevelopment',
+  'Virtual Commissioning': 'virtualCommissioning',
+  'In-house Commissioning': 'inHouseCommissioning',
+  'Onsite Commissioning': 'onsiteCommissioning',
+  'Production Support': 'productionSupport',
+};
+
+export function createEmptyCategoryPlanMap(): ProjectCategoryPlanMap {
+  return {
+    'Offline Development': { inHouse: 0, supplier: 0 },
+    'Virtual Commissioning': { inHouse: 0, supplier: 0 },
+    'In-house Commissioning': { inHouse: 0, supplier: 0 },
+    'Onsite Commissioning': { inHouse: 0, supplier: 0 },
+    'Production Support': { inHouse: 0, supplier: 0 },
+  };
+}
+
+export function normalizeCategoryPlanMap(
+  rawByCategory: unknown,
+  legacyTotals?: Partial<ProjectPlanCategoryValues>
+): ProjectCategoryPlanMap {
+  const result = createEmptyCategoryPlanMap();
+  const obj =
+    rawByCategory && typeof rawByCategory === 'object'
+      ? (rawByCategory as Record<string, unknown>)
+      : null;
+
+  for (const cat of PROJECT_CATEGORIES) {
+    const rawCat = obj?.[cat];
+    if (rawCat && typeof rawCat === 'object') {
+      const entry = rawCat as Record<string, unknown>;
+      result[cat] = {
+        inHouse: sanitizePlanNumber(entry.inHouse),
+        supplier: sanitizePlanNumber(entry.supplier),
+      };
+    } else if (legacyTotals) {
+      const field = LEGACY_FIELD_BY_CATEGORY[cat];
+      result[cat] = {
+        inHouse: sanitizePlanNumber(legacyTotals[field]),
+        supplier: 0,
+      };
+    }
+  }
+  return result;
+}
+
+export function summarizeCategoryPlanMap(byCategory: ProjectCategoryPlanMap): {
+  categoryTotals: ProjectPlanCategoryValues;
+  plannedInHouse: number;
+  plannedSupplier: number;
+  total: number;
+} {
+  let plannedInHouse = 0;
+  let plannedSupplier = 0;
+  const categoryTotals: ProjectPlanCategoryValues = {
+    offlineDevelopment: 0,
+    virtualCommissioning: 0,
+    inHouseCommissioning: 0,
+    onsiteCommissioning: 0,
+    productionSupport: 0,
+  };
+
+  for (const cat of PROJECT_CATEGORIES) {
+    const inH = sanitizePlanNumber(byCategory[cat]?.inHouse);
+    const sup = sanitizePlanNumber(byCategory[cat]?.supplier);
+    plannedInHouse += inH;
+    plannedSupplier += sup;
+    categoryTotals[LEGACY_FIELD_BY_CATEGORY[cat]] = roundManDays(inH + sup);
+  }
+
+  const cleanInHouse = roundManDays(plannedInHouse);
+  const cleanSupplier = roundManDays(plannedSupplier);
+  return {
+    categoryTotals,
+    plannedInHouse: cleanInHouse,
+    plannedSupplier: cleanSupplier,
+    total: roundManDays(cleanInHouse + cleanSupplier),
+  };
+}
+
 export function getPlannedDaysForCategory(
   plan: ProjectPlanCategoryValues | null | undefined,
   category: ProjectCategory
 ): number {
   if (!plan) return 0;
-  switch (category) {
-    case 'Offline Development':
-      return sanitizePlanNumber(plan.offlineDevelopment);
-    case 'Virtual Commissioning':
-      return sanitizePlanNumber(plan.virtualCommissioning);
-    case 'In-house Commissioning':
-      return sanitizePlanNumber(plan.inHouseCommissioning);
-    case 'Onsite Commissioning':
-      return sanitizePlanNumber(plan.onsiteCommissioning);
-    case 'Production Support':
-      return sanitizePlanNumber(plan.productionSupport);
+  return sanitizePlanNumber(plan[LEGACY_FIELD_BY_CATEGORY[category]]);
+}
+
+export function getPlannedSplitForCategory(
+  plan: ProjectManDayPlanRevision | null | undefined,
+  category: ProjectCategory
+): { inHouse: number; supplier: number; total: number } {
+  if (!plan) return { inHouse: 0, supplier: 0, total: 0 };
+  const split = plan.byCategory?.[category];
+  if (split) {
+    const inHouse = sanitizePlanNumber(split.inHouse);
+    const supplier = sanitizePlanNumber(split.supplier);
+    return { inHouse, supplier, total: roundManDays(inHouse + supplier) };
   }
+  const legacyVal = getPlannedDaysForCategory(plan, category);
+  return { inHouse: legacyVal, supplier: 0, total: legacyVal };
 }
 
 export function extractWorkSyncActivity(row: {
@@ -524,19 +623,21 @@ export function buildProjectUtilizationSummary(
   }
 
   const categories: CategoryUtilizationRow[] = PROJECT_CATEGORIES.map((category) => {
-    const planned = getPlannedDaysForCategory(plan, category);
+    const split = getPlannedSplitForCategory(plan, category);
     const stat = catStats.get(category)!;
     const actual = roundManDays(stat.actual);
-    const balance = roundManDays(planned - actual);
+    const balance = roundManDays(split.total - actual);
     return {
       category,
-      plannedManDays: planned,
+      plannedInHouse: split.inHouse,
+      plannedSupplier: split.supplier,
+      plannedManDays: split.total,
       actualManDays: actual,
       internalManDays: roundManDays(stat.internal),
       supplierManDays: roundManDays(stat.supplier),
       balanceManDays: balance,
-      utilizationPct: computeProjectUtilizationPct(actual, planned),
-      isOverUtilized: actual > planned && planned >= 0 && actual > 0,
+      utilizationPct: computeProjectUtilizationPct(actual, split.total),
+      isOverUtilized: actual > split.total && split.total >= 0 && actual > 0,
     };
   });
 
@@ -546,6 +647,8 @@ export function buildProjectUtilizationSummary(
     unmappedActual > 0
       ? {
           category: 'Unmapped',
+          plannedInHouse: null,
+          plannedSupplier: null,
           plannedManDays: null,
           actualManDays: unmappedActual,
           internalManDays: roundManDays(unmappedStat.internal),
@@ -556,6 +659,8 @@ export function buildProjectUtilizationSummary(
         }
       : null;
 
+  const totalPlannedInHouse = plan ? roundManDays(plan.plannedInHouse) : 0;
+  const totalPlannedSupplier = plan ? roundManDays(plan.plannedSupplier) : 0;
   const totalPlanned = plan ? roundManDays(plan.total) : 0;
   const totalActual = roundManDays(
     categories.reduce((s, c) => s + c.actualManDays, 0) + unmappedActual
@@ -576,6 +681,8 @@ export function buildProjectUtilizationSummary(
     status: project.status || 'active',
     assignedTeamLeaderId: project.assigned_team_leader_id || null,
     hasPlan: Boolean(plan),
+    plannedInHouse: totalPlannedInHouse,
+    plannedSupplier: totalPlannedSupplier,
     plannedManDays: totalPlanned,
     actualManDays: totalActual,
     internalManDays: totalInternal,
@@ -595,27 +702,30 @@ export function applyPlanRevisionToSummary(
   plan: ProjectManDayPlanRevision
 ): ProjectUtilizationSummary {
   const updatedCategories: CategoryUtilizationRow[] = summary.categories.map((cat) => {
-    const planned =
-      cat.category === 'Unmapped'
-        ? cat.plannedManDays
-        : getPlannedDaysForCategory(plan, cat.category as ProjectCategory);
-    if (planned === null) return cat;
-    const balance = roundManDays(planned - cat.actualManDays);
+    if (cat.category === 'Unmapped') return cat;
+    const split = getPlannedSplitForCategory(plan, cat.category as ProjectCategory);
+    const balance = roundManDays(split.total - cat.actualManDays);
     return {
       ...cat,
-      plannedManDays: planned,
+      plannedInHouse: split.inHouse,
+      plannedSupplier: split.supplier,
+      plannedManDays: split.total,
       balanceManDays: balance,
-      utilizationPct: computeProjectUtilizationPct(cat.actualManDays, planned),
-      isOverUtilized: cat.actualManDays > planned && planned >= 0 && cat.actualManDays > 0,
+      utilizationPct: computeProjectUtilizationPct(cat.actualManDays, split.total),
+      isOverUtilized: cat.actualManDays > split.total && split.total >= 0 && cat.actualManDays > 0,
     };
   });
 
+  const totalPlannedInHouse = roundManDays(plan.plannedInHouse);
+  const totalPlannedSupplier = roundManDays(plan.plannedSupplier);
   const totalPlanned = roundManDays(plan.total);
   const totalBalance = roundManDays(totalPlanned - summary.actualManDays);
 
   return {
     ...summary,
     hasPlan: true,
+    plannedInHouse: totalPlannedInHouse,
+    plannedSupplier: totalPlannedSupplier,
     plannedManDays: totalPlanned,
     balanceManDays: totalBalance,
     utilizationPct: computeProjectUtilizationPct(summary.actualManDays, totalPlanned),

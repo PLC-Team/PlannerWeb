@@ -109,6 +109,8 @@ function ProjectUtilizationContent() {
   }, [allProjects, projectSearch]);
 
   const overallTotals = useMemo(() => {
+    const plannedInHouse = roundManDays(filteredProjects.reduce((s, p) => s + p.plannedInHouse, 0));
+    const plannedSupplier = roundManDays(filteredProjects.reduce((s, p) => s + p.plannedSupplier, 0));
     const planned = roundManDays(filteredProjects.reduce((s, p) => s + p.plannedManDays, 0));
     const actual = roundManDays(filteredProjects.reduce((s, p) => s + p.actualManDays, 0));
     const internal = roundManDays(filteredProjects.reduce((s, p) => s + p.internalManDays, 0));
@@ -117,7 +119,18 @@ function ProjectUtilizationContent() {
     const balance = roundManDays(planned - actual);
     const pct = planned > 0 ? Number(((actual / planned) * 100).toFixed(2)) : null;
     const overUtilizedCount = filteredProjects.filter((p) => p.isOverUtilized).length;
-    return { planned, actual, internal, supplier, unmapped, balance, pct, overUtilizedCount };
+    return {
+      plannedInHouse,
+      plannedSupplier,
+      planned,
+      actual,
+      internal,
+      supplier,
+      unmapped,
+      balance,
+      pct,
+      overUtilizedCount,
+    };
   }, [filteredProjects]);
 
   const unmappedActivityTypesCount = useMemo(
@@ -330,7 +343,10 @@ function ProjectUtilizationContent() {
               <span className="text-3xl font-black font-mono text-sky-700 mt-1 block">
                 {selectedDetail.summary.plannedManDays}
               </span>
-              <span className="text-[11px] text-slate-500 mt-1 block">
+              <span className="text-[11px] text-slate-600 font-semibold mt-0.5 block">
+                In-house: {selectedDetail.summary.plannedInHouse} · Supplier: {selectedDetail.summary.plannedSupplier}
+              </span>
+              <span className="text-[11px] text-slate-500 mt-0.5 block">
                 {selectedDetail.currentPlan
                   ? `Revision v${selectedDetail.currentPlan.version} (${selectedDetail.currentPlan.modifiedByName})`
                   : 'No plan entered yet'}
@@ -425,7 +441,9 @@ function ProjectUtilizationContent() {
                   <thead>
                     <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
                       <th className="px-4 py-3 font-bold text-center">Category</th>
-                      <th className="px-4 py-3 font-bold text-center">Planned Man-days</th>
+                      <th className="px-4 py-3 font-bold text-center">Planned Man-days(Inhouse)</th>
+                      <th className="px-4 py-3 font-bold text-center">Planned Man-days(Supplier)</th>
+                      <th className="px-4 py-3 font-bold text-center">Total Planned</th>
                       <th className="px-4 py-3 font-bold text-center">In-house Utilized Manpower</th>
                       <th className="px-4 py-3 font-bold text-center">Supplier Utilized Manpower</th>
                       <th className="px-4 py-3 font-bold text-center">Actual Total</th>
@@ -459,7 +477,13 @@ function ProjectUtilizationContent() {
                               )}
                             </div>
                           </td>
-                          <td className="px-4 py-3 text-center font-mono font-semibold text-slate-800">
+                          <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
+                            {cat.plannedInHouse}
+                          </td>
+                          <td className="px-4 py-3 text-center font-mono font-semibold text-amber-700">
+                            {cat.plannedSupplier}
+                          </td>
+                          <td className="px-4 py-3 text-center font-mono font-bold text-slate-900">
                             {cat.plannedManDays}
                           </td>
                           <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
@@ -499,6 +523,8 @@ function ProjectUtilizationContent() {
                           </span>
                         </td>
                         <td className="px-4 py-3 text-center font-mono text-slate-400">N/A</td>
+                        <td className="px-4 py-3 text-center font-mono text-slate-400">N/A</td>
+                        <td className="px-4 py-3 text-center font-mono text-slate-400">N/A</td>
                         <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
                           {selectedDetail.summary.unmappedRow.internalManDays}
                         </td>
@@ -523,6 +549,12 @@ function ProjectUtilizationContent() {
                       }`}
                     >
                       <td className="px-4 py-3 text-center font-extrabold text-slate-950 uppercase">Total</td>
+                      <td className="px-4 py-3 text-center font-mono font-black text-sky-800">
+                        {selectedDetail.summary.plannedInHouse}
+                      </td>
+                      <td className="px-4 py-3 text-center font-mono font-black text-amber-800">
+                        {selectedDetail.summary.plannedSupplier}
+                      </td>
                       <td className="px-4 py-3 text-center font-mono font-black text-slate-950">
                         {selectedDetail.summary.plannedManDays}
                       </td>
@@ -702,7 +734,9 @@ function ProjectUtilizationContent() {
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
                     <th className="px-4 py-3 font-bold text-left whitespace-nowrap">Project Code</th>
                     <th className="px-4 py-3 font-bold text-left">Project Name</th>
-                    <th className="px-4 py-3 font-bold text-center">Planned Man-days</th>
+                    <th className="px-4 py-3 font-bold text-center">Planned Man-days(Inhouse)</th>
+                    <th className="px-4 py-3 font-bold text-center">Planned Man-days(Supplier)</th>
+                    <th className="px-4 py-3 font-bold text-center">Total Planned Man-days</th>
                     <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Inhouse)</th>
                     <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Supplier)</th>
                     <th className="px-4 py-3 font-bold text-center">Total Utilized Man-days</th>
@@ -729,7 +763,13 @@ function ProjectUtilizationContent() {
                       <td className="px-4 py-3 text-left font-bold text-slate-900 group-hover:text-amber-700">
                         {proj.projectName}
                       </td>
-                      <td className="px-4 py-3 text-center font-mono font-semibold text-slate-800">
+                      <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
+                        {proj.plannedInHouse}
+                      </td>
+                      <td className="px-4 py-3 text-center font-mono font-semibold text-amber-700">
+                        {proj.plannedSupplier}
+                      </td>
+                      <td className="px-4 py-3 text-center font-mono font-bold text-slate-900">
                         {proj.plannedManDays}
                       </td>
                       <td className="px-4 py-3 text-center font-mono font-semibold text-sky-700">
@@ -774,6 +814,12 @@ function ProjectUtilizationContent() {
                       className="px-4 py-3 text-left font-extrabold text-slate-950 uppercase tracking-wide"
                     >
                       Total
+                    </td>
+                    <td className="px-4 py-3 text-center font-mono font-black text-sky-800">
+                      {overallTotals.plannedInHouse}
+                    </td>
+                    <td className="px-4 py-3 text-center font-mono font-black text-amber-800">
+                      {overallTotals.plannedSupplier}
                     </td>
                     <td className="px-4 py-3 text-center font-mono font-black text-slate-950">
                       {overallTotals.planned}

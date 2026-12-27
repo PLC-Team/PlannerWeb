@@ -13,13 +13,39 @@ import {
 } from 'lucide-react';
 import Link from 'next/link';
 import {
-  computePlanTotal,
   computeProjectUtilizationPct,
+  getPlannedSplitForCategory,
+  PROJECT_CATEGORIES,
+  roundManDays,
+  type ProjectCategory,
+  type ProjectCategoryPlanMap,
   type ProjectManDayPlanRevision,
   type ProjectUtilizationSummary,
 } from '@/lib/projectUtilization';
 import { UtilizationProgressBar } from '@/components/dashboard/utilization/UtilizationBadges';
 import { saveProjectManDayPlan } from '@/app/actions/projectUtilization';
+
+type PlanInputState = Record<ProjectCategory, { inHouse: string; supplier: string }>;
+
+function buildPlanInputState(plan: ProjectManDayPlanRevision | null): PlanInputState {
+  const state = {} as PlanInputState;
+  for (const cat of PROJECT_CATEGORIES) {
+    const split = getPlannedSplitForCategory(plan, cat);
+    state[cat] = {
+      inHouse: String(split.inHouse),
+      supplier: String(split.supplier),
+    };
+  }
+  return state;
+}
+
+const HISTORY_COLUMN_META: Array<{ cat: ProjectCategory; shortLabel: string }> = [
+  { cat: 'Offline Development', shortLabel: 'Offline Dev' },
+  { cat: 'Virtual Commissioning', shortLabel: 'Virtual Comm.' },
+  { cat: 'In-house Commissioning', shortLabel: 'In-house Comm.' },
+  { cat: 'Onsite Commissioning', shortLabel: 'Onsite Comm.' },
+  { cat: 'Production Support', shortLabel: 'Prod. Support' },
+];
 
 export function ProjectManDayPlanningSection({
   projectId,
@@ -44,11 +70,9 @@ export function ProjectManDayPlanningSection({
   showUtilizationLink?: boolean;
   onSaved: (revision?: ProjectManDayPlanRevision) => void;
 }) {
-  const [offlineDev, setOfflineDev] = useState<string>('0');
-  const [virtualComm, setVirtualComm] = useState<string>('0');
-  const [inHouseComm, setInHouseComm] = useState<string>('0');
-  const [onsiteComm, setOnsiteComm] = useState<string>('0');
-  const [prodSupport, setProdSupport] = useState<string>('0');
+  const [planInputs, setPlanInputs] = useState<PlanInputState>(() =>
+    buildPlanInputState(currentPlan)
+  );
   const [allowTlEdit, setAllowTlEdit] = useState<boolean>(false);
   const [changeNote, setChangeNote] = useState<string>('');
   const [saving, setSaving] = useState<boolean>(false);
@@ -56,11 +80,7 @@ export function ProjectManDayPlanningSection({
   const [showHistory, setShowHistory] = useState<boolean>(false);
 
   useEffect(() => {
-    setOfflineDev(String(currentPlan?.offlineDevelopment ?? 0));
-    setVirtualComm(String(currentPlan?.virtualCommissioning ?? 0));
-    setInHouseComm(String(currentPlan?.inHouseCommissioning ?? 0));
-    setOnsiteComm(String(currentPlan?.onsiteCommissioning ?? 0));
-    setProdSupport(String(currentPlan?.productionSupport ?? 0));
+    setPlanInputs(buildPlanInputState(currentPlan));
     setAllowTlEdit(Boolean(currentPlan?.allowAssignedTlEdit));
     setChangeNote('');
     setFeedback(null);
@@ -71,17 +91,21 @@ export function ProjectManDayPlanningSection({
     return Number.isFinite(n) && n >= 0 ? n : 0;
   };
 
-  const calculatedTotal = useMemo(
-    () =>
-      computePlanTotal({
-        offlineDevelopment: toNum(offlineDev),
-        virtualCommissioning: toNum(virtualComm),
-        inHouseCommissioning: toNum(inHouseComm),
-        onsiteCommissioning: toNum(onsiteComm),
-        productionSupport: toNum(prodSupport),
-      }),
-    [offlineDev, virtualComm, inHouseComm, onsiteComm, prodSupport]
-  );
+  const { totalPlannedInHouse, totalPlannedSupplier, calculatedTotal } = useMemo(() => {
+    let inHouse = 0;
+    let supplier = 0;
+    for (const cat of PROJECT_CATEGORIES) {
+      inHouse += toNum(planInputs[cat]?.inHouse ?? '0');
+      supplier += toNum(planInputs[cat]?.supplier ?? '0');
+    }
+    const cleanInHouse = roundManDays(inHouse);
+    const cleanSupplier = roundManDays(supplier);
+    return {
+      totalPlannedInHouse: cleanInHouse,
+      totalPlannedSupplier: cleanSupplier,
+      calculatedTotal: roundManDays(cleanInHouse + cleanSupplier),
+    };
+  }, [planInputs]);
 
   const categoryStatsByName = useMemo(() => {
     const map = new Map<string, { actual: number; internal: number; supplier: number }>();
@@ -95,21 +119,19 @@ export function ProjectManDayPlanningSection({
     return map;
   }, [utilizationSummary]);
 
-  const categoryRows = [
-    { sr: 1, label: 'Offline Development', value: offlineDev, onChange: setOfflineDev },
-    { sr: 2, label: 'Virtual Commissioning', value: virtualComm, onChange: setVirtualComm },
-    { sr: 3, label: 'In-house Commissioning', value: inHouseComm, onChange: setInHouseComm },
-    { sr: 4, label: 'Onsite Commissioning', value: onsiteComm, onChange: setOnsiteComm },
-    { sr: 5, label: 'Production Support', value: prodSupport, onChange: setProdSupport },
-  ].map((item) => {
-    const stats = categoryStatsByName.get(item.label);
-    return {
-      ...item,
-      internal: stats?.internal ?? 0,
-      supplier: stats?.supplier ?? 0,
-      actual: stats?.actual ?? 0,
-    };
-  });
+  const updateCategoryField = (
+    cat: ProjectCategory,
+    field: 'inHouse' | 'supplier',
+    val: string
+  ) => {
+    setPlanInputs((prev) => ({
+      ...prev,
+      [cat]: {
+        ...prev[cat],
+        [field]: val,
+      },
+    }));
+  };
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -117,13 +139,17 @@ export function ProjectManDayPlanningSection({
     setSaving(true);
     setFeedback(null);
     try {
+      const byCategory = {} as ProjectCategoryPlanMap;
+      for (const cat of PROJECT_CATEGORIES) {
+        byCategory[cat] = {
+          inHouse: toNum(planInputs[cat]?.inHouse ?? '0'),
+          supplier: toNum(planInputs[cat]?.supplier ?? '0'),
+        };
+      }
+
       const res = await saveProjectManDayPlan({
         projectId,
-        offlineDevelopment: toNum(offlineDev),
-        virtualCommissioning: toNum(virtualComm),
-        inHouseCommissioning: toNum(inHouseComm),
-        onsiteCommissioning: toNum(onsiteComm),
-        productionSupport: toNum(prodSupport),
+        byCategory,
         allowAssignedTlEdit: canToggleTlAuthorization ? allowTlEdit : undefined,
         changeNote,
       });
@@ -133,7 +159,7 @@ export function ProjectManDayPlanningSection({
       }
       setFeedback({
         type: 'ok',
-        text: `Saved Revision v${res.revision?.version || 1} for ${projectCode} (Total: ${res.revision?.total} man-days).`,
+        text: `Saved Revision v${res.revision?.version || 1} for ${projectCode} (Total: ${res.revision?.total} man-days · Inhouse: ${res.revision?.plannedInHouse}, Supplier: ${res.revision?.plannedSupplier}).`,
       });
       setChangeNote('');
       setShowHistory(true);
@@ -159,7 +185,7 @@ export function ProjectManDayPlanningSection({
               )}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              {projectName} · Planned / Required Man-days by Activity Category (Total calculates automatically)
+              {projectName} · Enter Planned Man-days separately for Inhouse &amp; Supplier per Activity Category (Totals calculate automatically)
             </p>
           </div>
 
@@ -187,38 +213,47 @@ export function ProjectManDayPlanningSection({
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                  <th className="px-3.5 py-3 font-bold w-16">Sr. No.</th>
-                  <th className="px-3.5 py-3 font-bold">Category</th>
-                  <th className="px-3.5 py-3 font-bold text-right w-36">Planned Man-days</th>
+                  <th className="px-3 py-3 font-bold w-14">Sr. No.</th>
+                  <th className="px-3 py-3 font-bold">Category</th>
+                  <th className="px-3 py-3 font-bold text-right w-32">Planned Man-days(Inhouse)</th>
+                  <th className="px-3 py-3 font-bold text-right w-32">Planned Man-days(Supplier)</th>
+                  <th className="px-3 py-3 font-bold text-right w-28">Total Planned</th>
                   {utilizationSummary && (
                     <>
-                      <th className="px-3.5 py-3 font-bold text-right w-32">In-house Utilized Manpower</th>
-                      <th className="px-3.5 py-3 font-bold text-right w-32">Supplier Utilized Manpower</th>
-                      <th className="px-3.5 py-3 font-bold text-right w-28">Actual Total</th>
-                      <th className="px-3.5 py-3 font-bold text-right w-24">Balance</th>
-                      <th className="px-3.5 py-3 font-bold min-w-[160px]">Utilization</th>
+                      <th className="px-3 py-3 font-bold text-right w-28">In-house Utilized Manpower</th>
+                      <th className="px-3 py-3 font-bold text-right w-28">Supplier Utilized Manpower</th>
+                      <th className="px-3 py-3 font-bold text-right w-24">Actual Total</th>
+                      <th className="px-3 py-3 font-bold text-right w-20">Balance</th>
+                      <th className="px-3 py-3 font-bold min-w-[155px]">Utilization</th>
                     </>
                   )}
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100">
-                {categoryRows.map((row) => {
-                  const plannedVal = toNum(row.value);
-                  const actualVal = row.actual ?? 0;
-                  const balanceVal = Number((plannedVal - actualVal).toFixed(2));
-                  const utilPct = computeProjectUtilizationPct(actualVal, plannedVal);
+                {PROJECT_CATEGORIES.map((cat, idx) => {
+                  const inputPair = planInputs[cat] || { inHouse: '0', supplier: '0' };
+                  const inHouseVal = toNum(inputPair.inHouse);
+                  const supplierVal = toNum(inputPair.supplier);
+                  const plannedTotal = roundManDays(inHouseVal + supplierVal);
+                  const stats = categoryStatsByName.get(cat);
+                  const actualInternal = stats?.internal ?? 0;
+                  const actualSupplier = stats?.supplier ?? 0;
+                  const actualVal = stats?.actual ?? 0;
+                  const balanceVal = Number((plannedTotal - actualVal).toFixed(2));
+                  const utilPct = computeProjectUtilizationPct(actualVal, plannedTotal);
                   const isOver = Boolean(utilizationSummary && balanceVal < 0);
+
                   return (
                     <tr
-                      key={row.sr}
+                      key={cat}
                       className={isOver ? 'bg-red-50/40 hover:bg-red-50/70' : 'hover:bg-slate-50/70'}
                     >
-                      <td className="px-3.5 py-2.5 font-mono font-semibold text-slate-500">
-                        {row.sr}
+                      <td className="px-3 py-2.5 font-mono font-semibold text-slate-500">
+                        {idx + 1}
                       </td>
-                      <td className="px-3.5 py-2.5 font-bold text-slate-800 whitespace-nowrap">
+                      <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">
                         <div className="flex items-center gap-2">
-                          <span>{row.label}</span>
+                          <span>{cat}</span>
                           {isOver && (
                             <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-red-100 border border-red-300 text-red-800 font-bold">
                               Over
@@ -226,42 +261,58 @@ export function ProjectManDayPlanningSection({
                           )}
                         </div>
                       </td>
-                      <td className="px-3.5 py-2.5 text-right">
+                      <td className="px-3 py-2.5 text-right">
                         {canEditPlan ? (
                           <input
                             type="number"
                             step="0.5"
                             min="0"
-                            value={row.value}
-                            onChange={(e) => row.onChange(e.target.value)}
+                            value={inputPair.inHouse}
+                            onChange={(e) => updateCategoryField(cat, 'inHouse', e.target.value)}
                             disabled={saving}
-                            className="w-28 px-2.5 py-1.5 text-right font-mono font-bold text-slate-900 bg-slate-50 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                            className="w-24 px-2 py-1.5 text-right font-mono font-bold text-sky-900 bg-sky-50/40 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-sky-500 focus:bg-white"
                           />
                         ) : (
-                          <span className="font-mono font-bold text-slate-900">
-                            {plannedVal}
-                          </span>
+                          <span className="font-mono font-bold text-sky-800">{inHouseVal}</span>
                         )}
+                      </td>
+                      <td className="px-3 py-2.5 text-right">
+                        {canEditPlan ? (
+                          <input
+                            type="number"
+                            step="0.5"
+                            min="0"
+                            value={inputPair.supplier}
+                            onChange={(e) => updateCategoryField(cat, 'supplier', e.target.value)}
+                            disabled={saving}
+                            className="w-24 px-2 py-1.5 text-right font-mono font-bold text-amber-900 bg-amber-50/40 border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white"
+                          />
+                        ) : (
+                          <span className="font-mono font-bold text-amber-800">{supplierVal}</span>
+                        )}
+                      </td>
+                      <td className="px-3 py-2.5 text-right font-mono font-bold text-slate-900">
+                        {plannedTotal}
                       </td>
                       {utilizationSummary && (
                         <>
-                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-sky-700">
-                            {row.internal}
+                          <td className="px-3 py-2.5 text-right font-mono font-semibold text-sky-700">
+                            {actualInternal}
                           </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-amber-700">
-                            {row.supplier}
+                          <td className="px-3 py-2.5 text-right font-mono font-semibold text-amber-700">
+                            {actualSupplier}
                           </td>
-                          <td className="px-3.5 py-2.5 text-right font-mono font-bold text-emerald-700">
+                          <td className="px-3 py-2.5 text-right font-mono font-bold text-emerald-700">
                             {actualVal}
                           </td>
                           <td
-                            className={`px-3.5 py-2.5 text-right font-mono font-bold ${
+                            className={`px-3 py-2.5 text-right font-mono font-bold ${
                               balanceVal < 0 ? 'text-red-700' : 'text-slate-800'
                             }`}
                           >
                             {balanceVal}
                           </td>
-                          <td className="px-3.5 py-2.5">
+                          <td className="px-3 py-2.5">
                             <UtilizationProgressBar pct={utilPct} compact />
                           </td>
                         </>
@@ -272,22 +323,24 @@ export function ProjectManDayPlanningSection({
 
                 {utilizationSummary?.unmappedRow && (
                   <tr className="bg-slate-50/70 hover:bg-slate-50 text-slate-800">
-                    <td className="px-3.5 py-2.5 font-mono font-semibold text-slate-500">—</td>
-                    <td className="px-3.5 py-2.5 font-bold text-slate-800 whitespace-nowrap">
+                    <td className="px-3 py-2.5 font-mono font-semibold text-slate-500">—</td>
+                    <td className="px-3 py-2.5 font-bold text-slate-800 whitespace-nowrap">
                       Other Category
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">N/A</td>
-                    <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-sky-700">
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-400">N/A</td>
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-400">N/A</td>
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-400">N/A</td>
+                    <td className="px-3 py-2.5 text-right font-mono font-semibold text-sky-700">
                       {utilizationSummary.unmappedRow.internalManDays}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-amber-700">
+                    <td className="px-3 py-2.5 text-right font-mono font-semibold text-amber-700">
                       {utilizationSummary.unmappedRow.supplierManDays}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono font-bold text-emerald-700">
+                    <td className="px-3 py-2.5 text-right font-mono font-bold text-emerald-700">
                       {utilizationSummary.unmappedRow.actualManDays}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">-</td>
-                    <td className="px-3.5 py-2.5 font-mono text-xs text-slate-500">N/A</td>
+                    <td className="px-3 py-2.5 text-right font-mono text-slate-400">-</td>
+                    <td className="px-3 py-2.5 font-mono text-xs text-slate-500">N/A</td>
                   </tr>
                 )}
 
@@ -300,37 +353,47 @@ export function ProjectManDayPlanningSection({
                   const totalUtilPct = computeProjectUtilizationPct(totalActual, calculatedTotal);
                   return (
                     <tr className="bg-amber-50/60 border-t-2 border-amber-200">
-                      <td className="px-3.5 py-3 font-mono font-bold text-amber-800">6</td>
-                      <td className="px-3.5 py-3 font-extrabold text-slate-900 uppercase tracking-wide whitespace-nowrap">
+                      <td className="px-3 py-3 font-mono font-bold text-amber-800">6</td>
+                      <td className="px-3 py-3 font-extrabold text-slate-900 uppercase tracking-wide whitespace-nowrap">
                         Total
                         <span className="ml-2 text-[10px] font-semibold text-amber-700 normal-case">
                           (Auto-calculated, Read-Only)
                         </span>
                       </td>
-                      <td className="px-3.5 py-3 text-right">
-                        <span className="inline-block w-28 px-2.5 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
+                      <td className="px-3 py-3 text-right">
+                        <span className="inline-block w-24 px-2 py-1.5 text-right font-mono font-black text-sky-900 bg-sky-100 border border-sky-200 rounded-lg select-none">
+                          {totalPlannedInHouse}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 text-right">
+                        <span className="inline-block w-24 px-2 py-1.5 text-right font-mono font-black text-amber-900 bg-amber-100 border border-amber-200 rounded-lg select-none">
+                          {totalPlannedSupplier}
+                        </span>
+                      </td>
+                      <td className="px-3 py-3 text-right">
+                        <span className="inline-block w-24 px-2 py-1.5 text-right font-mono font-black text-slate-950 bg-amber-100 border border-amber-300 rounded-lg select-none">
                           {calculatedTotal}
                         </span>
                       </td>
                       {utilizationSummary && (
                         <>
-                          <td className="px-3.5 py-3 text-right font-mono font-black text-sky-800">
+                          <td className="px-3 py-3 text-right font-mono font-black text-sky-800">
                             {totalInternal}
                           </td>
-                          <td className="px-3.5 py-3 text-right font-mono font-black text-amber-800">
+                          <td className="px-3 py-3 text-right font-mono font-black text-amber-800">
                             {totalSupplier}
                           </td>
-                          <td className="px-3.5 py-3 text-right font-mono font-black text-emerald-800">
+                          <td className="px-3 py-3 text-right font-mono font-black text-emerald-800">
                             {totalActual}
                           </td>
                           <td
-                            className={`px-3.5 py-3 text-right font-mono font-black ${
+                            className={`px-3 py-3 text-right font-mono font-black ${
                               totalBalance < 0 ? 'text-red-700' : 'text-slate-950'
                             }`}
                           >
                             {totalBalance}
                           </td>
-                          <td className="px-3.5 py-3">
+                          <td className="px-3 py-3">
                             <UtilizationProgressBar pct={totalUtilPct} compact />
                           </td>
                         </>
@@ -429,12 +492,12 @@ export function ProjectManDayPlanningSection({
                     <th className="px-4 py-2.5 font-bold">Rev</th>
                     <th className="px-4 py-2.5 font-bold">Modified Date</th>
                     <th className="px-4 py-2.5 font-bold">Modified By</th>
-                    <th className="px-4 py-2.5 font-bold text-right">Offline Dev</th>
-                    <th className="px-4 py-2.5 font-bold text-right">Virtual Comm.</th>
-                    <th className="px-4 py-2.5 font-bold text-right">In-house Comm.</th>
-                    <th className="px-4 py-2.5 font-bold text-right">Onsite Comm.</th>
-                    <th className="px-4 py-2.5 font-bold text-right">Prod. Support</th>
-                    <th className="px-4 py-2.5 font-bold text-right">Total</th>
+                    {HISTORY_COLUMN_META.map((col) => (
+                      <th key={col.cat} className="px-4 py-2.5 font-bold text-right">
+                        {col.shortLabel}
+                      </th>
+                    ))}
+                    <th className="px-4 py-2.5 font-bold text-right">Total (Inhouse / Sup)</th>
                     <th className="px-4 py-2.5 font-bold">Notes</th>
                   </tr>
                 </thead>
@@ -458,13 +521,24 @@ export function ProjectManDayPlanningSection({
                       <td className="px-4 py-2.5 font-semibold text-slate-800 whitespace-nowrap">
                         {rev.modifiedByName}
                       </td>
-                      <td className="px-4 py-2.5 text-right font-mono">{rev.offlineDevelopment}</td>
-                      <td className="px-4 py-2.5 text-right font-mono">{rev.virtualCommissioning}</td>
-                      <td className="px-4 py-2.5 text-right font-mono">{rev.inHouseCommissioning}</td>
-                      <td className="px-4 py-2.5 text-right font-mono">{rev.onsiteCommissioning}</td>
-                      <td className="px-4 py-2.5 text-right font-mono">{rev.productionSupport}</td>
-                      <td className="px-4 py-2.5 text-right font-mono font-bold text-slate-900">
-                        {rev.total}
+                      {HISTORY_COLUMN_META.map((col) => {
+                        const split = getPlannedSplitForCategory(rev, col.cat);
+                        return (
+                          <td key={col.cat} className="px-4 py-2.5 text-right font-mono">
+                            <div className="font-semibold text-slate-800">{split.total}</div>
+                            {(split.inHouse > 0 || split.supplier > 0) && (
+                              <div className="text-[10px] text-slate-500">
+                                {split.inHouse}I · {split.supplier}S
+                              </div>
+                            )}
+                          </td>
+                        );
+                      })}
+                      <td className="px-4 py-2.5 text-right font-mono">
+                        <div className="font-bold text-slate-900">{rev.total}</div>
+                        <div className="text-[10px] text-slate-500">
+                          {rev.plannedInHouse}I · {rev.plannedSupplier}S
+                        </div>
                       </td>
                       <td className="px-4 py-2.5 text-slate-600 max-w-xs truncate" title={rev.changeNote}>
                         {rev.changeNote || '-'}

@@ -9,21 +9,23 @@ import {
 import {
   ActualManDayDetailRow,
   buildProjectUtilizationSummary,
-  computePlanTotal,
   consolidateActualDwrRecords,
   DiscoveredActivityInfo,
   getBuiltinCategoryMapping,
   normalizeActivityKey,
+  normalizeCategoryPlanMap,
   normalizeCategoryValue,
   PROJECT_CATEGORIES,
   ProjectCategory,
   ProjectCategoryOrUnmapped,
+  ProjectCategoryPlanMap,
   ProjectManDayPlanRevision,
   ProjectMasterRow,
   ProjectUtilizationSummary,
   RawSupplierDwrInput,
   RawWorkSyncDwrInput,
   sanitizePlanNumber,
+  summarizeCategoryPlanMap,
 } from '@/lib/projectUtilization';
 
 const PROJECT_PLAN_ACTION = 'PROJECT_MANDAY_PLAN';
@@ -165,30 +167,26 @@ function parsePlanRevision(row: {
 }): ProjectManDayPlanRevision | null {
   if (!row.project_id || !row.details) return null;
   const d = row.details;
-  const offlineDevelopment = sanitizePlanNumber(d.offlineDevelopment);
-  const virtualCommissioning = sanitizePlanNumber(d.virtualCommissioning);
-  const inHouseCommissioning = sanitizePlanNumber(d.inHouseCommissioning);
-  const onsiteCommissioning = sanitizePlanNumber(d.onsiteCommissioning);
-  const productionSupport = sanitizePlanNumber(d.productionSupport);
-  const total = computePlanTotal({
-    offlineDevelopment,
-    virtualCommissioning,
-    inHouseCommissioning,
-    onsiteCommissioning,
-    productionSupport,
+  const byCategory = normalizeCategoryPlanMap(d.byCategory, {
+    offlineDevelopment: sanitizePlanNumber(d.offlineDevelopment),
+    virtualCommissioning: sanitizePlanNumber(d.virtualCommissioning),
+    inHouseCommissioning: sanitizePlanNumber(d.inHouseCommissioning),
+    onsiteCommissioning: sanitizePlanNumber(d.onsiteCommissioning),
+    productionSupport: sanitizePlanNumber(d.productionSupport),
   });
+  const { categoryTotals, plannedInHouse, plannedSupplier, total } =
+    summarizeCategoryPlanMap(byCategory);
 
   return {
     id: row.id,
     version: typeof d.version === 'number' ? d.version : 1,
     projectId: row.project_id,
     projectCode: typeof d.projectCode === 'string' ? d.projectCode : '',
-    offlineDevelopment,
-    virtualCommissioning,
-    inHouseCommissioning,
-    onsiteCommissioning,
-    productionSupport,
+    ...categoryTotals,
+    plannedInHouse,
+    plannedSupplier,
     total,
+    byCategory,
     allowAssignedTlEdit: Boolean(d.allowAssignedTlEdit),
     changeNote: typeof d.changeNote === 'string' ? d.changeNote : '',
     modifiedById: row.user_id || '',
@@ -763,11 +761,12 @@ export async function getProjectManDayPlanningData(
 /** Saves a new revision of Project Man-day Plan against the Project Master, keeping complete revision history. */
 export async function saveProjectManDayPlan(params: {
   projectId: string;
-  offlineDevelopment: number;
-  virtualCommissioning: number;
-  inHouseCommissioning: number;
-  onsiteCommissioning: number;
-  productionSupport: number;
+  byCategory?: Partial<Record<ProjectCategory, { inHouse?: number; supplier?: number }>>;
+  offlineDevelopment?: number;
+  virtualCommissioning?: number;
+  inHouseCommissioning?: number;
+  onsiteCommissioning?: number;
+  productionSupport?: number;
   allowAssignedTlEdit?: boolean;
   changeNote?: string;
 }): Promise<{
@@ -839,18 +838,15 @@ export async function saveProjectManDayPlan(params: {
       };
     }
 
-    const offlineDevelopment = sanitizePlanNumber(params.offlineDevelopment);
-    const virtualCommissioning = sanitizePlanNumber(params.virtualCommissioning);
-    const inHouseCommissioning = sanitizePlanNumber(params.inHouseCommissioning);
-    const onsiteCommissioning = sanitizePlanNumber(params.onsiteCommissioning);
-    const productionSupport = sanitizePlanNumber(params.productionSupport);
-    const total = computePlanTotal({
-      offlineDevelopment,
-      virtualCommissioning,
-      inHouseCommissioning,
-      onsiteCommissioning,
-      productionSupport,
+    const byCategory: ProjectCategoryPlanMap = normalizeCategoryPlanMap(params.byCategory, {
+      offlineDevelopment: sanitizePlanNumber(params.offlineDevelopment),
+      virtualCommissioning: sanitizePlanNumber(params.virtualCommissioning),
+      inHouseCommissioning: sanitizePlanNumber(params.inHouseCommissioning),
+      onsiteCommissioning: sanitizePlanNumber(params.onsiteCommissioning),
+      productionSupport: sanitizePlanNumber(params.productionSupport),
     });
+    const { categoryTotals, plannedInHouse, plannedSupplier, total } =
+      summarizeCategoryPlanMap(byCategory);
 
     const allowAssignedTlEdit = isManagerOrAdmin
       ? typeof params.allowAssignedTlEdit === 'boolean'
@@ -865,12 +861,11 @@ export async function saveProjectManDayPlan(params: {
     const details = {
       version: nextVersion,
       projectCode: project.project_code,
-      offlineDevelopment,
-      virtualCommissioning,
-      inHouseCommissioning,
-      onsiteCommissioning,
-      productionSupport,
+      ...categoryTotals,
+      plannedInHouse,
+      plannedSupplier,
       total,
+      byCategory,
       allowAssignedTlEdit,
       changeNote: changeNote || (nextVersion === 1 ? 'Initial Plan' : `Revision ${nextVersion}`),
       modifiedByName: caller.name,
