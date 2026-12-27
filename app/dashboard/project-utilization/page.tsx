@@ -25,7 +25,6 @@ import {
   ArrowLeft,
   BarChart3,
   Calendar,
-  ChevronRight,
   ClipboardList,
   Download,
   GitMerge,
@@ -727,13 +726,8 @@ function ProjectUtilizationContent() {
                           {proj.projectCode}
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-left">
-                        <div className="flex items-center justify-start gap-2 flex-wrap">
-                          <span className="font-bold text-slate-900 group-hover:text-amber-700">
-                            {proj.projectName}
-                          </span>
-                          <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0" />
-                        </div>
+                      <td className="px-4 py-3 text-left font-bold text-slate-900 group-hover:text-amber-700">
+                        {proj.projectName}
                       </td>
                       <td className="px-4 py-3 text-center font-mono font-semibold text-slate-800">
                         {proj.plannedManDays}
