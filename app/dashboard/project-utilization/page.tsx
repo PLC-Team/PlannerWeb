@@ -701,7 +701,7 @@ function ProjectUtilizationContent() {
               <table className="w-full text-center border-collapse text-xs">
                 <thead>
                   <tr className="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase tracking-wider text-[11px]">
-                    <th className="px-4 py-3 font-bold text-center">Project Name</th>
+                    <th className="px-4 py-3 font-bold text-left">Project Name</th>
                     <th className="px-4 py-3 font-bold text-center">Planned Man-days</th>
                     <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Inhouse)</th>
                     <th className="px-4 py-3 font-bold text-center">Utilized Man-days(Supplier)</th>
@@ -721,19 +721,14 @@ function ProjectUtilizationContent() {
                           : 'hover:bg-amber-50/40'
                       }`}
                     >
-                      <td className="px-4 py-3 text-center">
-                        <div className="flex items-center justify-center gap-2 flex-wrap">
+                      <td className="px-4 py-3 text-left">
+                        <div className="flex items-center justify-start gap-2 flex-wrap">
                           <span className="font-bold text-slate-900 group-hover:text-amber-700">
                             {proj.projectName}
                           </span>
                           <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-slate-600 font-semibold">
                             {proj.projectCode}
                           </span>
-                          {proj.isOverUtilized && (
-                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-100 border border-red-300 text-red-800 font-bold">
-                              Over-Utilized
-                            </span>
-                          )}
                           <ChevronRight className="w-3.5 h-3.5 text-slate-400 group-hover:text-amber-600 shrink-0" />
                         </div>
                       </td>
@@ -757,8 +752,13 @@ function ProjectUtilizationContent() {
                         {proj.balanceManDays}
                       </td>
                       <td className="px-4 py-3 text-center">
-                        <div className="flex justify-center">
+                        <div className="flex flex-col items-center justify-center gap-1">
                           <UtilizationProgressBar pct={proj.utilizationPct} />
+                          {proj.isOverUtilized && (
+                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-red-100 border border-red-300 text-red-800 font-bold leading-none">
+                              Over-Utilized
+                            </span>
+                          )}
                         </div>
                       </td>
                     </tr>
@@ -772,7 +772,7 @@ function ProjectUtilizationContent() {
                         : 'bg-slate-100/80 border-slate-300'
                     }`}
                   >
-                    <td className="px-4 py-3 text-center font-extrabold text-slate-950 uppercase tracking-wide">
+                    <td className="px-4 py-3 text-left font-extrabold text-slate-950 uppercase tracking-wide">
                       Total
                     </td>
                     <td className="px-4 py-3 text-center font-mono font-black text-slate-950">
