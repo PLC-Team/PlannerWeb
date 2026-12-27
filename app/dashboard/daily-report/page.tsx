@@ -5,6 +5,21 @@ import useSWR from 'swr';
 import { supabase } from '@/lib/supabase/client';
 import useUser from '@/lib/hooks/useUser';
 import { getAllProjectCodes, getPlcActivityTypes } from '@/app/actions/projects';
+import { getDwrServerTimeIst, saveDailyWorkReport } from '@/app/actions/dailyReports';
+import {
+  extractActivityAndDetails,
+  formatYmd,
+  GENERAL_NO_DETAILS_OPTIONS,
+  GENERAL_NO_TIME_OPTIONS,
+  getDwrMonthClosedMessage,
+  getDwrMonthDeadlineLabel,
+  getDwrNextMonthStartLabel,
+  isCalendarMonthClosed,
+  isDwrMonthClosed,
+  isProjectCodeSelection,
+  validateDwrSubmissionWindow,
+} from '@/lib/dwrCutoff';
+import { getIstNowParts } from '@/lib/utilization';
 import { 
   ChevronLeft, 
   ChevronRight, 
@@ -17,7 +32,9 @@ import {
   FileText,
   Download,
   Users,
-  Wrench
+  Wrench,
+  Lock,
+  CalendarClock
 } from 'lucide-react';
 
 const getMidnightDate = (dateVal: Date | string) => {
@@ -34,36 +51,6 @@ const dayDiff = (date1: Date | string, date2: Date | string) => {
   const d1 = getMidnightDate(date1);
   const d2 = getMidnightDate(date2);
   return Math.floor((d1.getTime() - d2.getTime()) / (1000 * 60 * 60 * 24));
-};
-
-const GENERAL_NO_TIME_OPTIONS = ['Leave', 'Holiday', 'Week-Off', 'Idle'] as const;
-const GENERAL_NO_DETAILS_OPTIONS = ['Leave', 'Holiday', 'Week-Off'] as const;
-const GENERAL_WORK_REPORT_OPTIONS = ['Leave', 'Holiday', 'Week-Off', 'Idle', 'Training'] as const;
-
-const isProjectCodeSelection = (code: string) =>
-  Boolean(code) && !GENERAL_WORK_REPORT_OPTIONS.includes(code as (typeof GENERAL_WORK_REPORT_OPTIONS)[number]);
-
-const ACTIVITY_PREFIX_REGEX = /^\[Activity Type:\s*([^\]]+)\]\s*\n?/;
-
-const extractActivityAndDetails = (report: { activity_type?: string | null; work_details?: string | null }) => {
-  const rawDetails = report.work_details || '';
-  if (report.activity_type) {
-    return {
-      activityType: report.activity_type,
-      workDetails: rawDetails.replace(ACTIVITY_PREFIX_REGEX, ''),
-    };
-  }
-  const match = rawDetails.match(ACTIVITY_PREFIX_REGEX);
-  if (match) {
-    return {
-      activityType: match[1].trim(),
-      workDetails: rawDetails.slice(match[0].length),
-    };
-  }
-  return {
-    activityType: '',
-    workDetails: rawDetails,
-  };
 };
 
 interface DailyReport {
@@ -232,13 +219,44 @@ export default function DailyWorkReportPage() {
     }
   }, [reportsData, reportsError]);
 
+  const { data: serverClock, mutate: reloadServerClock } = useSWR(
+    'dwr-server-clock',
+    getDwrServerTimeIst,
+    { revalidateOnFocus: true, refreshInterval: 60000 }
+  );
+  const [clockOffsetMs, setClockOffsetMs] = useState(0);
+  const [nowTick, setNowTick] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (serverClock?.nowMs) {
+      setClockOffsetMs(serverClock.nowMs - Date.now());
+    }
+  }, [serverClock?.nowMs]);
+
+  useEffect(() => {
+    const timer = setInterval(() => setNowTick(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const getEffectiveNow = () => new Date(Date.now() + clockOffsetMs);
+  const effectiveNow = useMemo(() => new Date(nowTick + clockOffsetMs), [nowTick, clockOffsetMs]);
+  const istNow = useMemo(() => getIstNowParts(effectiveNow), [effectiveNow]);
+
   const daysInMonth = new Date(year, month + 1, 0).getDate();
   const firstDayOfMonth = new Date(year, month, 1).getDay();
   const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-  const today = new Date();
-  const isCurrentMonth = today.getFullYear() === year && today.getMonth() === month;
-  const elapsedDays = isCurrentMonth ? today.getDate() : (today.getTime() < new Date(year, month, 1).getTime() ? 0 : daysInMonth);
+  const isCurrentMonth = istNow.year === year && istNow.month === month + 1;
+  const isViewedFutureMonth =
+    year > istNow.year || (year === istNow.year && month + 1 > istNow.month);
+  const isViewedMonthClosed = isCalendarMonthClosed(year, month, effectiveNow);
+  const monthDeadlineLabel = getDwrMonthDeadlineLabel(year, month + 1);
+  const nextMonthOpenLabel = getDwrNextMonthStartLabel(year, month + 1);
+  const elapsedDays = isCurrentMonth
+    ? istNow.day
+    : isViewedFutureMonth
+    ? 0
+    : daysInMonth;
 
   const stats = useMemo(() => {
     let onTime = 0;
@@ -249,7 +267,7 @@ export default function DailyWorkReportPage() {
     let pending = 0;
     
     for (let day = 1; day <= elapsedDays; day++) {
-      const dateStr = new Date(year, month, day).toLocaleDateString('en-CA');
+      const dateStr = formatYmd(year, month + 1, day);
       const report = reports.find(r => r.report_date === dateStr);
       
       if (report) {
@@ -265,7 +283,7 @@ export default function DailyWorkReportPage() {
         }
       } else {
         // Missing report
-        if (dayDiff(new Date(), dateStr) > 2) {
+        if (dayDiff(istNow.todayStr, dateStr) > 2) {
           delayed++;
         } else {
           pending++;
@@ -273,7 +291,7 @@ export default function DailyWorkReportPage() {
       }
     }
     return { onTime, delayed, pending, leave, holidays, weekOffs };
-  }, [reports, elapsedDays, year, month]);
+  }, [reports, elapsedDays, year, month, istNow.todayStr]);
 
   const prevMonth = () => setCurrentDate(new Date(year, month - 1, 1));
   const nextMonth = () => setCurrentDate(new Date(year, month + 1, 1));
@@ -282,27 +300,35 @@ export default function DailyWorkReportPage() {
 
   const handleDayClick = (day: number) => {
     const clickedDate = new Date(year, month, day);
+    const liveNow = getEffectiveNow();
+    const liveIst = getIstNowParts(liveNow);
+    const dateStr = formatYmd(year, month + 1, day);
+
     // Don't allow future dates
-    if (clickedDate > new Date()) {
+    if (dateStr > liveIst.todayStr) {
       alert("You cannot interact with future dates.");
       return;
     }
 
-    const dateStr = clickedDate.toLocaleDateString('en-CA'); // YYYY-MM-DD
     const existingReport = reports.find(r => r.report_date === dateStr);
+    const dateMonthLocked = isDwrMonthClosed(dateStr, liveNow);
 
     if (isReadOnly && !existingReport) {
-      // Prevent TL from opening an empty modal for a team member
+      // Prevent TL/Manager from opening an empty modal for a team member
       return;
     }
 
-    const now = new Date();
+    if (!isReadOnly && dateMonthLocked && !existingReport) {
+      // Enforce month-end cutoff: prevent filling pending DWRs once month-end has passed
+      alert(getDwrMonthClosedMessage(dateStr));
+      return;
+    }
+
     if (
       !isReadOnly &&
-      clickedDate.getFullYear() === now.getFullYear() &&
-      clickedDate.getMonth() === now.getMonth() &&
-      clickedDate.getDate() === now.getDate() &&
-      now.getHours() < 17
+      !dateMonthLocked &&
+      dateStr === liveIst.todayStr &&
+      liveIst.hour < 17
     ) {
       alert("You cannot submit or fill the work report for the current day before 5:00 PM.");
       return;
@@ -337,7 +363,18 @@ export default function DailyWorkReportPage() {
 
   const handleSave = async () => {
     if (!user || !selectedDate || isReadOnly) return;
-    
+
+    const dateStr = formatYmd(
+      selectedDate.getFullYear(),
+      selectedDate.getMonth() + 1,
+      selectedDate.getDate()
+    );
+    const windowCheck = validateDwrSubmissionWindow(dateStr, getEffectiveNow());
+    if (!windowCheck.allowed) {
+      setErrorMsg(windowCheck.message);
+      return;
+    }
+
     const isTimeExempt = GENERAL_NO_TIME_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_TIME_OPTIONS)[number]);
     const isWorkDetailsExempt = GENERAL_NO_DETAILS_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_DETAILS_OPTIONS)[number]);
     const isProjectCode = isProjectCodeSelection(formData.projectCode);
@@ -352,61 +389,33 @@ export default function DailyWorkReportPage() {
 
     setIsSaving(true);
     setErrorMsg('');
-    const dateStr = selectedDate.toLocaleDateString('en-CA');
-    const cleanWorkDetails = isWorkDetailsExempt
-      ? 'N/A'
-      : formData.workDetails.replace(ACTIVITY_PREFIX_REGEX, '').trim();
-    const resolvedActivityType = isProjectCode ? formData.activityType.trim() : null;
-
-    const persistReport = async (rowPayload: Record<string, any>) => {
-      if (formData.id) {
-        return supabase
-          .from('daily_work_reports')
-          .update(rowPayload)
-          .eq('id', formData.id)
-          .select()
-          .single();
-      }
-      return supabase
-        .from('daily_work_reports')
-        .insert(rowPayload)
-        .select()
-        .single();
-    };
 
     try {
-      const basePayload = {
-        user_id: user.id,
-        report_date: dateStr,
-        project_code: formData.projectCode,
-        activity_type: resolvedActivityType,
-        time_in: isTimeExempt ? '00:00' : formData.timeIn,
-        time_out: isTimeExempt ? '00:00' : formData.timeOut,
-        work_details: cleanWorkDetails,
-        updated_at: new Date().toISOString()
-      };
+      const res = await saveDailyWorkReport({
+        id: formData.id || undefined,
+        reportDate: dateStr,
+        projectCode: formData.projectCode,
+        activityType: isProjectCode ? formData.activityType.trim() : '',
+        timeIn: formData.timeIn,
+        timeOut: formData.timeOut,
+        workDetails: formData.workDetails,
+      });
 
-      let { data, error } = await persistReport(basePayload);
-
-      // Graceful fallback if Supabase daily_work_reports table has not yet had activity_type column added
-      if (error && (error.code === 'PGRST204' || error.message?.includes('activity_type'))) {
-        const { activity_type: _ignored, ...legacyPayload } = basePayload;
-        const fallbackRes = await persistReport({
-          ...legacyPayload,
-          work_details: resolvedActivityType
-            ? `[Activity Type: ${resolvedActivityType}]\n${cleanWorkDetails}`
-            : cleanWorkDetails,
-        });
-        data = fallbackRes.data;
-        error = fallbackRes.error;
+      if (res.serverNowMs) {
+        setClockOffsetMs(res.serverNowMs - Date.now());
       }
 
-      if (error) throw error;
+      if (!res.success || !res.report) {
+        setErrorMsg(res.error || 'An error occurred while saving the report.');
+        void reloadServerClock();
+        return;
+      }
 
+      const saved = res.report;
       if (formData.id) {
-        setReports(prev => prev.map(r => r.id === formData.id ? data : r));
+        setReports(prev => prev.map(r => r.id === formData.id ? saved : r));
       } else {
-        setReports(prev => [...prev, data]);
+        setReports(prev => [...prev, saved]);
       }
 
       setIsModalOpen(false);
@@ -586,13 +595,14 @@ export default function DailyWorkReportPage() {
   }
   // Actual days
   for (let day = 1; day <= daysInMonth; day++) {
-    const dateStr = new Date(year, month, day).toLocaleDateString('en-CA');
+    const dateStr = formatYmd(year, month + 1, day);
     const existingReport = reports.find(r => r.report_date === dateStr);
     const hasReport = !!existingReport;
-    const isToday = new Date().toLocaleDateString('en-CA') === dateStr;
-    const isFuture = new Date(year, month, day) > new Date();
+    const isToday = istNow.todayStr === dateStr;
+    const isFuture = dateStr > istNow.todayStr;
+    const isMonthLocked = !isFuture && isDwrMonthClosed(dateStr, effectiveNow);
 
-    const canInteract = !isFuture && (!isReadOnly || hasReport);
+    const canInteract = !isFuture && (hasReport || (!isReadOnly && !isMonthLocked));
 
     let isDelayed = false;
     if (hasReport && existingReport) {
@@ -600,7 +610,7 @@ export default function DailyWorkReportPage() {
         isDelayed = dayDiff(existingReport.created_at, existingReport.report_date) > 2;
       }
     } else if (!isFuture) {
-      isDelayed = dayDiff(new Date(), dateStr) > 2;
+      isDelayed = dayDiff(istNow.todayStr, dateStr) > 2;
     }
 
     let cardStyle = '';
@@ -644,8 +654,9 @@ export default function DailyWorkReportPage() {
       <div 
         key={`day-${day}`} 
         onClick={() => canInteract && handleDayClick(day)}
+        title={isMonthLocked ? (hasReport ? 'Month closed (read-only)' : 'Month closed — DWR submission restricted') : undefined}
         className={`rounded flex flex-col md:rounded-lg p-0.5 sm:p-1 md:p-2.5 transition-all duration-200 relative group overflow-hidden h-full min-h-[50px] md:min-h-[80px]
-          ${!canInteract ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-50 hover:shadow-xs'}
+          ${!canInteract ? 'opacity-65 cursor-not-allowed' : 'cursor-pointer hover:bg-slate-50 hover:shadow-xs'}
           ${cardStyle}
         `}
       >
@@ -653,7 +664,12 @@ export default function DailyWorkReportPage() {
           <span className={`text-[10px] sm:text-[11px] md:text-[13px] font-bold ${isToday ? 'text-amber-700' : 'text-slate-800'}`}>
             {String(day).padStart(2, '0')}
           </span>
-          <div className="hidden md:block">{statusIcon}</div>
+          <div className="hidden md:flex items-center gap-1">
+            {isMonthLocked && hasReport && (
+              <span title="Month closed (read-only)"><Lock className="w-3 h-3 text-slate-400" /></span>
+            )}
+            {statusIcon}
+          </div>
         </div>
         
         {hasReport && existingReport ? (
@@ -667,9 +683,15 @@ export default function DailyWorkReportPage() {
             )}
           </div>
         ) : !isFuture && !isReadOnly ? (
-          <div className="text-[10px] text-amber-700 font-bold mt-auto opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex items-center gap-1">
-            + Add
-          </div>
+          isMonthLocked ? (
+            <div className="text-[10px] text-slate-500 font-semibold mt-auto hidden md:flex items-center gap-1">
+              <Lock className="w-3 h-3" /> Locked
+            </div>
+          ) : (
+            <div className="text-[10px] text-amber-700 font-bold mt-auto opacity-0 group-hover:opacity-100 transition-opacity hidden md:flex items-center gap-1">
+              + Add
+            </div>
+          )
         ) : null}
       </div>
     );
@@ -748,6 +770,23 @@ export default function DailyWorkReportPage() {
         </div>
       </div>
 
+      {/* Month Submission Cutoff Banner */}
+      {isViewedMonthClosed ? (
+        <div className="bg-red-50 border border-red-200 text-red-800 px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 shadow-xs">
+          <Lock className="w-4 h-4 text-red-600 flex-shrink-0" />
+          <span>
+            <strong>Submission &amp; Editing Closed for {monthNames[month]} {year}:</strong> Reports could only be submitted or modified until <strong>{monthDeadlineLabel}</strong> (locked from {nextMonthOpenLabel} onwards for all users). Existing entries remain read-only.
+          </span>
+        </div>
+      ) : !isReadOnly && !isViewedFutureMonth ? (
+        <div className="bg-amber-50/70 border border-amber-200 text-amber-900 px-3.5 py-2 rounded-xl text-xs font-medium flex items-center gap-2 shadow-xs">
+          <CalendarClock className="w-4 h-4 text-amber-600 flex-shrink-0" />
+          <span>
+            <strong>Submission Deadline ({monthNames[month]} {year}):</strong> Fill or update DWRs on or before <strong>{monthDeadlineLabel}</strong>. Submissions and modifications automatically lock from {nextMonthOpenLabel} onwards.
+          </span>
+        </div>
+      ) : null}
+
       {/* Calendar Grid */}
       <div className="bg-white border border-slate-200 shadow-sm rounded-lg md:rounded-2xl p-2 md:p-4 flex flex-col flex-1 min-h-[400px] md:min-h-0 overflow-y-auto overflow-x-hidden w-full max-w-full">
         {loading ? (
@@ -772,7 +811,16 @@ export default function DailyWorkReportPage() {
       </div>
 
       {/* Daily Report Modal Form */}
-      {isModalOpen && selectedDate && (
+      {isModalOpen && selectedDate && (() => {
+        const selectedDateStr = formatYmd(
+          selectedDate.getFullYear(),
+          selectedDate.getMonth() + 1,
+          selectedDate.getDate()
+        );
+        const isSelectedDateLocked = isDwrMonthClosed(selectedDateStr, effectiveNow);
+        const isModalReadOnly = isReadOnly || isSelectedDateLocked;
+
+        return (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200">
           <div className="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl shadow-2xl flex flex-col max-h-[90vh] animate-in zoom-in-95 duration-200 overflow-hidden">
             
@@ -781,7 +829,7 @@ export default function DailyWorkReportPage() {
               <div>
                 <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">
                   <FileText className="w-5 h-5 text-amber-600" />
-                  {isReadOnly ? 'View Work Report' : formData.id ? 'Edit Work Report' : 'Submit Work Report'}
+                  {isModalReadOnly ? 'View Work Report' : formData.id ? 'Edit Work Report' : 'Submit Work Report'}
                 </h3>
                 <p className="text-sm text-slate-500 mt-1">
                   For {selectedDate.toLocaleDateString('en-GB').replace(/\//g, ':')}
@@ -797,6 +845,13 @@ export default function DailyWorkReportPage() {
 
             {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-5 custom-scrollbar">
+
+              {isSelectedDateLocked && (
+                <div className="bg-red-50 border border-red-200 text-red-800 px-4 py-3 rounded-xl text-xs font-medium flex items-start gap-2.5">
+                  <Lock className="w-4 h-4 text-red-600 flex-shrink-0 mt-0.5" />
+                  <span>{getDwrMonthClosedMessage(selectedDateStr)}</span>
+                </div>
+              )}
               
               {errorMsg && (
                 <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-xl text-sm flex items-center gap-2">
@@ -819,7 +874,7 @@ export default function DailyWorkReportPage() {
 
                 {/* Project Code */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Project Code {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Project Code {(!isModalReadOnly) && <span className="text-red-500">*</span>}</label>
                   <select 
                     value={formData.projectCode}
                     onChange={(e) => {
@@ -830,8 +885,8 @@ export default function DailyWorkReportPage() {
                         activityType: isProjectCodeSelection(nextCode) ? prev.activityType : '',
                       }));
                     }}
-                    disabled={isReadOnly}
-                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                    disabled={isModalReadOnly}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isModalReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   >
                     <option value="" disabled>Select a Project</option>
                     <optgroup label="General Options">
@@ -855,28 +910,28 @@ export default function DailyWorkReportPage() {
                   {/* Time In */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time In {(!isReadOnly) && <span className="text-red-500">*</span>}
+                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time In {(!isModalReadOnly) && <span className="text-red-500">*</span>}
                     </label>
                     <input 
                       type="time" 
                       value={formData.timeIn}
                       onChange={(e) => setFormData({...formData, timeIn: e.target.value})}
-                      disabled={isReadOnly}
-                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                      disabled={isModalReadOnly}
+                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isModalReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                     />
                   </div>
 
                   {/* Time Out */}
                   <div className="space-y-1.5">
                     <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time Out {(!isReadOnly) && <span className="text-red-500">*</span>}
+                      <Clock className="w-3.5 h-3.5 text-slate-500" /> Time Out {(!isModalReadOnly) && <span className="text-red-500">*</span>}
                     </label>
                     <input 
                       type="time" 
                       value={formData.timeOut}
                       onChange={(e) => setFormData({...formData, timeOut: e.target.value})}
-                      disabled={isReadOnly}
-                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                      disabled={isModalReadOnly}
+                      className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isModalReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                     />
                   </div>
                 </div>
@@ -886,13 +941,13 @@ export default function DailyWorkReportPage() {
               {isProjectCodeSelection(formData.projectCode) && (
                 <div className="space-y-1.5">
                   <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider flex items-center gap-1.5">
-                    <Wrench className="w-3.5 h-3.5 text-slate-500" /> Activity Type {(!isReadOnly) && <span className="text-red-500">*</span>}
+                    <Wrench className="w-3.5 h-3.5 text-slate-500" /> Activity Type {(!isModalReadOnly) && <span className="text-red-500">*</span>}
                   </label>
                   <select
                     value={formData.activityType}
                     onChange={(e) => setFormData({ ...formData, activityType: e.target.value })}
-                    disabled={isReadOnly}
-                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                    disabled={isModalReadOnly}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 px-4 py-2.5 rounded-xl text-sm outline-none transition-all ${isModalReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   >
                     <option value="">-- Select Activity Type --</option>
                     {activityTypes.map((typeName) => (
@@ -908,14 +963,14 @@ export default function DailyWorkReportPage() {
               {/* Work Details */}
               {!GENERAL_NO_DETAILS_OPTIONS.includes(formData.projectCode as (typeof GENERAL_NO_DETAILS_OPTIONS)[number]) && (
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Work Details {(!isReadOnly) && <span className="text-red-500">*</span>}</label>
+                  <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Work Details {(!isModalReadOnly) && <span className="text-red-500">*</span>}</label>
                   <textarea 
                     value={formData.workDetails}
                     onChange={(e) => setFormData({...formData, workDetails: e.target.value})}
                     rows={5}
-                    disabled={isReadOnly}
+                    disabled={isModalReadOnly}
                     placeholder="Enter a detailed description of the work performed today..."
-                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 px-4 py-3 rounded-xl text-sm outline-none resize-none custom-scrollbar transition-all ${isReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
+                    className={`w-full bg-slate-50 border border-slate-300 text-slate-900 placeholder-slate-400 px-4 py-3 rounded-xl text-sm outline-none resize-none custom-scrollbar transition-all ${isModalReadOnly ? 'opacity-70 cursor-not-allowed' : 'focus:ring-2 focus:ring-amber-500 focus:border-transparent'}`}
                   ></textarea>
                 </div>
               )}
@@ -929,9 +984,9 @@ export default function DailyWorkReportPage() {
                 disabled={isSaving}
                 className="px-5 py-2.5 rounded-xl text-sm font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 transition-colors disabled:opacity-50"
               >
-                {isReadOnly ? 'Close' : 'Cancel'}
+                {isModalReadOnly ? 'Close' : 'Cancel'}
               </button>
-              {!isReadOnly && (
+              {!isModalReadOnly && (
                 <button 
                   onClick={handleSave}
                   disabled={isSaving}
@@ -949,7 +1004,8 @@ export default function DailyWorkReportPage() {
 
           </div>
         </div>
-      )}
+        );
+      })()}
 
       {/* Export Modal */}
       {isCsvModalOpen && (
