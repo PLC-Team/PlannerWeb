@@ -271,13 +271,10 @@ export function ProjectManDayPlanningSection({
                 })}
 
                 {utilizationSummary?.unmappedRow && (
-                  <tr className="bg-amber-50/40 text-amber-900">
-                    <td className="px-3.5 py-2.5 font-mono font-semibold text-amber-700">—</td>
-                    <td className="px-3.5 py-2.5 font-bold whitespace-nowrap">
-                      <span>Unmapped Activities</span>
-                      <span className="ml-2 text-[10px] font-semibold px-1.5 py-0.5 rounded bg-amber-100 border border-amber-300 text-amber-800">
-                        Needs Mapping
-                      </span>
+                  <tr className="bg-slate-50/70 hover:bg-slate-50 text-slate-800">
+                    <td className="px-3.5 py-2.5 font-mono font-semibold text-slate-500">—</td>
+                    <td className="px-3.5 py-2.5 font-bold text-slate-800 whitespace-nowrap">
+                      Other Category
                     </td>
                     <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">N/A</td>
                     <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-sky-700">
@@ -286,7 +283,7 @@ export function ProjectManDayPlanningSection({
                     <td className="px-3.5 py-2.5 text-right font-mono font-semibold text-amber-700">
                       {utilizationSummary.unmappedRow.supplierManDays}
                     </td>
-                    <td className="px-3.5 py-2.5 text-right font-mono font-bold text-amber-800">
+                    <td className="px-3.5 py-2.5 text-right font-mono font-bold text-emerald-700">
                       {utilizationSummary.unmappedRow.actualManDays}
                     </td>
                     <td className="px-3.5 py-2.5 text-right font-mono text-slate-400">-</td>
