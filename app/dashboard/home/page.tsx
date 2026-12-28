@@ -4,34 +4,34 @@ import React, { useState, useEffect } from 'react';
 import useSWR from 'swr';
 import useUser from '@/lib/hooks/useUser';
 import { getQuoteOfTheDay } from '@/app/actions/quote';
-import { Loader2, Gamepad2 } from 'lucide-react';
-import Link from 'next/link';
+import { getIstNowParts } from '@/lib/utilization';
+import { Loader2 } from 'lucide-react';
 
 export default function HomeDashboard() {
   const { user } = useUser();
   const [time, setTime] = useState(new Date());
+  const istTodayStr = getIstNowParts(time).todayStr;
 
-  const fetchQuote = async () => {
-    const q = await getQuoteOfTheDay();
-    return q;
+  const { data: quoteData, isLoading: quoteLoading } = useSWR(
+    ['quoteOfTheDay', istTodayStr],
+    () => getQuoteOfTheDay(istTodayStr),
+    {
+      revalidateOnFocus: true,
+      dedupingInterval: 60000,
+    }
+  );
+
+  const quote = quoteData || {
+    text: 'Loading daily inspiration...',
+    author: '',
   };
 
-  const { data: quoteData } = useSWR('quoteOfTheDay', fetchQuote, {
-    fallbackData: { text: "Loading daily inspiration...", author: "" },
-    revalidateOnFocus: false,
-    dedupingInterval: 3600000 // 1 hour
-  });
-
-  const quote = quoteData || { text: "Loading daily inspiration...", author: "" };
-  const loading = !quoteData;
-
   useEffect(() => {
-    // Start Clock
     const timer = setInterval(() => setTime(new Date()), 1000);
     return () => clearInterval(timer);
   }, []);
 
-  if (!user || loading) {
+  if (!user) {
     return (
       <div className="flex h-[80vh] items-center justify-center">
         <Loader2 className="w-10 h-10 text-amber-500 animate-spin" />
@@ -47,9 +47,11 @@ export default function HomeDashboard() {
   const month = time.toLocaleDateString('en-US', { month: 'long' });
   const year = time.getFullYear();
   const formattedDate = `${weekday}, ${day} ${month} ${year}`;
-  
-  const formattedTime = time.toLocaleTimeString('en-US', { 
-    hour: '2-digit', minute: '2-digit', hour12: true 
+
+  const formattedTime = time.toLocaleTimeString('en-US', {
+    hour: '2-digit',
+    minute: '2-digit',
+    hour12: true,
   });
 
   return (
@@ -66,29 +68,32 @@ export default function HomeDashboard() {
         </p>
       </div>
 
-      {/* Minimal Quote of the Day */}
-      <div className="z-10 w-full max-w-3xl relative text-center px-8 md:px-12 py-10 bg-white rounded-2xl border border-slate-200 shadow-sm animate-fade-in-up" style={{ animationDelay: '150ms' }}>
-        <p className="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed mb-6 text-balance font-serif">
-          &ldquo;{quote.text}&rdquo;
-        </p>
-        
-        {quote.author && (
-          <p className="text-sm md:text-base font-semibold text-amber-700 tracking-widest uppercase">
-            – {quote.author}
-          </p>
+      {/* Thought of the Day */}
+      <div
+        className="z-10 w-full max-w-3xl relative text-center px-8 md:px-12 py-10 bg-white rounded-2xl border border-slate-200 shadow-sm animate-fade-in-up"
+        style={{ animationDelay: '150ms' }}
+      >
+        <span className="inline-block text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-4">
+          Thought of the Day
+        </span>
+        {quoteLoading && !quoteData ? (
+          <div className="flex justify-center py-6">
+            <Loader2 className="w-6 h-6 text-amber-500 animate-spin" />
+          </div>
+        ) : (
+          <>
+            <p className="text-2xl md:text-3xl font-medium text-slate-800 leading-relaxed mb-6 text-balance font-serif">
+              &ldquo;{quote.text}&rdquo;
+            </p>
+
+            {quote.author && (
+              <p className="text-sm md:text-base font-semibold text-amber-700 tracking-widest uppercase">
+                – {quote.author}
+              </p>
+            )}
+          </>
         )}
       </div>
-
-      <div className="z-10 mt-10 mb-8 animate-fade-in-up" style={{ animationDelay: '300ms' }}>
-        <Link 
-          href="/dashboard/brain-break" 
-          className="flex items-center gap-3 bg-amber-500 hover:bg-amber-400 text-slate-950 px-8 py-3.5 rounded-xl transition-all duration-200 group shadow-sm"
-        >
-          <Gamepad2 className="w-5 h-5 group-hover:rotate-12 transition-transform" />
-          <span className="font-heading tracking-widest text-sm font-bold uppercase">Let&apos;s Play</span>
-        </Link>
-      </div>
-
     </div>
   );
 }
